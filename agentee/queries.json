@@ -1,0 +1,3030 @@
+{
+ "catalog_version": "0.3.0-w7",
+ "conventions": "Every PostgreSQL and Cypher query of agentee (work plan A5, R3); code calls them by id through agentee.queries. language: postgresql | cypher. query: a string, or a list of statements run in order (DDL). PostgreSQL parameters are psycopg named placeholders %(name)s; schema names that cannot be parameters are written {registry} or {run} and filled by the loader with a quoted identifier. Cypher parameters are $name; the run is $ns. params: each value starts with its type (string, int, float, bool, jsonb, list[string], ...), optionally |null, then its meaning. Schema slots: {registry} (agentee_registry), {run} (a run schema), {source} (another run's schema, for samples drawn from it), {database} (a database name); {dim} is a positive integer (vector dimension of the run's embedding model). Run-schema queries without a slot use the connection's search_path (the run's schema). Cypher labels, edge types and constraint names are parameters too ($($labels), $($type), $name), so no query text is ever built by string formatting.",
+ "queries": [
+  {
+   "id": "ddl.registry",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": [
+    "CREATE SCHEMA IF NOT EXISTS {registry}",
+    "CREATE TABLE IF NOT EXISTS {registry}.models (model_id text PRIMARY KEY, role text NOT NULL CHECK (role IN ('generative','embedding')), provider text NOT NULL, family text NOT NULL, repo text, api_model text, revision text, quantization text, dimension int, identity jsonb NOT NULL, identity_sha256 text NOT NULL, settings jsonb NOT NULL DEFAULT '{}'::jsonb, registered_at timestamptz NOT NULL DEFAULT now(), CHECK (repo IS NOT NULL OR api_model IS NOT NULL))",
+    "CREATE TABLE IF NOT EXISTS {registry}.ontologies (ontology_id text PRIMARY KEY, version text, file_name text NOT NULL, sha256 text NOT NULL, registered_at timestamptz NOT NULL DEFAULT now())",
+    "CREATE TABLE IF NOT EXISTS {registry}.runs (run_id text PRIMARY KEY, corpus text NOT NULL, ontology_id text NOT NULL REFERENCES {registry}.ontologies, embedding_model_id text NOT NULL REFERENCES {registry}.models, code_version text NOT NULL, prompt_sha256 jsonb NOT NULL DEFAULT '{}'::jsonb, config_snapshot jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now())",
+    "CREATE TABLE IF NOT EXISTS {registry}.run_agents (run_id text NOT NULL REFERENCES {registry}.runs ON DELETE CASCADE, agent text NOT NULL, model_id text NOT NULL REFERENCES {registry}.models, settings jsonb NOT NULL DEFAULT '{}'::jsonb, PRIMARY KEY (run_id, agent))"
+   ],
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.registry.ensure_registry"
+   ],
+   "description": "Registry schema shared by every run: models, ontologies, runs and the agent-model assignment of each run (schema diagram docs/agentee_v0_2/agentee_pg_schema_v0_2.mmd)."
+  },
+  {
+   "id": "registry.model_get",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT model_id, role, provider, family, repo, api_model, revision, quantization, dimension, identity, identity_sha256, settings, registered_at FROM {registry}.models WHERE model_id = %(model_id)s",
+   "params": {
+    "model_id": "string: registered model id"
+   },
+   "returns": "zero or one row",
+   "called_by": [
+    "agentee.registry.register_model"
+   ],
+   "description": "One registered model."
+  },
+  {
+   "id": "registry.model_insert",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO {registry}.models (model_id, role, provider, family, repo, api_model, revision, quantization, dimension, identity, identity_sha256, settings) VALUES (%(model_id)s, %(role)s, %(provider)s, %(family)s, %(repo)s, %(api_model)s, %(revision)s, %(quantization)s, %(dimension)s, %(identity)s, %(identity_sha256)s, %(settings)s)",
+   "params": {
+    "model_id": "string",
+    "role": "string: generative | embedding",
+    "provider": "string",
+    "family": "string",
+    "repo": "string|null: Hugging Face repo",
+    "api_model": "string|null: API model name",
+    "revision": "string|null: Hugging Face commit sha",
+    "quantization": "string|null",
+    "dimension": "int|null: embedding dimension",
+    "identity": "jsonb: the identifying fields plus revision",
+    "identity_sha256": "string: sha256 of identity",
+    "settings": "jsonb: the other configured keys"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.registry.register_model"
+   ],
+   "description": "Registers a new model id."
+  },
+  {
+   "id": "registry.model_update_settings",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "UPDATE {registry}.models SET settings = %(settings)s WHERE model_id = %(model_id)s",
+   "params": {
+    "model_id": "string",
+    "settings": "jsonb: the non-identifying keys (host, port, max_tokens, concurrency, batch_size)"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.registry.register_model"
+   ],
+   "description": "Serving settings may change under the same id; identity may not."
+  },
+  {
+   "id": "registry.ontology_get",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT ontology_id, version, file_name, sha256, registered_at FROM {registry}.ontologies WHERE ontology_id = %(ontology_id)s",
+   "params": {
+    "ontology_id": "string"
+   },
+   "returns": "zero or one row",
+   "called_by": [
+    "agentee.registry.register_ontology"
+   ],
+   "description": "One registered ontology."
+  },
+  {
+   "id": "registry.ontology_insert",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO {registry}.ontologies (ontology_id, version, file_name, sha256) VALUES (%(ontology_id)s, %(version)s, %(file_name)s, %(sha256)s)",
+   "params": {
+    "ontology_id": "string",
+    "version": "string|null",
+    "file_name": "string: file name of the .ttl",
+    "sha256": "string: sha256 of the file"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.registry.register_ontology"
+   ],
+   "description": "Registers a new ontology id."
+  },
+  {
+   "id": "registry.run_get",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT r.run_id, r.corpus, r.ontology_id, r.embedding_model_id, r.code_version, r.created_at, coalesce(jsonb_object_agg(a.agent, a.model_id) FILTER (WHERE a.agent IS NOT NULL), '{}'::jsonb) AS agent_models FROM {registry}.runs r LEFT JOIN {registry}.run_agents a USING (run_id) WHERE r.run_id = %(run_id)s GROUP BY r.run_id",
+   "params": {
+    "run_id": "string: profile name"
+   },
+   "returns": "zero or one row, with agent_models {agent: model_id}",
+   "called_by": [
+    "agentee.registry.register_run"
+   ],
+   "description": "One registered run with its agent-model assignment."
+  },
+  {
+   "id": "registry.run_insert",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO {registry}.runs (run_id, corpus, ontology_id, embedding_model_id, code_version, config_snapshot) VALUES (%(run_id)s, %(corpus)s, %(ontology_id)s, %(embedding_model_id)s, %(code_version)s, %(config_snapshot)s)",
+   "params": {
+    "run_id": "string",
+    "corpus": "string",
+    "ontology_id": "string",
+    "embedding_model_id": "string",
+    "code_version": "string",
+    "config_snapshot": "jsonb: the profile, its models and its ontology as configured"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.registry.register_run"
+   ],
+   "description": "Registers a run (one profile)."
+  },
+  {
+   "id": "registry.run_touch",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "UPDATE {registry}.runs SET code_version = %(code_version)s, config_snapshot = %(config_snapshot)s, updated_at = now() WHERE run_id = %(run_id)s",
+   "params": {
+    "run_id": "string",
+    "code_version": "string",
+    "config_snapshot": "jsonb"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.registry.register_run"
+   ],
+   "description": "Records the code version and configuration of the latest init of an existing run."
+  },
+  {
+   "id": "registry.run_agent_insert",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO {registry}.run_agents (run_id, agent, model_id, settings) VALUES (%(run_id)s, %(agent)s, %(model_id)s, %(settings)s) ON CONFLICT (run_id, agent) DO UPDATE SET settings = EXCLUDED.settings WHERE {registry}.run_agents.model_id = EXCLUDED.model_id",
+   "params": {
+    "run_id": "string",
+    "agent": "string: extractor | resolver | verifier",
+    "model_id": "string",
+    "settings": "jsonb: effort, max_steps and the agent's other settings"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.registry.register_run"
+   ],
+   "description": "Assigns a model to an agent of a run; the model of an existing assignment is never changed here (register_run refuses that first)."
+  },
+  {
+   "id": "registry.run_delete",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "DELETE FROM {registry}.runs WHERE run_id = %(run_id)s",
+   "params": {
+    "run_id": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.reset.main"
+   ],
+   "description": "Removes a run from the registry (with its agent assignments); used when a run schema is dropped."
+  },
+  {
+   "id": "registry.drop",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "DROP SCHEMA IF EXISTS {registry} CASCADE",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "tests"
+   ],
+   "description": "Drops the registry schema (tests use a schema of their own)."
+  },
+  {
+   "id": "ddl.extensions",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": [
+    "CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public",
+    "CREATE EXTENSION IF NOT EXISTS pg_trgm WITH SCHEMA public"
+   ],
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.db.init_schema"
+   ],
+   "description": "Extensions of the database, in schema public (pgvector, trigram)."
+  },
+  {
+   "id": "ddl.run_schema",
+   "version": "0.3.1",
+   "language": "postgresql",
+   "query": [
+    "CREATE SCHEMA IF NOT EXISTS {run}",
+    "SET search_path TO {run}, public",
+    "CREATE TABLE IF NOT EXISTS documents (doc_id text PRIMARY KEY, keyword_search text, published_at timestamptz, year int, description text, isin text, lei text, language text, info_type text, url text, file_sha256 text, page_count int, domain_id text NOT NULL, status text NOT NULL DEFAULT 'NEW' CHECK (status IN ('NEW', 'INGESTED', 'EXTRACTED', 'RESOLVED', 'VERIFIED', 'COMMITTED_PG', 'COMMITTED', 'FAILED')), error text, updated_at timestamptz NOT NULL DEFAULT now())",
+    "CREATE TABLE IF NOT EXISTS doc_items (doc_id text NOT NULL REFERENCES documents ON DELETE CASCADE, ordinal int NOT NULL, label text NOT NULL, page int, level int, text text NOT NULL, kept bool NOT NULL, PRIMARY KEY (doc_id, ordinal))",
+    "CREATE TABLE IF NOT EXISTS chunks (chunk_id text PRIMARY KEY, doc_id text NOT NULL REFERENCES documents ON DELETE CASCADE, seq int NOT NULL, page_start int, page_end int, section_path text, item_first int, item_last int, text text NOT NULL, selected bool NOT NULL DEFAULT true, status text NOT NULL DEFAULT 'NEW' CHECK (status IN ('NEW', 'SKIPPED', 'EXTRACTED', 'FAILED')), UNIQUE (doc_id, seq))",
+    "CREATE TABLE IF NOT EXISTS sentences (chunk_id text NOT NULL REFERENCES chunks ON DELETE CASCADE, sid int NOT NULL, char_start int NOT NULL, char_end int NOT NULL, text text NOT NULL, PRIMARY KEY (chunk_id, sid), CHECK (char_start >= 0 AND char_end > char_start))",
+    "CREATE TABLE IF NOT EXISTS triage_decisions (chunk_id text PRIMARY KEY REFERENCES chunks ON DELETE CASCADE, embedding_model_id text NOT NULL REFERENCES {registry}.models, score real NOT NULL, threshold real NOT NULL, skipped bool NOT NULL, created_at timestamptz NOT NULL DEFAULT now())",
+    "CREATE TABLE IF NOT EXISTS work_items (work_item_id bigserial PRIMARY KEY, stage text NOT NULL CHECK (stage IN ('EXTRACT', 'RESOLVE', 'VERIFY', 'COMMIT')), doc_id text NOT NULL REFERENCES documents ON DELETE CASCADE, chunk_id text REFERENCES chunks ON DELETE CASCADE, status text NOT NULL DEFAULT 'READY' CHECK (status IN ('READY', 'RUNNING', 'DONE', 'FAILED')), attempts int NOT NULL DEFAULT 0, claimed_at timestamptz, finished_at timestamptz, error text)",
+    "CREATE INDEX IF NOT EXISTS work_items_ready ON work_items (stage, status, doc_id)",
+    "CREATE TABLE IF NOT EXISTS entities (entity_id text PRIMARY KEY, layer text NOT NULL CHECK (layer IN ('org', 'tech')), cls text NOT NULL, name text NOT NULL, naming text NOT NULL CHECK (naming IN ('named', 'generic')), scope_doc_id text, is_issuer bool NOT NULL DEFAULT false, lei text, isin text, embedding vector({dim}), embedding_model_id text REFERENCES {registry}.models, profile_note text, created_at timestamptz NOT NULL DEFAULT now(), CHECK (embedding IS NULL OR embedding_model_id IS NOT NULL))",
+    "CREATE UNIQUE INDEX IF NOT EXISTS entities_lei ON entities (lei) WHERE lei IS NOT NULL",
+    "CREATE TABLE IF NOT EXISTS entity_aliases (entity_id text NOT NULL REFERENCES entities ON DELETE CASCADE, alias text NOT NULL, norm text NOT NULL, source text, PRIMARY KEY (entity_id, alias))",
+    "CREATE INDEX IF NOT EXISTS entity_aliases_norm ON entity_aliases (norm)",
+    "CREATE INDEX IF NOT EXISTS entity_aliases_trgm ON entity_aliases USING gin (norm gin_trgm_ops)",
+    "CREATE TABLE IF NOT EXISTS agent_runs (agent_run_id text PRIMARY KEY, agent text NOT NULL, task_key text NOT NULL, model_id text NOT NULL REFERENCES {registry}.models, work_item_id bigint REFERENCES work_items ON DELETE SET NULL, prompt_sha256 text, status text NOT NULL, reason text, task text, answer jsonb, steps int, tokens int, started_at timestamptz NOT NULL DEFAULT now(), finished_at timestamptz)",
+    "CREATE INDEX IF NOT EXISTS agent_runs_task ON agent_runs (agent, task_key)",
+    "CREATE TABLE IF NOT EXISTS agent_steps (agent_run_id text NOT NULL REFERENCES agent_runs ON DELETE CASCADE, ordinal int NOT NULL, kind text NOT NULL, thought text, tool text, args jsonb, observation text, error text, PRIMARY KEY (agent_run_id, ordinal))",
+    "CREATE TABLE IF NOT EXISTS model_calls (call_id bigserial PRIMARY KEY, agent_run_id text REFERENCES agent_runs ON DELETE CASCADE, agent text NOT NULL, model_id text NOT NULL REFERENCES {registry}.models, served_model text, params jsonb, doc_id text, stage text, work_item_id bigint REFERENCES work_items ON DELETE SET NULL, prompt_sha256 text, input_tokens int, output_tokens int, cache_read int, cache_write int, latency_ms int, stop_reason text, error text, request text, response jsonb, created_at timestamptz NOT NULL DEFAULT now())",
+    "CREATE INDEX IF NOT EXISTS model_calls_doc_stage ON model_calls (doc_id, stage)",
+    "CREATE TABLE IF NOT EXISTS mentions (mention_id text PRIMARY KEY, chunk_id text NOT NULL REFERENCES chunks ON DELETE CASCADE, doc_id text NOT NULL, sid int, char_start int, char_end int, text text NOT NULL, layer text NOT NULL, cls text NOT NULL, naming text NOT NULL, issuer_ref bool NOT NULL DEFAULT false, entity_id text REFERENCES entities ON DELETE SET NULL, resolution text CHECK (resolution IN ('SAME', 'DIFFERENT', 'NOT_A_PRIMITIVE')), extractor_run_id text REFERENCES agent_runs ON DELETE SET NULL)",
+    "CREATE INDEX IF NOT EXISTS mentions_doc ON mentions (doc_id)",
+    "CREATE TABLE IF NOT EXISTS extraction_repairs (repair_id bigserial PRIMARY KEY, chunk_id text NOT NULL REFERENCES chunks ON DELETE CASCADE, agent_run_id text REFERENCES agent_runs ON DELETE CASCADE, item text NOT NULL, kind text NOT NULL, detail text)",
+    "CREATE TABLE IF NOT EXISTS resolution_decisions (decision_id bigserial PRIMARY KEY, doc_id text NOT NULL, group_key text NOT NULL, mention_ids text[] NOT NULL, decision text NOT NULL, entity_id text, rule text, candidates jsonb, low_confidence bool NOT NULL DEFAULT false, rationale text, agent_run_id text REFERENCES agent_runs ON DELETE SET NULL, created_at timestamptz NOT NULL DEFAULT now(), UNIQUE (doc_id, group_key))",
+    "CREATE TABLE IF NOT EXISTS relations (relation_id text PRIMARY KEY, doc_id text NOT NULL, chunk_id text NOT NULL REFERENCES chunks ON DELETE CASCADE, predicate text NOT NULL, subj_mention text NOT NULL, obj_mention text NOT NULL, subj_entity text, obj_entity text, sids int[], quote text NOT NULL, quote_hash text NOT NULL, quote_chunk text NOT NULL, status text NOT NULL DEFAULT 'DRAFT' CHECK (status IN ('DRAFT', 'CHECKED', 'FLAGGED', 'ACCEPTED', 'REJECTED', 'DUPLICATE')), reject_reason text, flag_reason text, duplicate_of text, extractor_run_id text REFERENCES agent_runs ON DELETE SET NULL, verifier_run_id text REFERENCES agent_runs ON DELETE SET NULL, updated_at timestamptz NOT NULL DEFAULT now())",
+    "CREATE INDEX IF NOT EXISTS relations_doc ON relations (doc_id)",
+    "CREATE TABLE IF NOT EXISTS verification_decisions (relation_id text PRIMARY KEY REFERENCES relations ON DELETE CASCADE, verdict text NOT NULL CHECK (verdict IN ('ACCEPT', 'REJECT')), rationale text, agent_run_id text REFERENCES agent_runs ON DELETE SET NULL, created_at timestamptz NOT NULL DEFAULT now())",
+    "CREATE TABLE IF NOT EXISTS run_log (run_log_id bigserial PRIMARY KEY, command text NOT NULL, config jsonb NOT NULL, started_at timestamptz NOT NULL DEFAULT now(), finished_at timestamptz, summary jsonb)",
+    "CREATE TABLE IF NOT EXISTS running_times (id bigserial PRIMARY KEY, run_log_id bigint, doc_id text NOT NULL, stage text NOT NULL, started_at timestamptz NOT NULL, finished_at timestamptz NOT NULL, wall_seconds numeric(10,2) NOT NULL, model_seconds numeric(10,2) NOT NULL DEFAULT 0, n_calls int NOT NULL DEFAULT 0, input_tokens bigint NOT NULL DEFAULT 0, output_tokens bigint NOT NULL DEFAULT 0, cache_read bigint NOT NULL DEFAULT 0, cache_write bigint NOT NULL DEFAULT 0, pages int, chunks int, model_ids text[], status text NOT NULL CHECK (status IN ('ok', 'error')), error text)",
+    "CREATE INDEX IF NOT EXISTS running_times_doc ON running_times (doc_id, stage)",
+    "CREATE TABLE IF NOT EXISTS sample_documents (doc_id text PRIMARY KEY, issuer text, year int, language text, info_type text, chars int, decision text NOT NULL, pair_of text)",
+    "CREATE TABLE IF NOT EXISTS sample_chunks (chunk_id text PRIMARY KEY, doc_id text NOT NULL, issuer text, year int, chars int NOT NULL, score real NOT NULL, picked_by text, subset_of text)",
+    "CREATE INDEX IF NOT EXISTS sample_chunks_doc ON sample_chunks (doc_id)",
+    "ALTER TABLE sample_documents ADD COLUMN IF NOT EXISTS wave int NOT NULL DEFAULT 1",
+    "ALTER TABLE sample_documents ADD COLUMN IF NOT EXISTS issuer_class text NOT NULL DEFAULT 'core'",
+    "ALTER TABLE sample_chunks ADD COLUMN IF NOT EXISTS wave int NOT NULL DEFAULT 1",
+    "ALTER TABLE sample_chunks ADD COLUMN IF NOT EXISTS gate text",
+    "DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'sample_documents_issuer_class_check' AND conrelid = 'sample_documents'::regclass) THEN ALTER TABLE sample_documents ADD CONSTRAINT sample_documents_issuer_class_check CHECK (issuer_class IN ('core', 'tail')); END IF; END $$",
+    "DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'sample_chunks_gate_check' AND conrelid = 'sample_chunks'::regclass) THEN ALTER TABLE sample_chunks ADD CONSTRAINT sample_chunks_gate_check CHECK (gate IN ('name', 'cue')); END IF; END $$",
+    "CREATE INDEX IF NOT EXISTS sample_documents_wave ON sample_documents (wave)",
+    "CREATE TABLE IF NOT EXISTS graph_nodes (uid text PRIMARY KEY, entity_id text NOT NULL REFERENCES entities ON DELETE CASCADE, layer text NOT NULL, labels text[] NOT NULL, name text NOT NULL, cls text NOT NULL, naming text NOT NULL, is_issuer bool NOT NULL, lei text, isin text, scope_doc_id text, committed_at timestamptz NOT NULL DEFAULT now(), projected_at timestamptz)",
+    "CREATE TABLE IF NOT EXISTS graph_edges (uid text PRIMARY KEY, pg_relation_id text NOT NULL REFERENCES relations ON DELETE CASCADE, type text NOT NULL CHECK (type IN ('CONTROLS', 'COORDINATES_WITH', 'HAS_COMPLEMENTARITY_WITH')), src_uid text NOT NULL REFERENCES graph_nodes ON DELETE CASCADE, dst_uid text NOT NULL REFERENCES graph_nodes ON DELETE CASCADE, doc_id text NOT NULL REFERENCES documents ON DELETE CASCADE, date date NOT NULL, year int NOT NULL, chunk_ids text[] NOT NULL, quote_hash text NOT NULL, quote_hashes text[] NOT NULL, extractor_model_id text REFERENCES {registry}.models, verifier_model_id text REFERENCES {registry}.models, resolver_model_ids text[], committed_at timestamptz NOT NULL DEFAULT now(), projected_at timestamptz)",
+    "CREATE INDEX IF NOT EXISTS graph_edges_doc ON graph_edges (doc_id)",
+    "CREATE INDEX IF NOT EXISTS graph_edges_date ON graph_edges (date)",
+    "CREATE TABLE IF NOT EXISTS graph_domains (uid text PRIMARY KEY, domain_id text NOT NULL, name text NOT NULL, description text)",
+    "CREATE TABLE IF NOT EXISTS graph_memberships (node_uid text NOT NULL REFERENCES graph_nodes ON DELETE CASCADE, domain_uid text NOT NULL REFERENCES graph_domains ON DELETE CASCADE, doc_ids text[] NOT NULL, projected_at timestamptz, PRIMARY KEY (node_uid, domain_uid))",
+    "CREATE TABLE IF NOT EXISTS graph_pruned (uid text PRIMARY KEY REFERENCES graph_nodes ON DELETE CASCADE, reason text NOT NULL CHECK (reason IN ('no_anchor', 'too_far')), distance int, max_hops int NOT NULL, prune_run_id bigint NOT NULL, pruned_at timestamptz NOT NULL DEFAULT now())",
+    "CREATE TABLE IF NOT EXISTS prune_runs (prune_run_id bigserial PRIMARY KEY, max_hops_setting text NOT NULL, diameter int NOT NULL, max_hops int NOT NULL, nodes int NOT NULL, edges int NOT NULL, anchors int NOT NULL, kept int NOT NULL, pruned int NOT NULL, edges_skipped int NOT NULL, run_at timestamptz NOT NULL DEFAULT now())",
+    "CREATE OR REPLACE VIEW document_running_times AS SELECT run_log_id, doc_id, min(started_at) AS started_at, max(finished_at) AS finished_at, string_agg(stage, ',' ORDER BY started_at) AS stages, bool_and(status = 'ok') AS all_ok, sum(wall_seconds) AS wall_seconds, sum(model_seconds) AS model_seconds, sum(n_calls) AS n_calls, sum(input_tokens) AS input_tokens, sum(output_tokens) AS output_tokens, sum(cache_read) AS cache_read, max(pages) AS pages, round(sum(wall_seconds) / nullif(max(pages), 0), 1) AS wall_seconds_per_page, round(sum(model_seconds) / nullif(max(pages), 0), 1) AS model_seconds_per_page FROM running_times GROUP BY run_log_id, doc_id"
+   ],
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.db.init_schema"
+   ],
+   "description": "Tables of one run (profile) schema, v0.2 (docs/agentee_v0_2/agentee_pg_schema_v0_2.mmd). Slots: {run} the run schema, {registry} the registry schema (models are foreign keys), {dim} the vector dimension of the run's embedding model. Every table and column Koeema reads is kept (docs/koeema_agentee_dependencies.md §2). Corpus waves (0.3.0, work plan A14-A17): sample_documents.wave and issuer_class (core | tail), sample_chunks.wave and gate (null = no gate: core or wave 1; name | cue = why a tail chunk passed), added in place with ALTER ... IF NOT EXISTS so existing runs migrate on init without re-running; existing rows get wave 1 and core."
+  },
+  {
+   "id": "server.database_exists",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT 1 FROM pg_database WHERE datname = %(name)s",
+   "params": {
+    "name": "string: database name"
+   },
+   "returns": "zero or one row",
+   "called_by": [
+    "agentee.db.ensure_database"
+   ],
+   "description": "Whether the configured database exists on the server."
+  },
+  {
+   "id": "server.create_database",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "CREATE DATABASE {database}",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.db.ensure_database",
+    "agentee.waves.read_dump_rows"
+   ],
+   "description": "Creates the configured database."
+  },
+  {
+   "id": "session.search_path",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SET search_path TO {run}, public",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.db.connect"
+   ],
+   "description": "Every connection of a run reads and writes its own schema (then public, for the extensions)."
+  },
+  {
+   "id": "trace.run_start",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO agent_runs (agent_run_id, agent, task_key, model_id, work_item_id, prompt_sha256, status, task) VALUES (%(agent_run_id)s, %(agent)s, %(task_key)s, %(model_id)s, %(work_item_id)s, %(prompt_sha256)s, 'RUNNING', %(task)s)",
+   "params": {
+    "agent_run_id": "string",
+    "agent": "string",
+    "task_key": "string",
+    "model_id": "string: registered model of the agent",
+    "work_item_id": "int|null: the work item",
+    "task": "string: task text",
+    "prompt_sha256": "string|null: sha256 of the agent's system prompt (instructions, ontology, tools)"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.agent.Trace.start"
+   ],
+   "description": "Opens one agent task."
+  },
+  {
+   "id": "trace.call_insert",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO model_calls (agent_run_id, agent, model_id, served_model, prompt_sha256, input_tokens, output_tokens, cache_read, cache_write, latency_ms, stop_reason, error, request, response, params, doc_id, stage, work_item_id) VALUES (%(agent_run_id)s, %(agent)s, %(model_id)s, %(served_model)s, %(prompt_sha256)s, %(input_tokens)s, %(output_tokens)s, %(cache_read)s, %(cache_write)s, %(latency_ms)s, %(stop_reason)s, %(error)s, %(request)s, %(response)s, %(params)s, %(doc_id)s, %(stage)s, %(work_item_id)s)",
+   "params": {
+    "agent_run_id": "string|null",
+    "agent": "string",
+    "model_id": "string: registered model",
+    "served_model": "string|null: name returned by the provider",
+    "prompt_sha256": "string|null",
+    "input_tokens": "int|null",
+    "output_tokens": "int|null",
+    "cache_read": "int|null",
+    "cache_write": "int|null",
+    "latency_ms": "int|null",
+    "stop_reason": "string|null",
+    "error": "string|null",
+    "request": "string: last message, at most 20,000 characters",
+    "response": "jsonb|null",
+    "params": "jsonb|null: call settings (effort, max_tokens; local server: batch_size, batch_active)",
+    "doc_id": "string|null: document the call works for (work plan C12)",
+    "stage": "string|null: EXTRACT, RESOLVE, VERIFY",
+    "work_item_id": "int|null: the work item"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.agent.Trace.call"
+   ],
+   "description": "One model call, attributed to its document, stage and work item."
+  },
+  {
+   "id": "trace.step_insert",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO agent_steps (agent_run_id, ordinal, kind, thought, tool, args, observation, error) VALUES (%(agent_run_id)s, %(ordinal)s, %(kind)s, %(thought)s, %(tool)s, %(args)s, %(observation)s, %(error)s)",
+   "params": {
+    "agent_run_id": "string",
+    "ordinal": "int",
+    "kind": "string: TOOL, FINAL, REJECTED, INVALID, REPEAT",
+    "thought": "string|null",
+    "tool": "string|null",
+    "args": "jsonb|null",
+    "observation": "string|null",
+    "error": "string|null"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.agent.Trace.step"
+   ],
+   "description": "One step of an agent task."
+  },
+  {
+   "id": "trace.run_finish",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "UPDATE agent_runs SET status = %(status)s, reason = %(reason)s, answer = %(answer)s, steps = %(steps)s, tokens = %(tokens)s, finished_at = now() WHERE agent_run_id = %(agent_run_id)s",
+   "params": {
+    "agent_run_id": "string",
+    "status": "string: COMPLETED, FALLBACK, FAILED, INTERRUPTED",
+    "reason": "string|null",
+    "answer": "jsonb|null",
+    "steps": "int",
+    "tokens": "int"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.agent.Trace.finish"
+   ],
+   "description": "Closes one agent task."
+  },
+  {
+   "id": "runlog.insert",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO run_log (command, config) VALUES (%(command)s, %(config)s) RETURNING run_log_id",
+   "params": {
+    "command": "string",
+    "config": "jsonb: whole configuration"
+   },
+   "returns": "one row: run_log_id",
+   "called_by": [
+    "agentee.cli._log"
+   ],
+   "description": "Starts a command's log row."
+  },
+  {
+   "id": "runlog.finish",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "UPDATE run_log SET finished_at = now(), summary = %(summary)s WHERE run_log_id = %(run_log_id)s",
+   "params": {
+    "run_log_id": "int",
+    "summary": "jsonb"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.cli._log"
+   ],
+   "description": "Closes a command's log row."
+  },
+  {
+   "id": "timing.model_calls_window",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT count(*) AS n, coalesce(sum(latency_ms), 0) / 1000.0 AS sec, coalesce(sum(input_tokens), 0) AS i, coalesce(sum(output_tokens), 0) AS o, coalesce(sum(cache_read), 0) AS cr, coalesce(sum(cache_write), 0) AS cw, coalesce(array_agg(DISTINCT model_id) FILTER (WHERE model_id IS NOT NULL), '{}') AS model_ids FROM model_calls WHERE created_at >= %(started)s AND created_at <= %(finished)s",
+   "params": {
+    "started": "timestamptz",
+    "finished": "timestamptz"
+   },
+   "returns": "one row",
+   "called_by": [
+    "agentee.cli._record_time"
+   ],
+   "description": "Model calls made during a stage (v0.1 time window; step 9 attributes them by doc_id and stage instead)."
+  },
+  {
+   "id": "timing.document_size",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT page_count, (SELECT count(*) FROM chunks k WHERE k.doc_id = d.doc_id) AS chunks FROM documents d WHERE doc_id = %(doc_id)s",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "zero or one row",
+   "called_by": [
+    "agentee.cli._record_time"
+   ],
+   "description": "Pages and chunks of a document."
+  },
+  {
+   "id": "timing.insert",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO running_times (run_log_id, doc_id, stage, started_at, finished_at, wall_seconds, model_seconds, n_calls, input_tokens, output_tokens, cache_read, cache_write, pages, chunks, model_ids, status, error) VALUES (%(run_log_id)s, %(doc_id)s, %(stage)s, %(started_at)s, %(finished_at)s, %(wall_seconds)s, %(model_seconds)s, %(n_calls)s, %(input_tokens)s, %(output_tokens)s, %(cache_read)s, %(cache_write)s, %(pages)s, %(chunks)s, %(model_ids)s, %(status)s, %(error)s)",
+   "params": {
+    "run_log_id": "int",
+    "doc_id": "string",
+    "stage": "string",
+    "started_at": "timestamptz",
+    "finished_at": "timestamptz",
+    "wall_seconds": "float",
+    "model_seconds": "float",
+    "n_calls": "int",
+    "input_tokens": "int",
+    "output_tokens": "int",
+    "cache_read": "int",
+    "cache_write": "int",
+    "pages": "int|null",
+    "chunks": "int|null",
+    "model_ids": "list[string]: registered models called during the stage",
+    "status": "string: ok | error",
+    "error": "string|null"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.cli._record_time"
+   ],
+   "description": "One stage of one document; appended, never updated."
+  },
+  {
+   "id": "documents.get",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT * FROM documents WHERE doc_id = %(doc_id)s",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "zero or one row",
+   "called_by": [
+    "agentee.extract.run_document",
+    "agentee.resolve.run_document",
+    "agentee.verify.run_document"
+   ],
+   "description": "One document."
+  },
+  {
+   "id": "documents.status_get",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT status FROM documents WHERE doc_id = %(doc_id)s",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "zero or one row",
+   "called_by": [
+    "agentee.cli.ingest"
+   ],
+   "description": "Status of a document."
+  },
+  {
+   "id": "documents.list_by_date",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT d.doc_id, d.status FROM documents d LEFT JOIN sample_documents s USING (doc_id) ORDER BY coalesce(s.wave, 1), d.published_at, d.doc_id",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.cli.run"
+   ],
+   "description": "Every document of the run in date order. (waves: A18, (wave, date) order; a document's wave is its sample_documents row, 1 when it has none)"
+  },
+  {
+   "id": "documents.set_error",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "UPDATE documents SET error = %(error)s, updated_at = now() WHERE doc_id = %(doc_id)s",
+   "params": {
+    "doc_id": "string",
+    "error": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.cli.run"
+   ],
+   "description": "Records a stage failure."
+  },
+  {
+   "id": "documents.set_status",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "UPDATE documents SET status = %(status)s, error = NULL, updated_at = now() WHERE doc_id = %(doc_id)s",
+   "params": {
+    "doc_id": "string",
+    "status": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.cli.run",
+    "agentee.cli.commit",
+    "agentee.graph.sync"
+   ],
+   "description": "Advances a document to the stage it completed."
+  },
+  {
+   "id": "documents.count",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT count(*) AS n FROM documents",
+   "params": {},
+   "returns": "one row: n",
+   "called_by": [
+    "agentee.sample.run",
+    "agentee.sample.run_test"
+   ],
+   "description": "Number of documents of the run."
+  },
+  {
+   "id": "status.documents",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT d.doc_id, d.status, d.page_count, d.error, (SELECT count(*) FROM chunks k WHERE k.doc_id = d.doc_id) AS chunks, (SELECT count(*) FROM mentions m WHERE m.doc_id = d.doc_id) AS mentions, (SELECT count(*) FROM relations r WHERE r.doc_id = d.doc_id) AS relations, (SELECT count(*) FROM relations r WHERE r.doc_id = d.doc_id AND r.status = 'ACCEPTED' AND r.duplicate_of IS NULL) AS accepted FROM documents d ORDER BY published_at",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.cli.status"
+   ],
+   "description": "Per-document status and counts."
+  },
+  {
+   "id": "status.calls_by_agent",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT agent, count(*) AS n, sum(input_tokens) AS i, sum(output_tokens) AS o, sum(cache_read) AS cr, sum(cache_write) AS cw, sum(latency_ms) / 1000 AS sec FROM model_calls GROUP BY agent ORDER BY agent",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.cli.status"
+   ],
+   "description": "Model calls and tokens per agent."
+  },
+  {
+   "id": "metadata.info_financiere",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "WITH lei AS (SELECT identificationsociete_iso_cd_isi AS isin, max(identificationsociete_iso_cd_lei) AS lei FROM info_financiere GROUP BY 1), gleif AS (SELECT g.isin, min(g.lei) AS lei FROM gleif_equivalences g WHERE g.isin IN (SELECT isin FROM lei WHERE lei IS NULL) GROUP BY g.isin) SELECT i.fichierdecontenu_inf_fic_nom AS file, i.identificationsociete_iso_nom_soc AS issuer, i.uin_dat_amf AS published_at, i.informationdeposee_inf_tit_inf AS title, i.identificationsociete_iso_cd_isi AS isin, coalesce(i.identificationsociete_iso_cd_lei, lei.lei, gleif.lei) AS lei, i.informationdeposee_inf_lng_inf AS language, i.sous_type_d_information AS subtype, i.url_de_recuperation AS url FROM info_financiere i LEFT JOIN lei ON lei.isin = i.identificationsociete_iso_cd_isi LEFT JOIN gleif ON gleif.isin = i.identificationsociete_iso_cd_isi",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.ingest.read_metadata_db"
+   ],
+   "description": "Document metadata of a corpus database (read only); a missing LEI comes from another row of the ISIN or GLEIF."
+  },
+  {
+   "id": "issuers.entity_insert",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO entities (entity_id, layer, cls, name, naming, is_issuer, lei, isin) VALUES (%(entity_id)s, 'org', 'Firm', %(name)s, 'named', true, %(lei)s, %(isin)s) ON CONFLICT DO NOTHING",
+   "params": {
+    "entity_id": "string: iss:<LEI or ISIN>",
+    "name": "string",
+    "lei": "string|null",
+    "isin": "string|null"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.ingest.seed_issuers"
+   ],
+   "description": "Seeds one issuer of the registry (idempotent)."
+  },
+  {
+   "id": "aliases.insert",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO entity_aliases (entity_id, alias, norm, source) VALUES (%(entity_id)s, %(alias)s, %(norm)s, %(source)s) ON CONFLICT DO NOTHING",
+   "params": {
+    "entity_id": "string",
+    "alias": "string",
+    "norm": "string: normalised alias",
+    "source": "string: metadata | mention"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.ingest.seed_issuers",
+    "agentee.resolve.add_aliases"
+   ],
+   "description": "Adds an alias (idempotent)."
+  },
+  {
+   "id": "documents.upsert_ingested",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO documents (doc_id, keyword_search, published_at, year, description, isin, lei, language, info_type, url, file_sha256, page_count, domain_id, status) VALUES (%(doc_id)s, %(keyword_search)s, %(published_at)s, %(year)s, %(description)s, %(isin)s, %(lei)s, %(language)s, %(info_type)s, %(url)s, %(file_sha256)s, %(page_count)s, %(domain_id)s, 'INGESTED') ON CONFLICT (doc_id) DO UPDATE SET file_sha256 = EXCLUDED.file_sha256, page_count = EXCLUDED.page_count, domain_id = EXCLUDED.domain_id, status = 'INGESTED', error = NULL, updated_at = now()",
+   "params": {
+    "doc_id": "string",
+    "keyword_search": "string",
+    "published_at": "timestamptz",
+    "year": "int",
+    "description": "string",
+    "isin": "string|null",
+    "lei": "string|null",
+    "language": "string|null",
+    "info_type": "string|null",
+    "url": "string",
+    "file_sha256": "string|null",
+    "page_count": "int|null",
+    "domain_id": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.ingest.ingest_document"
+   ],
+   "description": "Registers an ingested document."
+  },
+  {
+   "id": "chunks.delete_document",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "DELETE FROM chunks WHERE doc_id = %(doc_id)s",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.ingest.ingest_document"
+   ],
+   "description": "Removes a document's chunks before re-chunking."
+  },
+  {
+   "id": "doc_items.delete_document",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "DELETE FROM doc_items WHERE doc_id = %(doc_id)s",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.ingest.ingest_document"
+   ],
+   "description": "Removes a document's docling items before re-reading."
+  },
+  {
+   "id": "doc_items.insert",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO doc_items (doc_id, ordinal, label, page, level, text, kept) VALUES (%(doc_id)s, %(ordinal)s, %(label)s, %(page)s, %(level)s, %(text)s, %(kept)s)",
+   "params": {
+    "doc_id": "string",
+    "ordinal": "int",
+    "label": "string",
+    "page": "int|null",
+    "level": "int|null",
+    "text": "string",
+    "kept": "bool"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.ingest.ingest_document"
+   ],
+   "description": "One docling item (executemany)."
+  },
+  {
+   "id": "chunks.insert",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO chunks (chunk_id, doc_id, seq, page_start, page_end, section_path, item_first, item_last, text, selected) VALUES (%(chunk_id)s, %(doc_id)s, %(seq)s, %(page_start)s, %(page_end)s, %(section_path)s, %(item_first)s, %(item_last)s, %(text)s, %(selected)s)",
+   "params": {
+    "chunk_id": "string",
+    "doc_id": "string",
+    "seq": "int",
+    "page_start": "int|null",
+    "page_end": "int|null",
+    "section_path": "string",
+    "item_first": "int",
+    "item_last": "int",
+    "text": "string",
+    "selected": "bool"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.ingest.ingest_document"
+   ],
+   "description": "One chunk (executemany)."
+  },
+  {
+   "id": "sample.any_chunk",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT 1 FROM sample_chunks LIMIT 1",
+   "params": {},
+   "returns": "zero or one row",
+   "called_by": [
+    "agentee.ingest.sampled_chunks"
+   ],
+   "description": "Whether the run has a sample."
+  },
+  {
+   "id": "sample.picked_chunks_of_document",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT chunk_id FROM sample_chunks WHERE doc_id = %(doc_id)s AND picked_by IS NOT NULL",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.ingest.sampled_chunks"
+   ],
+   "description": "Chunks of a document picked by the sample."
+  },
+  {
+   "id": "sample.picked_documents",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT doc_id, min(wave) AS wave FROM sample_chunks WHERE picked_by IS NOT NULL GROUP BY doc_id",
+   "params": {},
+   "returns": "rows: doc_id, wave",
+   "called_by": [
+    "agentee.cli._docs",
+    "agentee.sample.run_test"
+   ],
+   "description": "Documents with at least one picked chunk."
+  },
+  {
+   "id": "sample.picked_count",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT count(*) AS n FROM sample_chunks WHERE picked_by IS NOT NULL",
+   "params": {},
+   "returns": "one row: n",
+   "called_by": [
+    "useful_tools/restart.sh"
+   ],
+   "description": "Number of picked chunks of the run."
+  },
+  {
+   "id": "sample.chunk_scores",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT chunk_id, chars, score FROM sample_chunks",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.sample.run"
+   ],
+   "description": "Cue scores already computed (reused unless --rescore)."
+  },
+  {
+   "id": "sample.source_extracted_chunks",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT chunk_id FROM {source}.chunks WHERE selected AND status = 'EXTRACTED'",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.sample.run"
+   ],
+   "description": "Chunks another run processed (Test 2 subset)."
+  },
+  {
+   "id": "sample.source_chunk_scores",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT chunk_id, chars, score FROM {source}.sample_chunks",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.sample.run"
+   ],
+   "description": "Cue scores of another run (same corpus and chunker)."
+  },
+  {
+   "id": "sample.source_picked",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT c.chunk_id, c.doc_id, c.issuer, c.year, c.chars, c.score, c.wave, d.language, d.info_type, d.chars AS doc_chars, d.issuer_class FROM {source}.sample_chunks c JOIN {source}.sample_documents d USING (doc_id) WHERE c.picked_by IS NOT NULL",
+   "params": {},
+   "returns": "rows: chunk_id, doc_id, issuer, year, chars, score, wave, language, info_type, doc_chars, issuer_class",
+   "called_by": [
+    "agentee.sample.run_test"
+   ],
+   "description": "Picked chunks of another run, with their documents (test sample)."
+  },
+  {
+   "id": "sample.delete_chunks",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "DELETE FROM sample_chunks",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.sample.run",
+    "agentee.sample.run_test"
+   ],
+   "description": "Clears the run's sample before writing a new one."
+  },
+  {
+   "id": "sample.delete_documents",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "DELETE FROM sample_documents",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.sample.run",
+    "agentee.sample.run_test"
+   ],
+   "description": "Clears the run's sample documents."
+  },
+  {
+   "id": "sample.document_insert",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO sample_documents (doc_id, issuer, year, language, info_type, chars, decision, pair_of) VALUES (%(doc_id)s, %(issuer)s, %(year)s, %(language)s, %(info_type)s, %(chars)s, %(decision)s, %(pair_of)s)",
+   "params": {
+    "doc_id": "string",
+    "issuer": "string|null",
+    "year": "int",
+    "language": "string|null",
+    "info_type": "string|null",
+    "chars": "int",
+    "decision": "string",
+    "pair_of": "string|null"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.sample.run",
+    "agentee.sample.run_test"
+   ],
+   "description": "One corpus document and its decision."
+  },
+  {
+   "id": "sample.chunk_insert",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO sample_chunks (chunk_id, doc_id, issuer, year, chars, score, picked_by, subset_of) VALUES (%(chunk_id)s, %(doc_id)s, %(issuer)s, %(year)s, %(chars)s, %(score)s, %(picked_by)s, %(subset_of)s)",
+   "params": {
+    "chunk_id": "string",
+    "doc_id": "string",
+    "issuer": "string|null",
+    "year": "int",
+    "chars": "int",
+    "score": "float",
+    "picked_by": "string|null: cell_minimum, score, test",
+    "subset_of": "string|null"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.sample.run",
+    "agentee.sample.run_test"
+   ],
+   "description": "One candidate chunk and its score."
+  },
+  {
+   "id": "chunks.of_document",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT * FROM chunks WHERE doc_id = %(doc_id)s ORDER BY seq",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.extract.run_document"
+   ],
+   "description": "Every chunk of a document in order."
+  },
+  {
+   "id": "relations.delete_chunk",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "DELETE FROM relations WHERE chunk_id = %(chunk_id)s",
+   "params": {
+    "chunk_id": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.extract.save"
+   ],
+   "description": "Removes a chunk's relations before saving a new extraction."
+  },
+  {
+   "id": "mentions.delete_chunk",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "DELETE FROM mentions WHERE chunk_id = %(chunk_id)s",
+   "params": {
+    "chunk_id": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.extract.save"
+   ],
+   "description": "Removes a chunk's mentions before saving a new extraction."
+  },
+  {
+   "id": "chunks.set_status",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "UPDATE chunks SET status = %(status)s WHERE chunk_id = %(chunk_id)s",
+   "params": {
+    "chunk_id": "string",
+    "status": "string: EXTRACTED | FAILED"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.extract.save"
+   ],
+   "description": "Extraction outcome of a chunk."
+  },
+  {
+   "id": "mentions.insert",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO mentions (mention_id, chunk_id, doc_id, sid, char_start, char_end, text, layer, cls, naming, issuer_ref, extractor_run_id) VALUES (%(mention_id)s, %(chunk_id)s, %(doc_id)s, %(sid)s, %(char_start)s, %(char_end)s, %(text)s, %(layer)s, %(cls)s, %(naming)s, %(issuer_ref)s, %(extractor_run_id)s)",
+   "params": {
+    "mention_id": "string",
+    "chunk_id": "string",
+    "doc_id": "string",
+    "sid": "int|null: sentence of the mention",
+    "char_start": "int|null",
+    "char_end": "int|null",
+    "text": "string",
+    "layer": "string",
+    "cls": "string",
+    "naming": "string",
+    "issuer_ref": "bool",
+    "extractor_run_id": "string: agent run that extracted it"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.extract.save"
+   ],
+   "description": "One extracted mention."
+  },
+  {
+   "id": "relations.insert",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO relations (relation_id, doc_id, chunk_id, predicate, subj_mention, obj_mention, sids, quote, quote_hash, quote_chunk, extractor_run_id) VALUES (%(relation_id)s, %(doc_id)s, %(chunk_id)s, %(predicate)s, %(subj_mention)s, %(obj_mention)s, %(sids)s, %(quote)s, %(quote_hash)s, %(quote_chunk)s, %(extractor_run_id)s)",
+   "params": {
+    "relation_id": "string",
+    "doc_id": "string",
+    "chunk_id": "string",
+    "predicate": "string",
+    "subj_mention": "string",
+    "obj_mention": "string",
+    "sids": "list[int]|null: cited sentences",
+    "quote": "string",
+    "quote_hash": "string",
+    "quote_chunk": "string",
+    "extractor_run_id": "string: agent run that extracted it"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.extract.save"
+   ],
+   "description": "One relation draft."
+  },
+  {
+   "id": "entities.insert",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO entities (entity_id, layer, cls, name, naming, scope_doc_id, embedding, embedding_model_id) VALUES (%(entity_id)s, %(layer)s, %(cls)s, %(name)s, %(naming)s, %(scope_doc_id)s, %(embedding)s, %(embedding_model_id)s)",
+   "params": {
+    "entity_id": "string",
+    "layer": "string",
+    "cls": "string",
+    "name": "string",
+    "naming": "string",
+    "scope_doc_id": "string|null: generic terms only",
+    "embedding": "vector|null: named entities only",
+    "embedding_model_id": "string|null: the run's embedding model when embedding is set"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.resolve.new_entity"
+   ],
+   "description": "A new entity from a mention group."
+  },
+  {
+   "id": "entities.candidates",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "WITH trg AS (SELECT a.entity_id, max(similarity(a.norm, %(norm)s)) AS trigram FROM entity_aliases a JOIN entities e USING (entity_id) WHERE e.layer = %(layer)s AND e.naming = 'named' AND a.norm %% %(norm)s GROUP BY a.entity_id), vec AS (SELECT entity_id, 1 - (embedding <=> %(vec)s) AS cosine FROM entities WHERE layer = %(layer)s AND naming = 'named' AND embedding IS NOT NULL ORDER BY embedding <=> %(vec)s LIMIT 20) SELECT e.entity_id, e.name, e.cls, e.is_issuer, coalesce(t.trigram, 0) AS trigram, coalesce(v.cosine, 1 - (e.embedding <=> %(vec)s)) AS cosine FROM entities e LEFT JOIN trg t USING (entity_id) LEFT JOIN vec v USING (entity_id) WHERE (t.entity_id IS NOT NULL OR v.entity_id IS NOT NULL)",
+   "params": {
+    "norm": "string: normalised name",
+    "layer": "string: org | tech",
+    "vec": "vector: embedding of the name"
+   },
+   "returns": "rows: candidates before thresholds",
+   "called_by": [
+    "agentee.resolve.candidates"
+   ],
+   "description": "Named entities of the layer close to a name by trigram (pg_trgm) or embedding cosine (top 20)."
+  },
+  {
+   "id": "entities.profile_core",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT entity_id, layer, cls, name, naming, is_issuer, lei, isin, profile_note FROM entities WHERE entity_id = %(entity_id)s",
+   "params": {
+    "entity_id": "string"
+   },
+   "returns": "zero or one row",
+   "called_by": [
+    "agentee.resolve.profile"
+   ],
+   "description": "Identity of an entity, for its profile."
+  },
+  {
+   "id": "entities.aliases_sample",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT alias FROM entity_aliases WHERE entity_id = %(entity_id)s LIMIT 12",
+   "params": {
+    "entity_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.resolve.profile"
+   ],
+   "description": "Up to 12 aliases of an entity."
+  },
+  {
+   "id": "entities.seen_in",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT m.doc_id, m.text, c.text AS chunk FROM mentions m JOIN chunks c USING (chunk_id) WHERE m.entity_id = %(entity_id)s ORDER BY m.mention_id LIMIT 3",
+   "params": {
+    "entity_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.resolve.profile"
+   ],
+   "description": "Up to 3 mentions of an entity with their chunk text."
+  },
+  {
+   "id": "entities.relation_counts",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT predicate, count(*) AS n FROM relations WHERE subj_entity = %(entity_id)s OR obj_entity = %(entity_id)s GROUP BY predicate",
+   "params": {
+    "entity_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.resolve.profile"
+   ],
+   "description": "Relations of an entity per predicate."
+  },
+  {
+   "id": "entities.layer_naming",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT layer, naming FROM entities WHERE entity_id = %(entity_id)s",
+   "params": {
+    "entity_id": "string"
+   },
+   "returns": "zero or one row",
+   "called_by": [
+    "agentee.resolve.make_spec"
+   ],
+   "description": "Layer and naming (SAME guard)."
+  },
+  {
+   "id": "entities.exists",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT 1 FROM entities WHERE entity_id = %(entity_id)s",
+   "params": {
+    "entity_id": "string"
+   },
+   "returns": "zero or one row",
+   "called_by": [
+    "agentee.resolve.run_document"
+   ],
+   "description": "Whether an entity exists (the document's issuer)."
+  },
+  {
+   "id": "aliases.norms_of_entity",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT norm FROM entity_aliases WHERE entity_id = %(entity_id)s",
+   "params": {
+    "entity_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.resolve.run_document"
+   ],
+   "description": "Normalised aliases of the issuer."
+  },
+  {
+   "id": "mentions.unresolved_of_document",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT m.*, c.text AS chunk_text FROM mentions m JOIN chunks c USING (chunk_id) WHERE m.doc_id = %(doc_id)s AND m.resolution IS NULL ORDER BY m.mention_id",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.resolve.run_document"
+   ],
+   "description": "Mentions still to resolve, with their chunk text."
+  },
+  {
+   "id": "entities.append_note",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "UPDATE entities SET profile_note = coalesce(profile_note || '; ', '') || %(note)s WHERE entity_id = %(entity_id)s",
+   "params": {
+    "entity_id": "string",
+    "note": "string: at most 200 characters"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.resolve.run_document"
+   ],
+   "description": "Appends an audit note (e.g. parent group of a brand)."
+  },
+  {
+   "id": "entities.set_note",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "UPDATE entities SET profile_note = %(note)s WHERE entity_id = %(entity_id)s",
+   "params": {
+    "entity_id": "string",
+    "note": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.resolve.resolve_group"
+   ],
+   "description": "Sets the audit note of a new entity."
+  },
+  {
+   "id": "resolution.upsert",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO resolution_decisions (doc_id, group_key, mention_ids, decision, entity_id, rule, candidates, low_confidence, rationale, agent_run_id) VALUES (%(doc_id)s, %(group_key)s, %(mention_ids)s, %(decision)s, %(entity_id)s, %(rule)s, %(candidates)s, %(low_confidence)s, %(rationale)s, %(agent_run_id)s) ON CONFLICT (doc_id, group_key) DO UPDATE SET decision = EXCLUDED.decision, entity_id = EXCLUDED.entity_id, rule = EXCLUDED.rule",
+   "params": {
+    "doc_id": "string",
+    "group_key": "string",
+    "mention_ids": "list[string]",
+    "decision": "string",
+    "entity_id": "string|null",
+    "rule": "string",
+    "candidates": "jsonb",
+    "low_confidence": "bool",
+    "rationale": "string|null",
+    "agent_run_id": "string|null"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.resolve.run_document"
+   ],
+   "description": "Decision for one group of identical mentions."
+  },
+  {
+   "id": "mentions.set_resolution",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "UPDATE mentions SET entity_id = %(entity_id)s, resolution = %(resolution)s WHERE mention_id = ANY(%(mention_ids)s)",
+   "params": {
+    "mention_ids": "list[string]",
+    "entity_id": "string|null",
+    "resolution": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.resolve.run_document"
+   ],
+   "description": "Applies a group decision to its mentions."
+  },
+  {
+   "id": "relations.set_entities_of_document",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "UPDATE relations r SET subj_entity = ms.entity_id, obj_entity = mo.entity_id FROM mentions ms, mentions mo WHERE r.doc_id = %(doc_id)s AND ms.mention_id = r.subj_mention AND mo.mention_id = r.obj_mention",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.resolve.run_document"
+   ],
+   "description": "Relations take the entities of their mentions."
+  },
+  {
+   "id": "entities.generic_in_document",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT e.entity_id FROM entities e JOIN entity_aliases a USING (entity_id) WHERE e.scope_doc_id = %(doc_id)s AND e.layer = 'tech' AND a.norm = %(norm)s LIMIT 1",
+   "params": {
+    "doc_id": "string",
+    "norm": "string"
+   },
+   "returns": "zero or one row",
+   "called_by": [
+    "agentee.resolve.resolve_group"
+   ],
+   "description": "Generic technical term already created in this document (rule 3)."
+  },
+  {
+   "id": "entities.named_by_alias",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT DISTINCT e.entity_id FROM entities e JOIN entity_aliases a USING (entity_id) WHERE e.layer = %(layer)s AND e.naming = 'named' AND a.norm = %(norm)s",
+   "params": {
+    "layer": "string",
+    "norm": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.resolve.resolve_group"
+   ],
+   "description": "Named entities with exactly this normalised alias (rule 2)."
+  },
+  {
+   "id": "checks.draft_relations",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT r.*, ms.text AS subj_text, mo.text AS obj_text, ms.resolution AS subj_res, mo.resolution AS obj_res, es.layer AS subj_layer, eo.layer AS obj_layer, c.text AS quote_text FROM relations r JOIN mentions ms ON ms.mention_id = r.subj_mention JOIN mentions mo ON mo.mention_id = r.obj_mention LEFT JOIN entities es ON es.entity_id = r.subj_entity LEFT JOIN entities eo ON eo.entity_id = r.obj_entity JOIN chunks c ON c.chunk_id = r.quote_chunk WHERE r.doc_id = %(doc_id)s AND r.status = 'DRAFT' ORDER BY r.relation_id",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.verify.run_checks"
+   ],
+   "description": "Draft relations of a document with what the code checks need."
+  },
+  {
+   "id": "checks.leads",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT predicate || '|' || subj_entity || '|' || obj_entity AS key, relation_id FROM relations WHERE doc_id = %(doc_id)s AND status IN ('CHECKED', 'FLAGGED', 'ACCEPTED') AND duplicate_of IS NULL",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.verify.run_checks"
+   ],
+   "description": "Lead relations already checked (duplicates key)."
+  },
+  {
+   "id": "relations.set_check",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "UPDATE relations SET status = %(status)s, reject_reason = %(reject_reason)s, flag_reason = %(flag_reason)s, duplicate_of = %(duplicate_of)s, updated_at = now() WHERE relation_id = %(relation_id)s",
+   "params": {
+    "relation_id": "string",
+    "status": "string",
+    "reject_reason": "string|null",
+    "flag_reason": "string|null",
+    "duplicate_of": "string|null"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.verify.run_checks"
+   ],
+   "description": "Outcome of the code checks."
+  },
+  {
+   "id": "verify.flagged",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT r.*, ms.text AS subj_text, mo.text AS obj_text, es.name AS subj_name, es.cls AS subj_cls, eo.name AS obj_name, eo.cls AS obj_cls, c.text AS passage, c.seq, c.doc_id AS cdoc FROM relations r JOIN mentions ms ON ms.mention_id = r.subj_mention JOIN mentions mo ON mo.mention_id = r.obj_mention JOIN entities es ON es.entity_id = r.subj_entity JOIN entities eo ON eo.entity_id = r.obj_entity JOIN chunks c ON c.chunk_id = r.quote_chunk WHERE r.doc_id = %(doc_id)s AND r.status = 'FLAGGED' ORDER BY r.relation_id",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.verify.run_document"
+   ],
+   "description": "Flagged relations of a document with names and passage, for the verifier."
+  },
+  {
+   "id": "chunks.texts_of_document",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT chunk_id, seq, text FROM chunks WHERE doc_id = %(doc_id)s",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.verify.run_document"
+   ],
+   "description": "Chunk texts of a document (read_neighbor)."
+  },
+  {
+   "id": "verification.upsert",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "INSERT INTO verification_decisions (relation_id, verdict, rationale, agent_run_id) VALUES (%(relation_id)s, %(verdict)s, %(rationale)s, %(agent_run_id)s) ON CONFLICT (relation_id) DO UPDATE SET verdict = EXCLUDED.verdict, rationale = EXCLUDED.rationale, agent_run_id = EXCLUDED.agent_run_id",
+   "params": {
+    "relation_id": "string",
+    "verdict": "string: ACCEPT | REJECT",
+    "rationale": "string",
+    "agent_run_id": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.verify.run_document"
+   ],
+   "description": "Verdict of the verifier on one relation."
+  },
+  {
+   "id": "relations.set_verdict",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "UPDATE relations SET status = %(status)s, reject_reason = %(reject_reason)s, verifier_run_id = %(verifier_run_id)s, updated_at = now() WHERE relation_id = %(relation_id)s",
+   "params": {
+    "relation_id": "string",
+    "status": "string: ACCEPTED | REJECTED",
+    "reject_reason": "string|null",
+    "verifier_run_id": "string: agent run that judged it"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.verify.run_document"
+   ],
+   "description": "Applies the verdict to the relation."
+  },
+  {
+   "id": "commit.document",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT doc_id, published_at, year, domain_id FROM documents WHERE doc_id = %(doc_id)s",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "one row",
+   "called_by": [
+    "agentee.graph.commit_pg"
+   ],
+   "description": "Date and domain of the committed document."
+  },
+  {
+   "id": "commit.relations",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT r.relation_id, r.predicate, r.subj_entity, r.obj_entity, r.chunk_id, r.quote_chunk, r.quote_hash, coalesce(array_agg(d.quote_hash) FILTER (WHERE d.relation_id IS NOT NULL), '{}') AS dup_hashes, coalesce(array_agg(d.chunk_id) FILTER (WHERE d.relation_id IS NOT NULL), '{}') AS dup_chunks, ex.model_id AS extractor_model_id, ve.model_id AS verifier_model_id, coalesce((SELECT array_agg(DISTINCT ar.model_id ORDER BY ar.model_id) FROM resolution_decisions rd JOIN agent_runs ar ON ar.agent_run_id = rd.agent_run_id WHERE rd.doc_id = r.doc_id AND (r.subj_mention = ANY(rd.mention_ids) OR r.obj_mention = ANY(rd.mention_ids))), '{}') AS resolver_model_ids FROM relations r LEFT JOIN relations d ON d.duplicate_of = r.relation_id LEFT JOIN agent_runs ex ON ex.agent_run_id = r.extractor_run_id LEFT JOIN agent_runs ve ON ve.agent_run_id = r.verifier_run_id WHERE r.doc_id = %(doc_id)s AND r.status = 'ACCEPTED' AND r.duplicate_of IS NULL GROUP BY r.relation_id, ex.model_id, ve.model_id",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.graph.commit_pg"
+   ],
+   "description": "Accepted lead relations of a document, their duplicates' hashes and chunks, and the models that extracted, verified (null when accepted by code) and resolved (agent decisions on either mention) them."
+  },
+  {
+   "id": "commit.entities",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT entity_id, layer, cls, name, naming, is_issuer, lei, isin, scope_doc_id FROM entities WHERE entity_id = ANY(%(entity_ids)s)",
+   "params": {
+    "entity_ids": "list[string]"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.graph.commit_pg"
+   ],
+   "description": "Endpoints of the committed relations."
+  },
+  {
+   "id": "graph.constraint_primitive",
+   "version": "0.2.0",
+   "language": "cypher",
+   "query": "CREATE CONSTRAINT primitive_uid IF NOT EXISTS FOR (n:Primitive) REQUIRE n.uid IS UNIQUE",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.init"
+   ],
+   "description": "Primitive nodes are keyed by uid = ns:entity_id."
+  },
+  {
+   "id": "graph.constraint_domain",
+   "version": "0.2.0",
+   "language": "cypher",
+   "query": "CREATE CONSTRAINT domain_uid IF NOT EXISTS FOR (n:EconomicDomain) REQUIRE n.uid IS UNIQUE",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.init"
+   ],
+   "description": "Domain nodes are keyed by uid = ns:domain_id."
+  },
+  {
+   "id": "graph.delete_document_edges",
+   "version": "0.2.0",
+   "language": "cypher",
+   "query": "MATCH ()-[e {ns:$ns, doc_id:$doc}]->() DELETE e",
+   "params": {
+    "ns": "string: run",
+    "doc": "string: doc_id"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.project"
+   ],
+   "description": "A re-commit replaces the document's edges (idempotent commit)."
+  },
+  {
+   "id": "graph.prune_memberships",
+   "version": "0.2.0",
+   "language": "cypher",
+   "query": "MATCH (n:Primitive {ns: $ns})-[m:MEMBERSHIP_DOMAIN]->() WHERE NOT (n)-[:CONTROLS|COORDINATES_WITH|HAS_COMPLEMENTARITY_WITH]-() DELETE m",
+   "params": {
+    "ns": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.project"
+   ],
+   "description": "A primitive left without structural edges is no longer a member."
+  },
+  {
+   "id": "graph.count_primitives",
+   "version": "0.2.0",
+   "language": "cypher",
+   "query": "MATCH (n:Primitive {ns: $ns}) RETURN count(n) AS c",
+   "params": {
+    "ns": "string"
+   },
+   "returns": "one row: c",
+   "called_by": [
+    "agentee.graph.counts"
+   ],
+   "description": "Primitive nodes of a run."
+  },
+  {
+   "id": "graph.count_edges_by_type",
+   "version": "0.2.0",
+   "language": "cypher",
+   "query": "MATCH ()-[e {ns: $ns}]->() RETURN type(e) AS t, count(e) AS c",
+   "params": {
+    "ns": "string"
+   },
+   "returns": "rows: t, c",
+   "called_by": [
+    "agentee.graph.counts"
+   ],
+   "description": "Edges of a run per type."
+  },
+  {
+   "id": "graph.delete_run_primitives",
+   "version": "0.2.0",
+   "language": "cypher",
+   "query": "MATCH (n:Primitive {ns: $ns}) DETACH DELETE n",
+   "params": {
+    "ns": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.delete_namespace"
+   ],
+   "description": "Erases a run's primitives and their edges."
+  },
+  {
+   "id": "graph.delete_run_domains",
+   "version": "0.2.0",
+   "language": "cypher",
+   "query": "MATCH (n:EconomicDomain {ns: $ns}) DETACH DELETE n",
+   "params": {
+    "ns": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.delete_namespace"
+   ],
+   "description": "Erases a run's domain nodes."
+  },
+  {
+   "id": "compare.accepted_edges",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT r.doc_id, r.predicate, es.entity_id AS s_id, es.name AS s_name, es.layer AS s_layer, es.is_issuer AS s_iss, eo.entity_id AS o_id, eo.name AS o_name, eo.layer AS o_layer, eo.is_issuer AS o_iss FROM relations r JOIN entities es ON es.entity_id = r.subj_entity JOIN entities eo ON eo.entity_id = r.obj_entity WHERE r.status = 'ACCEPTED' AND r.duplicate_of IS NULL",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.compare.load"
+   ],
+   "description": "Accepted lead relations with endpoint names (cross-run comparison)."
+  },
+  {
+   "id": "compare.calls_by_agent",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT agent, count(*) AS n, sum(latency_ms) / 1000.0 AS sec, sum(input_tokens) AS i, sum(output_tokens) AS o FROM model_calls GROUP BY agent",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.compare.load"
+   ],
+   "description": "Calls, time and tokens per agent."
+  },
+  {
+   "id": "compare.runs_by_status",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT agent, status, count(*) AS n, avg(steps) AS st FROM agent_runs GROUP BY 1, 2",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.compare.load"
+   ],
+   "description": "Agent runs per status with mean steps."
+  },
+  {
+   "id": "compare.resolution_rules",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT rule, decision, count(*) AS n FROM resolution_decisions GROUP BY 1, 2",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.compare.load"
+   ],
+   "description": "Resolution decisions per rule."
+  },
+  {
+   "id": "compare.relations_by_status",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT status, count(*) AS n FROM relations GROUP BY 1",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.compare.load"
+   ],
+   "description": "Relations per status."
+  },
+  {
+   "id": "compare.entities_by_kind",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT layer, naming, count(*) AS n FROM entities GROUP BY 1, 2",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.compare.load"
+   ],
+   "description": "Entities per layer and naming."
+  },
+  {
+   "id": "compare.models",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT model_id, served_model, count(*) AS n FROM model_calls GROUP BY 1, 2",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.compare.load"
+   ],
+   "description": "Calls per served model."
+  },
+  {
+   "id": "reset.count.relations",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT (SELECT count(*) FROM verification_decisions) AS \"verification_decisions\", (SELECT count(*) FROM relations WHERE status <> 'DRAFT') AS \"relations (checked, back to DRAFT)\", (SELECT count(*) FROM agent_runs WHERE agent = 'verifier') AS \"agent_runs (verifier)\", (SELECT count(*) FROM graph_edges) AS \"graph_edges (mirror)\", (SELECT count(*) FROM graph_nodes) AS \"graph_nodes (mirror)\"",
+   "params": {},
+   "returns": "one row",
+   "called_by": [
+    "agentee.reset.main"
+   ],
+   "description": "What reset --from relations erases."
+  },
+  {
+   "id": "reset.count.resolution",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT (SELECT count(*) FROM resolution_decisions) AS \"resolution_decisions\", (SELECT count(*) FROM entities WHERE NOT is_issuer) AS \"entities (from mentions)\", (SELECT count(*) FROM entity_aliases WHERE source = 'mention') AS \"entity_aliases (from mentions)\", (SELECT count(*) FROM agent_runs WHERE agent = 'resolver') AS \"agent_runs (resolver)\"",
+   "params": {},
+   "returns": "one row",
+   "called_by": [
+    "agentee.reset.main"
+   ],
+   "description": "What reset --from resolution adds."
+  },
+  {
+   "id": "reset.count.entities",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT (SELECT count(*) FROM mentions) AS \"mentions\", (SELECT count(*) FROM relations) AS \"relations\", (SELECT count(*) FROM agent_runs) AS \"agent_runs (all)\", (SELECT count(*) FROM model_calls) AS \"model_calls\", (SELECT count(*) FROM extraction_repairs) AS \"extraction_repairs\", (SELECT count(*) FROM work_items) AS \"work_items\", (SELECT count(*) FROM triage_decisions) AS \"triage_decisions\"",
+   "params": {},
+   "returns": "one row",
+   "called_by": [
+    "agentee.reset.main"
+   ],
+   "description": "What reset --from entities adds."
+  },
+  {
+   "id": "reset.count.chunks",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT (SELECT count(*) FROM chunks) AS \"chunks\", (SELECT count(*) FROM sentences) AS \"sentences\", (SELECT count(*) FROM doc_items) AS \"doc_items\"",
+   "params": {},
+   "returns": "one row",
+   "called_by": [
+    "agentee.reset.main"
+   ],
+   "description": "What reset --from chunks adds."
+  },
+  {
+   "id": "reset.count.all",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT (SELECT count(*) FROM documents) AS \"documents\", (SELECT count(*) FROM entities WHERE is_issuer) AS \"entities (issuer registry)\", (SELECT count(*) FROM run_log) AS \"run_log\", (SELECT count(*) FROM sample_chunks) AS \"sample_chunks\"",
+   "params": {},
+   "returns": "one row",
+   "called_by": [
+    "agentee.reset.main"
+   ],
+   "description": "What reset --from all adds."
+  },
+  {
+   "id": "reset.count.running_times",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "SELECT count(*) AS n FROM running_times",
+   "params": {},
+   "returns": "one row: n",
+   "called_by": [
+    "agentee.reset.main"
+   ],
+   "description": "Timing rows (kept at every level)."
+  },
+  {
+   "id": "reset.delete.relations",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": [
+    "DELETE FROM graph_memberships",
+    "DELETE FROM graph_edges",
+    "DELETE FROM graph_nodes",
+    "DELETE FROM graph_domains",
+    "DELETE FROM verification_decisions",
+    "DELETE FROM agent_runs WHERE agent = 'verifier'",
+    "UPDATE relations SET status = 'DRAFT', reject_reason = NULL, flag_reason = NULL, duplicate_of = NULL, verifier_run_id = NULL",
+    "DELETE FROM work_items WHERE stage IN ('VERIFY', 'COMMIT')",
+    "UPDATE documents SET status = 'RESOLVED' WHERE status IN ('VERIFIED', 'COMMITTED_PG', 'COMMITTED')"
+   ],
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.reset.main"
+   ],
+   "description": "Verification, checks and commit redone (agent runs cascade to their steps and calls)."
+  },
+  {
+   "id": "reset.delete.resolution",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": [
+    "DELETE FROM resolution_decisions",
+    "UPDATE mentions SET entity_id = NULL, resolution = NULL",
+    "UPDATE relations SET subj_entity = NULL, obj_entity = NULL",
+    "DELETE FROM entity_aliases WHERE source = 'mention'",
+    "DELETE FROM entities WHERE NOT is_issuer",
+    "UPDATE entities SET profile_note = NULL",
+    "DELETE FROM agent_runs WHERE agent = 'resolver'",
+    "DELETE FROM work_items WHERE stage = 'RESOLVE'",
+    "UPDATE documents SET status = 'EXTRACTED' WHERE status IN ('RESOLVED', 'VERIFIED', 'COMMITTED_PG', 'COMMITTED')"
+   ],
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.reset.main"
+   ],
+   "description": "Resolution redone."
+  },
+  {
+   "id": "reset.delete.entities",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": [
+    "DELETE FROM relations",
+    "DELETE FROM mentions",
+    "DELETE FROM extraction_repairs",
+    "DELETE FROM agent_runs",
+    "DELETE FROM model_calls",
+    "DELETE FROM work_items",
+    "DELETE FROM triage_decisions",
+    "UPDATE chunks SET status = 'NEW'",
+    "UPDATE documents SET status = 'INGESTED' WHERE status NOT IN ('NEW', 'INGESTED')"
+   ],
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.reset.main"
+   ],
+   "description": "Extraction and triage redone."
+  },
+  {
+   "id": "reset.delete.chunks",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": [
+    "DELETE FROM chunks",
+    "DELETE FROM doc_items",
+    "UPDATE documents SET status = 'NEW', error = NULL"
+   ],
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.reset.main"
+   ],
+   "description": "Chunking redone (sentences go with their chunks)."
+  },
+  {
+   "id": "reset.delete.all",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": [
+    "DELETE FROM entity_aliases",
+    "DELETE FROM entities",
+    "DELETE FROM documents",
+    "DELETE FROM run_log",
+    "DELETE FROM sample_chunks",
+    "DELETE FROM sample_documents"
+   ],
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.reset.main"
+   ],
+   "description": "Everything of the run except running_times."
+  },
+  {
+   "id": "run.drop_schema",
+   "version": "0.2.0",
+   "language": "postgresql",
+   "query": "DROP SCHEMA IF EXISTS {run} CASCADE",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.reset.main",
+    "tests/test_e2e_mock.py"
+   ],
+   "description": "Drops one run schema with everything in it (reset --from schema; tests)."
+  },
+  {
+   "id": "sentences.insert",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO sentences (chunk_id, sid, char_start, char_end, text) VALUES (%(chunk_id)s, %(sid)s, %(char_start)s, %(char_end)s, %(text)s)",
+   "params": {
+    "chunk_id": "string",
+    "sid": "int: 1-based",
+    "char_start": "int: offset in the chunk text",
+    "char_end": "int: exclusive",
+    "text": "string: chunk text[char_start:char_end]"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.ingest.ingest_document"
+   ],
+   "description": "One numbered sentence of a chunk (executemany; work plan C1)."
+  },
+  {
+   "id": "sentences.of_chunk",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT sid, char_start, char_end, text FROM sentences WHERE chunk_id = %(chunk_id)s ORDER BY sid",
+   "params": {
+    "chunk_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.ingest.chunk_sentences"
+   ],
+   "description": "Numbered sentences of a chunk."
+  },
+  {
+   "id": "wipe.schemas_present",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT n.nspname AS schema, count(c.oid) FILTER (WHERE c.relkind = 'r') AS tables, pg_size_pretty(coalesce(sum(pg_total_relation_size(c.oid)) FILTER (WHERE c.relkind = 'r'), 0)) AS size FROM pg_namespace n LEFT JOIN pg_class c ON c.relnamespace = n.oid WHERE n.nspname = ANY(%(names)s) GROUP BY n.nspname ORDER BY n.nspname",
+   "params": {
+    "names": "list[string]: agentee schemas (profiles and registry)"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.wipe.main"
+   ],
+   "description": "Which agentee schemas exist, with table count and size."
+  },
+  {
+   "id": "wipe.other_schemas",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT nspname AS schema FROM pg_namespace WHERE nspname <> ALL(%(names)s) AND nspname NOT LIKE 'pg\\_%%' AND nspname NOT IN ('information_schema', 'public') ORDER BY 1",
+   "params": {
+    "names": "list[string]: agentee schemas"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.wipe.main"
+   ],
+   "description": "Schemas of the database agentee does not manage (Koeema's, leftovers): listed, never dropped."
+  },
+  {
+   "id": "wipe.drop_schema",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "DROP SCHEMA IF EXISTS {run} CASCADE",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.wipe.main"
+   ],
+   "description": "Drops one agentee schema (a profile's run schema or the registry)."
+  },
+  {
+   "id": "wipe.nodes_by_run",
+   "version": "0.2.1",
+   "language": "cypher",
+   "query": "MATCH (n) WHERE n.ns IN $runs RETURN n.ns AS ns, count(n) AS c ORDER BY ns",
+   "params": {
+    "runs": "list[string]: profiles"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.wipe.main"
+   ],
+   "description": "Agentee nodes per run namespace."
+  },
+  {
+   "id": "wipe.delete_batch",
+   "version": "0.2.1",
+   "language": "cypher",
+   "query": "MATCH (n) WHERE n.ns IN $runs WITH n LIMIT 10000 DETACH DELETE n RETURN count(*) AS c",
+   "params": {
+    "runs": "list[string]: profiles"
+   },
+   "returns": "one row: c",
+   "called_by": [
+    "agentee.wipe.main"
+   ],
+   "description": "Deletes up to 10,000 agentee nodes of the given runs; repeated until none is left."
+  },
+  {
+   "id": "repairs.insert",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO extraction_repairs (chunk_id, agent_run_id, item, kind, detail) VALUES (%(chunk_id)s, %(agent_run_id)s, %(item)s, %(kind)s, %(detail)s)",
+   "params": {
+    "chunk_id": "string",
+    "agent_run_id": "string|null: the run whose answer was repaired",
+    "item": "string: mention id (m3) or relation label (r2)",
+    "kind": "string: sid_fixed, snap_mention, endpoint_by_surface, swapped_endpoints, dropped_non_technical, dropped_self, dropped_duplicate, dropped_sids, sent_to_patch, dropped",
+    "detail": "string: at most 500 characters"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.extract.save"
+   ],
+   "description": "One repair made by code on an extractor answer, or an item dropped (work plan C2)."
+  },
+  {
+   "id": "repairs.delete_chunk",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "DELETE FROM extraction_repairs WHERE chunk_id = %(chunk_id)s",
+   "params": {
+    "chunk_id": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.extract.save"
+   ],
+   "description": "Removes a chunk's repair log before saving a new extraction."
+  },
+  {
+   "id": "sentences.of_document",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT x.chunk_id, x.sid, x.char_start, x.char_end, x.text FROM sentences x JOIN chunks k USING (chunk_id) WHERE k.doc_id = %(doc_id)s ORDER BY x.chunk_id, x.sid",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.extract.run_document"
+   ],
+   "description": "Numbered sentences of every chunk of a document."
+  },
+  {
+   "id": "mirror.delete_document_edges",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "DELETE FROM graph_edges WHERE doc_id = %(doc_id)s",
+   "params": {
+    "doc_id": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.commit_pg"
+   ],
+   "description": "A re-commit replaces the document's edges in the mirror (idempotent)."
+  },
+  {
+   "id": "mirror.node_upsert",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "INSERT INTO graph_nodes (uid, entity_id, layer, labels, name, cls, naming, is_issuer, lei, isin, scope_doc_id) VALUES (%(uid)s, %(entity_id)s, %(layer)s, %(labels)s, %(name)s, %(cls)s, %(naming)s, %(is_issuer)s, %(lei)s, %(isin)s, %(scope_doc_id)s) ON CONFLICT (uid) DO UPDATE SET labels = EXCLUDED.labels, name = EXCLUDED.name, cls = EXCLUDED.cls, naming = EXCLUDED.naming, is_issuer = EXCLUDED.is_issuer, lei = EXCLUDED.lei, isin = EXCLUDED.isin, scope_doc_id = EXCLUDED.scope_doc_id, projected_at = NULL",
+   "params": {
+    "uid": "string: ns:entity_id",
+    "entity_id": "string",
+    "layer": "string: org | tech",
+    "labels": "list[string]: Primitive, layer label, ontology class",
+    "name": "string",
+    "cls": "string",
+    "naming": "string",
+    "is_issuer": "bool",
+    "lei": "string|null",
+    "isin": "string|null",
+    "scope_doc_id": "string|null"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.commit_pg"
+   ],
+   "description": "One primitive node of the mirror (executemany). committed_at keeps the first commit (W6: a later wave touching a node does not rewrite it)."
+  },
+  {
+   "id": "mirror.edge_insert",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO graph_edges (uid, pg_relation_id, type, src_uid, dst_uid, doc_id, date, year, chunk_ids, quote_hash, quote_hashes, extractor_model_id, verifier_model_id, resolver_model_ids) VALUES (%(uid)s, %(pg_relation_id)s, %(type)s, %(src_uid)s, %(dst_uid)s, %(doc_id)s, %(date)s, %(year)s, %(chunk_ids)s, %(quote_hash)s, %(quote_hashes)s, %(extractor_model_id)s, %(verifier_model_id)s, %(resolver_model_ids)s)",
+   "params": {
+    "uid": "string: ns:relation_id",
+    "pg_relation_id": "string",
+    "type": "string: CONTROLS | COORDINATES_WITH | HAS_COMPLEMENTARITY_WITH",
+    "src_uid": "string",
+    "dst_uid": "string",
+    "doc_id": "string",
+    "date": "date: publication day (as v0.1)",
+    "year": "int",
+    "chunk_ids": "list[string]",
+    "quote_hash": "string",
+    "quote_hashes": "list[string]",
+    "extractor_model_id": "string|null",
+    "verifier_model_id": "string|null",
+    "resolver_model_ids": "list[string]"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.commit_pg"
+   ],
+   "description": "One structural edge of the mirror per accepted lead relation (executemany)."
+  },
+  {
+   "id": "mirror.domain_upsert",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO graph_domains (uid, domain_id, name, description) VALUES (%(uid)s, %(domain_id)s, %(name)s, %(description)s) ON CONFLICT (uid) DO UPDATE SET name = EXCLUDED.name, description = EXCLUDED.description",
+   "params": {
+    "uid": "string: ns:domain_id",
+    "domain_id": "string",
+    "name": "string",
+    "description": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.commit_pg"
+   ],
+   "description": "The document's economic domain."
+  },
+  {
+   "id": "mirror.memberships_add",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO graph_memberships (node_uid, domain_uid, doc_ids) SELECT n.uid, %(domain_uid)s, ARRAY[%(doc_id)s::text] FROM graph_nodes n WHERE n.uid = ANY(%(uids)s) AND EXISTS (SELECT 1 FROM graph_edges e WHERE e.src_uid = n.uid OR e.dst_uid = n.uid) ON CONFLICT (node_uid, domain_uid) DO UPDATE SET doc_ids = CASE WHEN %(doc_id)s::text = ANY(graph_memberships.doc_ids) THEN graph_memberships.doc_ids ELSE graph_memberships.doc_ids || %(doc_id)s::text END, projected_at = NULL",
+   "params": {
+    "domain_uid": "string",
+    "doc_id": "string",
+    "uids": "list[string]: the document's committed primitives"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.commit_pg"
+   ],
+   "description": "membershipDomain, derived (never extracted): every committed primitive with a structural edge."
+  },
+  {
+   "id": "mirror.memberships_prune",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "DELETE FROM graph_memberships m WHERE NOT EXISTS (SELECT 1 FROM graph_edges e WHERE e.src_uid = m.node_uid OR e.dst_uid = m.node_uid)",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.commit_pg"
+   ],
+   "description": "A primitive left without structural edges is no longer a member."
+  },
+  {
+   "id": "mirror.edges",
+   "version": "0.3.1",
+   "language": "postgresql",
+   "query": "SELECT uid, pg_relation_id, type, src_uid, dst_uid, doc_id, to_char(date, 'YYYY-MM-DD') AS date, year, chunk_ids, quote_hash, quote_hashes, extractor_model_id, verifier_model_id, resolver_model_ids FROM graph_edges WHERE (%(doc_id)s::text IS NULL OR doc_id = %(doc_id)s) AND NOT EXISTS (SELECT 1 FROM graph_pruned p WHERE p.uid = src_uid) AND NOT EXISTS (SELECT 1 FROM graph_pruned p WHERE p.uid = dst_uid) ORDER BY uid",
+   "params": {
+    "doc_id": "string|null: null for all"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.graph.project",
+    "agentee.graph.check"
+   ],
+   "description": "Mirror edges of a document, or of the run; an edge is projected only when neither end is pruned (A19)."
+  },
+  {
+   "id": "mirror.nodes",
+   "version": "0.3.1",
+   "language": "postgresql",
+   "query": "SELECT uid, entity_id, layer, labels, name, cls, naming, is_issuer, lei, isin, scope_doc_id FROM graph_nodes n WHERE (%(doc_id)s::text IS NULL OR EXISTS (SELECT 1 FROM graph_edges e WHERE e.doc_id = %(doc_id)s AND (e.src_uid = n.uid OR e.dst_uid = n.uid))) AND NOT EXISTS (SELECT 1 FROM graph_pruned p WHERE p.uid = n.uid) ORDER BY uid",
+   "params": {
+    "doc_id": "string|null: null for all"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.graph.project",
+    "agentee.graph.check"
+   ],
+   "description": "Mirror nodes not pruned (A19): the endpoints of a document's edges, or every node of the run."
+  },
+  {
+   "id": "mirror.domains",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT uid, domain_id, name, description FROM graph_domains ORDER BY uid",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.graph.project",
+    "agentee.graph.check"
+   ],
+   "description": "Mirror domain nodes."
+  },
+  {
+   "id": "mirror.memberships",
+   "version": "0.3.1",
+   "language": "postgresql",
+   "query": "SELECT node_uid, domain_uid, doc_ids FROM graph_memberships m WHERE (%(doc_id)s::text IS NULL OR EXISTS (SELECT 1 FROM graph_edges e WHERE e.doc_id = %(doc_id)s AND (e.src_uid = m.node_uid OR e.dst_uid = m.node_uid))) AND NOT EXISTS (SELECT 1 FROM graph_pruned p WHERE p.uid = m.node_uid) ORDER BY node_uid, domain_uid",
+   "params": {
+    "doc_id": "string|null: null for all"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.graph.project",
+    "agentee.graph.check"
+   ],
+   "description": "Mirror memberships of a document's nodes, or of the run; memberships of pruned primitives are left out (A19)."
+  },
+  {
+   "id": "mirror.mark_projected",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "UPDATE graph_edges SET projected_at = now() WHERE %(doc_id)s::text IS NULL OR doc_id = %(doc_id)s",
+   "params": {
+    "doc_id": "string|null: null for all"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.project"
+   ],
+   "description": "Records that the engine holds these edges."
+  },
+  {
+   "id": "mirror.mark_nodes_projected",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "UPDATE graph_nodes SET projected_at = now() WHERE uid = ANY(%(uids)s)",
+   "params": {
+    "uids": "list[string]"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.project"
+   ],
+   "description": "Records that the engine holds these nodes."
+  },
+  {
+   "id": "mirror.mark_memberships_projected",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "UPDATE graph_memberships SET projected_at = now() WHERE node_uid = ANY(%(uids)s)",
+   "params": {
+    "uids": "list[string]"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.project"
+   ],
+   "description": "Records that the engine holds these memberships."
+  },
+  {
+   "id": "mirror.unprojected_documents",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT e.doc_id, min(coalesce(s.wave, 1)) AS wave, min(d.published_at) AS published_at FROM graph_edges e JOIN documents d USING (doc_id) LEFT JOIN sample_documents s ON s.doc_id = e.doc_id WHERE e.projected_at IS NULL OR d.status = 'COMMITTED_PG' GROUP BY e.doc_id ORDER BY wave, published_at, e.doc_id",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.graph.sync"
+   ],
+   "description": "Documents whose mirror rows the engine does not hold yet. (waves: A18, (wave, date) order; a document's wave is its sample_documents row, 1 when it has none)"
+  },
+  {
+   "id": "documents.committable",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT d.doc_id FROM documents d LEFT JOIN sample_documents s USING (doc_id) WHERE d.status IN ('VERIFIED', 'COMMITTED_PG', 'COMMITTED') ORDER BY coalesce(s.wave, 1), d.published_at, d.doc_id",
+   "params": {},
+   "returns": "rows",
+   "called_by": [
+    "agentee.cli.commit"
+   ],
+   "description": "Documents whose verification is done (to re-commit). (waves: A18, (wave, date) order; a document's wave is its sample_documents row, 1 when it has none)"
+  },
+  {
+   "id": "graph.merge_primitives",
+   "version": "0.2.1",
+   "language": "cypher",
+   "query": "UNWIND $rows AS r MERGE (n:Primitive {uid: r.uid}) SET n:$(r.labels), n.ns = $ns, n.entity_id = r.entity_id, n.name = r.name, n.cls = r.cls, n.naming = r.naming, n.is_issuer = r.is_issuer, n.lei = r.lei, n.isin = r.isin, n.scope_doc_id = r.scope_doc_id",
+   "params": {
+    "rows": "list[map]: mirror nodes (uid, labels, entity_id, name, cls, naming, is_issuer, lei, isin, scope_doc_id)",
+    "ns": "string: run"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.project"
+   ],
+   "description": "Primitive nodes from the mirror; labels from graph_nodes.labels (dynamic labels)."
+  },
+  {
+   "id": "graph.create_edges",
+   "version": "0.2.1",
+   "language": "cypher",
+   "query": "UNWIND $rows AS r MATCH (a:Primitive {uid: r.src}), (b:Primitive {uid: r.dst}) CREATE (a)-[e:$(r.type)]->(b) SET e = r.props",
+   "params": {
+    "rows": "list[map]: src, dst, type and props (ns, relation_id, pg_relation_id, doc_id, date, year, chunk_ids, quote_hash, quote_hashes, extractor_model_id, verifier_model_id, resolver_model_ids)"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.project"
+   ],
+   "description": "Structural edges from the mirror (dynamic type)."
+  },
+  {
+   "id": "graph.merge_domains",
+   "version": "0.2.1",
+   "language": "cypher",
+   "query": "UNWIND $rows AS r MERGE (d:EconomicDomain {uid: r.uid}) SET d.ns = $ns, d.domain_id = r.domain_id, d.name = r.name, d.description = r.description",
+   "params": {
+    "rows": "list[map]: mirror domains",
+    "ns": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.project"
+   ],
+   "description": "Domain nodes from the mirror."
+  },
+  {
+   "id": "graph.set_memberships",
+   "version": "0.2.1",
+   "language": "cypher",
+   "query": "UNWIND $rows AS r MATCH (n:Primitive {uid: r.node_uid}), (d:EconomicDomain {uid: r.domain_uid}) MERGE (n)-[m:MEMBERSHIP_DOMAIN {ns: $ns}]->(d) SET m.doc_ids = r.doc_ids",
+   "params": {
+    "rows": "list[map]: mirror memberships (node_uid, domain_uid, doc_ids)",
+    "ns": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.graph.project"
+   ],
+   "description": "MEMBERSHIP_DOMAIN edges with the mirror's doc_ids."
+  },
+  {
+   "id": "graph.snapshot_nodes",
+   "version": "0.2.1",
+   "language": "cypher",
+   "query": "MATCH (n {ns: $ns}) RETURN n.uid AS uid, labels(n) AS labels, properties(n) AS props",
+   "params": {
+    "ns": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.graph.snapshot"
+   ],
+   "description": "Every node of a run (for graph check)."
+  },
+  {
+   "id": "graph.snapshot_edges",
+   "version": "0.2.1",
+   "language": "cypher",
+   "query": "MATCH (a {ns: $ns})-[e]->(b) RETURN type(e) AS type, a.uid AS src, b.uid AS dst, properties(e) AS props",
+   "params": {
+    "ns": "string"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.graph.snapshot"
+   ],
+   "description": "Every edge of a run (for graph check)."
+  },
+  {
+   "id": "work.reset_running",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "UPDATE work_items SET status = 'READY', claimed_at = NULL WHERE status = 'RUNNING' AND stage = 'EXTRACT'",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.pipeline.run"
+   ],
+   "description": "Extraction items left RUNNING by a killed run go back to the queue (resumable)."
+  },
+  {
+   "id": "work.abandon_running",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "UPDATE work_items SET status = 'FAILED', finished_at = now(), error = 'abandoned: the run stopped' WHERE status = 'RUNNING' AND stage <> 'EXTRACT'",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.pipeline.run"
+   ],
+   "description": "Document-level items left RUNNING by a killed run are closed; the stage is redone from the document status."
+  },
+  {
+   "id": "work.enqueue_extract",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO work_items (stage, doc_id, chunk_id) SELECT 'EXTRACT', c.doc_id, c.chunk_id FROM chunks c WHERE c.doc_id = ANY(%(doc_ids)s) AND c.selected AND c.status NOT IN ('EXTRACTED', 'SKIPPED') AND NOT EXISTS (SELECT 1 FROM work_items w WHERE w.chunk_id = c.chunk_id AND w.stage = 'EXTRACT' AND w.status IN ('READY', 'RUNNING')) ORDER BY c.doc_id, c.seq",
+   "params": {
+    "doc_ids": "list[string]: documents of the run still to extract"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.pipeline.run"
+   ],
+   "description": "One EXTRACT item per selected chunk not extracted yet and not already queued."
+  },
+  {
+   "id": "work.claim_extract",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "UPDATE work_items SET status = 'RUNNING', attempts = attempts + 1, claimed_at = now(), finished_at = NULL, error = NULL WHERE work_item_id = (SELECT w.work_item_id FROM work_items w JOIN documents d USING (doc_id) JOIN chunks c ON c.chunk_id = w.chunk_id LEFT JOIN sample_documents s ON s.doc_id = w.doc_id WHERE w.stage = 'EXTRACT' AND w.status = 'READY' AND w.doc_id = ANY(%(doc_ids)s) ORDER BY coalesce(s.wave, 1), d.published_at, w.doc_id, c.seq LIMIT 1 FOR UPDATE OF w SKIP LOCKED) RETURNING work_item_id, doc_id, chunk_id",
+   "params": {
+    "doc_ids": "list[string]"
+   },
+   "returns": "zero or one row",
+   "called_by": [
+    "agentee.pipeline.run"
+   ],
+   "description": "Claims the next extraction item, oldest document first; SKIP LOCKED lets several workers (or processes) share the queue. (waves: A18, (wave, date) order; a document's wave is its sample_documents row, 1 when it has none)"
+  },
+  {
+   "id": "work.start",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO work_items (stage, doc_id, status, attempts, claimed_at) VALUES (%(stage)s, %(doc_id)s, 'RUNNING', 1, now()) RETURNING work_item_id",
+   "params": {
+    "stage": "string: RESOLVE, VERIFY, COMMIT",
+    "doc_id": "string"
+   },
+   "returns": "one row: work_item_id",
+   "called_by": [
+    "agentee.pipeline.run"
+   ],
+   "description": "Opens a document-level work item."
+  },
+  {
+   "id": "work.finish",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "UPDATE work_items SET status = %(status)s, finished_at = now(), error = %(error)s WHERE work_item_id = %(work_item_id)s",
+   "params": {
+    "work_item_id": "int",
+    "status": "string: DONE | FAILED",
+    "error": "string|null"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.pipeline.run"
+   ],
+   "description": "Closes a work item."
+  },
+  {
+   "id": "work.pending_chunks",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT doc_id, count(*) AS n FROM chunks WHERE doc_id = ANY(%(doc_ids)s) AND selected AND status NOT IN ('EXTRACTED', 'SKIPPED') GROUP BY doc_id",
+   "params": {
+    "doc_ids": "list[string]"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.pipeline.run"
+   ],
+   "description": "Selected chunks still to extract, per document."
+  },
+  {
+   "id": "timing.stage_of_document",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT count(*) AS n, coalesce(sum(latency_ms), 0) / 1000.0 AS sec, coalesce(sum(input_tokens), 0) AS i, coalesce(sum(output_tokens), 0) AS o, coalesce(sum(cache_read), 0) AS cr, coalesce(sum(cache_write), 0) AS cw, coalesce(array_agg(DISTINCT model_id) FILTER (WHERE model_id IS NOT NULL), '{}') AS model_ids FROM model_calls WHERE doc_id = %(doc_id)s AND stage = %(stage)s AND created_at >= %(since)s",
+   "params": {
+    "doc_id": "string",
+    "stage": "string: EXTRACT, RESOLVE, VERIFY",
+    "since": "timestamptz: start of the run"
+   },
+   "returns": "one row",
+   "called_by": [
+    "agentee.pipeline.record_time"
+   ],
+   "description": "Model calls of one document and stage in this run, by attribution (work plan C12), not by time window."
+  },
+  {
+   "id": "timing.work_of_document",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT coalesce(sum(extract(epoch FROM finished_at - claimed_at)), 0) AS busy, min(claimed_at) AS started, max(finished_at) AS finished FROM work_items WHERE doc_id = %(doc_id)s AND stage = %(stage)s AND status = 'DONE' AND claimed_at >= %(since)s",
+   "params": {
+    "doc_id": "string",
+    "stage": "string",
+    "since": "timestamptz"
+   },
+   "returns": "one row",
+   "called_by": [
+    "agentee.pipeline.record_time"
+   ],
+   "description": "Time the work items of one document and stage took in this run (summed: items may run in parallel)."
+  },
+  {
+   "id": "trace.abandon_running",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "UPDATE agent_runs SET status = 'INTERRUPTED', reason = 'the run stopped before this task ended', finished_at = now() WHERE status = 'RUNNING'",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.pipeline.run"
+   ],
+   "description": "Agent tasks left RUNNING by a killed run are closed as INTERRUPTED (their chunk or document is redone)."
+  },
+  {
+   "id": "triage.undecided_chunks",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT c.chunk_id, c.text FROM chunks c WHERE c.doc_id = ANY(%(doc_ids)s) AND c.selected AND c.status NOT IN ('EXTRACTED', 'SKIPPED') AND NOT EXISTS (SELECT 1 FROM triage_decisions t WHERE t.chunk_id = c.chunk_id) ORDER BY c.chunk_id",
+   "params": {
+    "doc_ids": "list[string]"
+   },
+   "returns": "rows",
+   "called_by": [
+    "agentee.triage.decide"
+   ],
+   "description": "Selected chunks still to extract that triage has not scored yet."
+  },
+  {
+   "id": "triage.insert",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "INSERT INTO triage_decisions (chunk_id, embedding_model_id, score, threshold, skipped) VALUES (%(chunk_id)s, %(embedding_model_id)s, %(score)s, %(threshold)s, %(skipped)s)",
+   "params": {
+    "chunk_id": "string",
+    "embedding_model_id": "string",
+    "score": "float: P(yield)",
+    "threshold": "float",
+    "skipped": "bool"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.triage.decide"
+   ],
+   "description": "One triage decision (executemany)."
+  },
+  {
+   "id": "triage.mark_skipped",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "UPDATE chunks c SET status = 'SKIPPED' FROM triage_decisions t WHERE t.chunk_id = c.chunk_id AND t.skipped AND c.doc_id = ANY(%(doc_ids)s) AND c.status = 'NEW'",
+   "params": {
+    "doc_ids": "list[string]"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.triage.decide"
+   ],
+   "description": "Chunks the triage skips are not extracted (their decision and score are kept)."
+  },
+  {
+   "id": "server.relation_exists",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "SELECT to_regclass(%(name)s) IS NOT NULL AS present",
+   "params": {
+    "name": "string: schema-qualified table name"
+   },
+   "returns": "one row: present",
+   "called_by": [
+    "agentee.db.init_schema"
+   ],
+   "description": "Whether a table exists (init refuses a run schema with the v0.1 layout)."
+  },
+  {
+   "id": "registry.run_set_prompts",
+   "version": "0.2.1",
+   "language": "postgresql",
+   "query": "UPDATE {registry}.runs SET prompt_sha256 = prompt_sha256 || %(prompts)s, updated_at = now() WHERE run_id = %(run_id)s",
+   "params": {
+    "run_id": "string",
+    "prompts": "jsonb: {spec name: sha256 of its system prompt}"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.pipeline.register_prompts"
+   ],
+   "description": "Records the hash of each agent's system prompt for the run (the latest prompts in force)."
+  },
+  {
+   "id": "ddl.document_waves",
+   "version": "0.3.1",
+   "language": "postgresql",
+   "query": [
+    "CREATE TABLE IF NOT EXISTS document_waves (recordid text PRIMARY KEY REFERENCES info_financiere (recordid), doc_id text NOT NULL, file_name text, wave int NOT NULL CHECK (wave >= 1), added_at timestamptz NOT NULL DEFAULT now(), metadata_file text, has_file boolean NOT NULL, docling text CHECK (docling IN ('existing_csv', 'docling', 'failed')), docling_version text, docling_settings jsonb, docling_error text)",
+    "CREATE INDEX IF NOT EXISTS document_waves_wave ON document_waves (wave)",
+    "CREATE INDEX IF NOT EXISTS document_waves_doc ON document_waves (doc_id)",
+    "ALTER TABLE document_waves ADD COLUMN IF NOT EXISTS late_file int",
+    "UPDATE document_waves SET has_file = false WHERE wave = 1 AND late_file IS NULL AND metadata_file IS NULL AND docling IS NULL AND has_file AND right(lower(file_name), 4) = '.pdf'"
+   ],
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.waves.ensure_table"
+   ],
+   "description": "Corpus waves (work plan A14), in the corpus database beside info_financiere: the wave each metadata row came with, from which metadata file, whether its file exists, and how its <doc_id>_extracted.csv was obtained (existing_csv = already there before agentee; docling = written by wave add with docling_version and docling_settings; failed = docling_error). Wave 1 = the rows present when the table was created. late_file: for a document whose file arrived after its wave was loaded, the wave its metadata came with (it joins the next wave, A16). has_file means the file was there when the row's wave was loaded; for wave 1 a PDF without an existing _extracted.csv was not there (the last statement corrects rows recorded before this rule)."
+  },
+  {
+   "id": "metadata.waves_count",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT count(*) AS n FROM document_waves",
+   "params": {},
+   "returns": "one row: n",
+   "called_by": [
+    "agentee.waves.backfill_wave1"
+   ],
+   "description": "Number of rows in document_waves (0 before wave 1 is recorded)."
+  },
+  {
+   "id": "metadata.waves_unrecorded",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT f.recordid, f.fichierdecontenu_inf_fic_nom AS file FROM info_financiere f WHERE NOT EXISTS (SELECT 1 FROM document_waves w WHERE w.recordid = f.recordid) ORDER BY f.recordid",
+   "params": {},
+   "returns": "rows: recordid, file",
+   "called_by": [
+    "agentee.waves.backfill_wave1"
+   ],
+   "description": "Metadata rows not yet assigned to a wave."
+  },
+  {
+   "id": "metadata.waves_insert",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "INSERT INTO document_waves (recordid, doc_id, file_name, wave, metadata_file, has_file, docling) VALUES (%(recordid)s, %(doc_id)s, %(file_name)s, %(wave)s, %(metadata_file)s, %(has_file)s, %(docling)s) ON CONFLICT (recordid) DO NOTHING",
+   "params": {
+    "recordid": "string",
+    "doc_id": "string",
+    "file_name": "string|null",
+    "wave": "int",
+    "metadata_file": "string|null",
+    "has_file": "bool",
+    "docling": "string|null (existing_csv, docling, failed)"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.waves.backfill_wave1"
+   ],
+   "description": "One metadata row assigned to a wave; a row already assigned keeps its wave."
+  },
+  {
+   "id": "metadata.waves_summary",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT wave, count(*) AS rows, count(*) FILTER (WHERE has_file) AS with_file, count(*) FILTER (WHERE docling = 'existing_csv') AS existing_csv, count(*) FILTER (WHERE docling = 'docling') AS docling, count(*) FILTER (WHERE docling = 'failed') AS failed, min(added_at) AS added_at FROM document_waves GROUP BY wave ORDER BY wave",
+   "params": {},
+   "returns": "rows: wave, rows, with_file, existing_csv, docling, failed, added_at",
+   "called_by": [
+    "agentee.cli.wave_status"
+   ],
+   "description": "Rows, files and docling status per wave."
+  },
+  {
+   "id": "metadata.columns",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'info_financiere' ORDER BY ordinal_position",
+   "params": {},
+   "returns": "rows: column_name",
+   "called_by": [
+    "agentee.waves.load"
+   ],
+   "description": "Columns of info_financiere, in table order (a loaded file must have exactly these)."
+  },
+  {
+   "id": "metadata.stage_create",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "CREATE TEMP TABLE wave_stage (LIKE info_financiere INCLUDING DEFAULTS) ON COMMIT DROP",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.waves.load"
+   ],
+   "description": "Staging table for a metadata file being loaded (same columns and types as info_financiere, no keys)."
+  },
+  {
+   "id": "metadata.stage_copy",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "COPY wave_stage FROM STDIN",
+   "params": {},
+   "returns": "nothing (COPY)",
+   "called_by": [
+    "agentee.waves.load"
+   ],
+   "description": "Rows of the loaded file, in info_financiere's column order; a None value is NULL."
+  },
+  {
+   "id": "metadata.stage_counts",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT (SELECT count(*) FROM wave_stage) AS rows, (SELECT count(DISTINCT recordid) FROM wave_stage) AS records, (SELECT count(*) FROM (SELECT DISTINCT * FROM wave_stage) d) AS distinct_rows",
+   "params": {},
+   "returns": "one row: rows, records, distinct_rows",
+   "called_by": [
+    "agentee.waves.load"
+   ],
+   "description": "Rows, distinct records and distinct rows of the loaded file."
+  },
+  {
+   "id": "metadata.stage_conflicts",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT recordid FROM (SELECT DISTINCT * FROM wave_stage) d GROUP BY recordid HAVING count(*) > 1 ORDER BY recordid",
+   "params": {},
+   "returns": "rows: recordid",
+   "called_by": [
+    "agentee.waves.load"
+   ],
+   "description": "Records given twice with different values in the loaded file (the load stops)."
+  },
+  {
+   "id": "metadata.stage_overlap",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT count(*) AS overlap, count(*) FILTER (WHERE ROW(s.*) IS DISTINCT FROM ROW(f.*)) AS differing FROM (SELECT DISTINCT * FROM wave_stage) s JOIN info_financiere f ON f.recordid = s.recordid",
+   "params": {},
+   "returns": "one row: overlap, differing",
+   "called_by": [
+    "agentee.waves.load"
+   ],
+   "description": "Records of the loaded file already in info_financiere, and how many of them have other values there (they are kept as they are)."
+  },
+  {
+   "id": "metadata.stage_new",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT DISTINCT s.recordid, s.fichierdecontenu_inf_fic_nom AS file FROM wave_stage s WHERE NOT EXISTS (SELECT 1 FROM info_financiere f WHERE f.recordid = s.recordid) ORDER BY s.recordid",
+   "params": {},
+   "returns": "rows: recordid, file",
+   "called_by": [
+    "agentee.waves.load"
+   ],
+   "description": "Records of the loaded file not yet in info_financiere."
+  },
+  {
+   "id": "metadata.stage_insert",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "INSERT INTO info_financiere SELECT DISTINCT * FROM wave_stage s WHERE NOT EXISTS (SELECT 1 FROM info_financiere f WHERE f.recordid = s.recordid) ON CONFLICT (recordid) DO NOTHING",
+   "params": {},
+   "returns": "nothing (rowcount = rows inserted)",
+   "called_by": [
+    "agentee.waves.load"
+   ],
+   "description": "Insert if absent: the new records of the loaded file; existing records are never changed."
+  },
+  {
+   "id": "metadata.waves_max",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT coalesce(max(wave), 0) AS wave FROM document_waves",
+   "params": {},
+   "returns": "one row: wave",
+   "called_by": [
+    "agentee.waves.load"
+   ],
+   "description": "Highest wave recorded so far."
+  },
+  {
+   "id": "metadata.waves_late_candidates",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT recordid, file_name, wave FROM document_waves WHERE NOT has_file AND file_name IS NOT NULL ORDER BY recordid",
+   "params": {},
+   "returns": "rows: recordid, file_name, wave",
+   "called_by": [
+    "agentee.waves.load"
+   ],
+   "description": "Rows of earlier waves whose file was missing when their wave was loaded (a late file joins the next wave if it has arrived; A16)."
+  },
+  {
+   "id": "metadata.waves_move_late",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "UPDATE document_waves SET late_file = wave, wave = %(wave)s, has_file = true, added_at = now() WHERE recordid = %(recordid)s AND NOT has_file",
+   "params": {
+    "wave": "int",
+    "recordid": "string"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.waves.load"
+   ],
+   "description": "A late file joins the new wave; late_file keeps the wave its metadata came with (A16)."
+  },
+  {
+   "id": "waves.drop_restore_database",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "DROP DATABASE IF EXISTS {database}",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.waves.read_dump_rows"
+   ],
+   "description": "Drops the throwaway database a metadata pg_dump was restored into (never the corpus database)."
+  },
+  {
+   "id": "metadata.stage_files",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT DISTINCT fichierdecontenu_inf_fic_nom AS file FROM wave_stage",
+   "params": {},
+   "returns": "rows: file",
+   "called_by": [
+    "agentee.waves.load"
+   ],
+   "description": "Files named by the loaded metadata file (new and already loaded records)."
+  },
+  {
+   "id": "metadata.waves_docling_todo",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT w.recordid, w.doc_id, w.file_name, w.docling, f.sous_type_d_information AS subtype FROM document_waves w JOIN info_financiere f USING (recordid) WHERE w.wave = %(wave)s AND w.has_file AND right(lower(w.file_name), 4) = '.pdf' AND (w.docling IS NULL OR (w.docling = 'failed' AND %(retry_failed)s)) AND NOT (coalesce(f.sous_type_d_information, '') = ANY(%(drop_subtypes)s)) ORDER BY f.uin_dat_amf, w.recordid",
+   "params": {
+    "wave": "int",
+    "retry_failed": "bool, also take rows whose docling failed before",
+    "drop_subtypes": "list[string], subtypes never processed (sampling.drop_subtypes)"
+   },
+   "returns": "rows: recordid, doc_id, file_name, docling, subtype",
+   "called_by": [
+    "agentee.waves.docling_run"
+   ],
+   "description": "PDFs of a wave that still need docling, oldest first: with a file, no docling output yet (or failed, on retry), subtype not dropped (A15)."
+  },
+  {
+   "id": "metadata.waves_docling_skipped",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT count(*) FILTER (WHERE NOT w.has_file) AS no_file, count(*) FILTER (WHERE w.has_file AND right(lower(w.file_name), 4) <> '.pdf') AS not_pdf, count(*) FILTER (WHERE w.has_file AND right(lower(w.file_name), 4) = '.pdf' AND coalesce(f.sous_type_d_information, '') = ANY(%(drop_subtypes)s)) AS dropped_subtype FROM document_waves w JOIN info_financiere f USING (recordid) WHERE w.wave = %(wave)s",
+   "params": {
+    "wave": "int",
+    "drop_subtypes": "list[string]"
+   },
+   "returns": "one row: no_file, not_pdf, dropped_subtype",
+   "called_by": [
+    "agentee.waves.docling_run"
+   ],
+   "description": "Rows of a wave docling never takes, by reason."
+  },
+  {
+   "id": "metadata.waves_docling_set",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "UPDATE document_waves SET docling = %(docling)s, docling_version = %(docling_version)s, docling_settings = %(docling_settings)s, docling_error = %(docling_error)s WHERE recordid = %(recordid)s",
+   "params": {
+    "recordid": "string",
+    "docling": "string (docling | failed | existing_csv)",
+    "docling_version": "string|null",
+    "docling_settings": "jsonb|null",
+    "docling_error": "string|null"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.waves.docling_run"
+   ],
+   "description": "Outcome of docling for one document."
+  },
+  {
+   "id": "metadata.waves_doc_ids",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT doc_id, min(late_file) AS late_file, bool_or(docling = 'failed') AS docling_failed FROM document_waves WHERE wave = %(wave)s GROUP BY doc_id ORDER BY doc_id",
+   "params": {
+    "wave": "int"
+   },
+   "returns": "rows: doc_id, late_file (the earlier wave of a late file, else null), docling_failed",
+   "called_by": [
+    "agentee.sample_wave.run"
+   ],
+   "description": "The documents a wave brought (W5: the population of its sampling)."
+  },
+  {
+   "id": "sample.earlier_documents",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT doc_id, issuer, language, info_type, decision, wave FROM sample_documents WHERE wave < %(wave)s",
+   "params": {
+    "wave": "int"
+   },
+   "returns": "rows: doc_id, issuer, language, info_type, decision, wave",
+   "called_by": [
+    "agentee.sample_wave.run"
+   ],
+   "description": "Sample decisions of the earlier waves (frozen): late files and cross-wave language pairs."
+  },
+  {
+   "id": "sample.wave1_issuers",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT DISTINCT issuer FROM sample_documents WHERE wave = 1 AND issuer IS NOT NULL",
+   "params": {},
+   "returns": "rows: issuer (LEI, else ISIN)",
+   "called_by": [
+    "agentee.sample_wave.run"
+   ],
+   "description": "Wave 1's issuers: core issuers of every later wave (A17)."
+  },
+  {
+   "id": "sample.earlier_cell_picks",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT issuer, year, count(*) AS n FROM sample_chunks WHERE picked_by IS NOT NULL AND subset_of IS NULL AND wave < %(wave)s GROUP BY issuer, year",
+   "params": {
+    "wave": "int"
+   },
+   "returns": "rows: issuer, year, n",
+   "called_by": [
+    "agentee.sample_wave.run"
+   ],
+   "description": "Chunks the earlier waves picked per issuer x year cell (counted in a core cell's minimum)."
+  },
+  {
+   "id": "sample.wave_ingested",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "SELECT count(*) AS n FROM documents WHERE doc_id = ANY(%(doc_ids)s)",
+   "params": {
+    "doc_ids": "string[]"
+   },
+   "returns": "one row: n",
+   "called_by": [
+    "agentee.sample_wave.run"
+   ],
+   "description": "Documents of a wave already ingested: a wave is sampled again only before its run."
+  },
+  {
+   "id": "sample.delete_wave_chunks",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "DELETE FROM sample_chunks WHERE wave = %(wave)s",
+   "params": {
+    "wave": "int"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.sample_wave.run"
+   ],
+   "description": "Replaces a wave's chunk rows (sampled again before its run)."
+  },
+  {
+   "id": "sample.document_upsert_wave",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "INSERT INTO sample_documents (doc_id, issuer, year, language, info_type, chars, decision, pair_of, wave, issuer_class) VALUES (%(doc_id)s, %(issuer)s, %(year)s, %(language)s, %(info_type)s, %(chars)s, %(decision)s, %(pair_of)s, %(wave)s, %(issuer_class)s) ON CONFLICT (doc_id) DO UPDATE SET issuer = EXCLUDED.issuer, year = EXCLUDED.year, language = EXCLUDED.language, info_type = EXCLUDED.info_type, chars = EXCLUDED.chars, decision = EXCLUDED.decision, pair_of = EXCLUDED.pair_of, wave = EXCLUDED.wave, issuer_class = EXCLUDED.issuer_class",
+   "params": {
+    "doc_id": "string",
+    "issuer": "string|null",
+    "year": "int",
+    "language": "string|null",
+    "info_type": "string|null",
+    "chars": "int",
+    "decision": "string",
+    "pair_of": "string|null",
+    "wave": "int",
+    "issuer_class": "string: core, tail"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.sample_wave.run",
+    "agentee.sample.run_test"
+   ],
+   "description": "One document of a wave; replaces the row of a late file (an earlier wave's no_pdf, re-decided in this wave) or of the same wave sampled again."
+  },
+  {
+   "id": "sample.chunk_insert_wave",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "INSERT INTO sample_chunks (chunk_id, doc_id, issuer, year, chars, score, picked_by, subset_of, wave) VALUES (%(chunk_id)s, %(doc_id)s, %(issuer)s, %(year)s, %(chars)s, %(score)s, %(picked_by)s, NULL, %(wave)s)",
+   "params": {
+    "chunk_id": "string",
+    "doc_id": "string",
+    "issuer": "string|null",
+    "year": "int",
+    "chars": "int",
+    "score": "float",
+    "picked_by": "string|null: cell_minimum, score",
+    "wave": "int"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.sample_wave.run"
+   ],
+   "description": "One candidate chunk of a wave with its cue score (gate stays null: no filter on tail content, user 2026-11-23)."
+  },
+  {
+   "id": "sample.chunk_insert_test",
+   "version": "0.3.0",
+   "language": "postgresql",
+   "query": "INSERT INTO sample_chunks (chunk_id, doc_id, issuer, year, chars, score, picked_by, subset_of, wave) VALUES (%(chunk_id)s, %(doc_id)s, %(issuer)s, %(year)s, %(chars)s, %(score)s, 'test', %(subset_of)s, %(wave)s)",
+   "params": {
+    "chunk_id": "string",
+    "doc_id": "string",
+    "issuer": "string|null",
+    "year": "int",
+    "chars": "int",
+    "score": "float",
+    "subset_of": "string: the source profile",
+    "wave": "int"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.sample.run_test"
+   ],
+   "description": "One chunk of a test sample, with the wave of its source row."
+  },
+  {
+   "id": "prune.edges",
+   "version": "0.3.1",
+   "language": "postgresql",
+   "query": "SELECT src_uid, dst_uid FROM graph_edges",
+   "params": {},
+   "returns": "rows: src_uid, dst_uid",
+   "called_by": [
+    "agentee.prune.run"
+   ],
+   "description": "Every structural edge of the mirror, read as undirected links for the pruning distances (A19)."
+  },
+  {
+   "id": "prune.nodes",
+   "version": "0.3.1",
+   "language": "postgresql",
+   "query": "SELECT uid, name, layer FROM graph_nodes ORDER BY uid",
+   "params": {},
+   "returns": "rows: uid, name, layer",
+   "called_by": [
+    "agentee.prune.run"
+   ],
+   "description": "Every primitive of the mirror (pruned or not): pruning is recomputed from scratch."
+  },
+  {
+   "id": "prune.anchors",
+   "version": "0.3.1",
+   "language": "postgresql",
+   "query": "SELECT n.uid FROM graph_nodes n WHERE EXISTS (SELECT 1 FROM mentions m LEFT JOIN sample_documents s ON s.doc_id = m.doc_id WHERE m.entity_id = n.entity_id AND coalesce(s.issuer_class, 'core') = 'core') OR EXISTS (SELECT 1 FROM graph_edges e LEFT JOIN sample_documents s ON s.doc_id = e.doc_id WHERE (e.src_uid = n.uid OR e.dst_uid = n.uid) AND coalesce(s.issuer_class, 'core') = 'core')",
+   "params": {},
+   "returns": "rows: uid",
+   "called_by": [
+    "agentee.prune.run"
+   ],
+   "description": "Anchors (A19): primitives with a mention in a core document, or an edge from one (documents outside sample_documents count as core, as wave 1)."
+  },
+  {
+   "id": "prune.clear",
+   "version": "0.3.1",
+   "language": "postgresql",
+   "query": "DELETE FROM graph_pruned",
+   "params": {},
+   "returns": "nothing",
+   "called_by": [
+    "agentee.prune.run"
+   ],
+   "description": "Forget the previous pruning decisions before recomputing them."
+  },
+  {
+   "id": "prune.run_insert",
+   "version": "0.3.1",
+   "language": "postgresql",
+   "query": "INSERT INTO prune_runs (max_hops_setting, diameter, max_hops, nodes, edges, anchors, kept, pruned, edges_skipped) VALUES (%(max_hops_setting)s, %(diameter)s, %(max_hops)s, %(nodes)s, %(edges)s, %(anchors)s, %(kept)s, %(pruned)s, %(edges_skipped)s) RETURNING prune_run_id",
+   "params": {
+    "max_hops_setting": "string: the agentee.yaml value",
+    "diameter": "int",
+    "max_hops": "int: hops used",
+    "nodes": "int",
+    "edges": "int",
+    "anchors": "int",
+    "kept": "int",
+    "pruned": "int",
+    "edges_skipped": "int"
+   },
+   "returns": "one row: prune_run_id",
+   "called_by": [
+    "agentee.prune.run"
+   ],
+   "description": "One row per pruning call: the setting, the diameter of the largest connected piece, the hops used and the counts."
+  },
+  {
+   "id": "prune.insert",
+   "version": "0.3.1",
+   "language": "postgresql",
+   "query": "INSERT INTO graph_pruned (uid, reason, distance, max_hops, prune_run_id) VALUES (%(uid)s, %(reason)s, %(distance)s, %(max_hops)s, %(prune_run_id)s)",
+   "params": {
+    "uid": "string",
+    "reason": "string: no_anchor | too_far",
+    "distance": "int|null: hops to the nearest anchor",
+    "max_hops": "int",
+    "prune_run_id": "int"
+   },
+   "returns": "nothing",
+   "called_by": [
+    "agentee.prune.run"
+   ],
+   "description": "A pruned primitive: no anchor in its connected piece, or every anchor further than max_hops."
+  },
+  {
+   "id": "prune.latest",
+   "version": "0.3.1",
+   "language": "postgresql",
+   "query": "SELECT * FROM prune_runs ORDER BY prune_run_id DESC LIMIT 1",
+   "params": {},
+   "returns": "one row or none",
+   "called_by": [
+    "agentee.cli.status"
+   ],
+   "description": "The last pruning call of the run, shown by status."
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "created_by": "corpus waves, work plan §8, step W0 (2026-11-22)",
+ "contents": {
+  "pg/agentee_runs_w0.dump": "pg_dump -Fc of schemas qwen_full, qwen_test, agentee_registry (database agentee)",
+  "pg/koeema_schema_w0.dump": "pg_dump -Fc of schema koeema (database agentee)",
+  "pg/info_financiere_w0.dump": "pg_dump -Fc of car_manufacture.public.info_financiere (6,444 rows)",
+  "wave1_snapshot.json.gz": "tests/wave_invariant.py snapshot: per-row md5 of every qwen_full and qwen_test table and of info_financiere, sha256 of the 6,434 _extracted.csv"
+ },
+ "restore_check": "all three dumps restored into a throwaway database; row counts of all 56 tables identical to the source; throwaway database dropped",
+ "neo4j": "not dumped: a projection of the PostgreSQL mirror (A1), rebuilt by graph rebuild",
+ "files": {
+  "pg/agentee_runs_w0.dump": {
+   "bytes": 80291107,
+   "sha256": "0e85ec9ef0489809385ac05441b30e02772e00d20f6afc2c78697ede5d4271ea"
+  },
+  "pg/info_financiere_w0.dump": {
+   "bytes": 668726,
+   "sha256": "fcdcd63daac16c7e06b1e428ebadcc18e8979fa684d44992d79e6dc791de2713"
+  },
+  "pg/koeema_schema_w0.dump": {
+   "bytes": 1664368,
+   "sha256": "c6ca74d84990dcab228f0df6c51942c7e022ec948a475c8e899bc2469ad07c61"
+  },
+  "wave1_snapshot.json.gz": {
+   "bytes": 15404898,
+   "sha256": "d1aa17f1a21bf46cc393f82648f8b5541db657024d009442a101f03d0bd5a8c0"
+  }
+ }
+}

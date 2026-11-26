@@ -1,0 +1,193 @@
+# agentee v0.2 configuration (docs/agentee_v0_2/WORK_PLAN.md §4.1). agentee only: Koeema has its own koeema/koeema.yaml
+# and reads here only `env_file`, `profiles` and `postgres.database` (docs/koeema_agentee_dependencies.md).
+# Secrets and connections stay in the env file: EE_PG_DSN, EE_NEO4J_URI, EE_NEO4J_USER, EE_NEO4J_PASSWORD,
+# ANTHROPIC_API_KEY, and later OPENAI_API_KEY, GEMINI_API_KEY, HF_TOKEN.
+# Relative paths are resolved against this file's directory.
+
+env_file: ../.authentications/.env
+
+postgres:
+  database: agentee                 # created on the server of EE_PG_DSN if missing
+  registry_schema: agentee_registry # models, ontologies, runs: shared by every profile
+
+graph:
+  engine: neo4j                     # neo4j | none (PostgreSQL mirror only; work plan A1)
+
+# ---------------------------------------------------------------- models (work plan A2)
+# One entry per model, with a stable id. Registered in PostgreSQL at `init`; the definition (provider, repo or API
+# model, revision, quantization, dimension) of a registered id can never change: a new model needs a new id.
+# role: generative (agents) | embedding. provider: local_mlx | anthropic | openai | google | hf_server |
+# sentence_transformers. The other keys are the provider's settings.
+models:
+  qwen35_a3b_8bit:
+    role: generative
+    provider: local_mlx
+    repo: mlx-community/Qwen3.5-35B-A3B-8bit
+    family: qwen
+    quantization: 8bit
+    host: 127.0.0.1
+    port: 8765
+    max_tokens: 8192
+    concurrency: 4                  # parallel requests sent to the server (extraction runs across documents)
+    batch_size: 4                   # sequences decoded together on the server (work plan C5; 1 = reproducible,
+                                    # one at a time; > 1 is ~2x faster but an answer depends on its batch partners)
+  claude_opus_5_5:
+    role: generative
+    provider: anthropic
+    api_model: claude-opus-5-5
+    family: claude
+    max_tokens: 16000
+    fallbacks: true                 # server-side refusal fallbacks; the serving model is logged per call
+    concurrency: 6
+  bge_m3:
+    role: embedding
+    provider: sentence_transformers
+    repo: BAAI/bge-m3
+    family: bge
+    dimension: 1024
+
+# ---------------------------------------------------------------- ontologies (work plan A10)
+# One entry per ontology file. A profile names one; its sha256 is registered at `init` and a changed file under the
+# same id is refused: a new version of the file needs a new id.
+ontologies:
+  ee_v0_9_3:
+    path: ../project_description/Economic_Ecosystem_Ontology_v0_9_3.ttl
+    version: 0.9.3
+
+# ---------------------------------------------------------------- agents
+# Defaults per agent; a profile assigns the model and may override any other key.
+agents:
+  extractor: {effort: high,   max_steps: 3, patch_threshold: 0.3}
+  resolver:  {effort: medium, max_steps: 4, inline_profiles: 3}
+  verifier:  {effort: medium, max_steps: 3, max_batch: 12}
+
+harness:
+  max_observation_chars: 4000
+  max_thought_chars: 300
+
+# ---------------------------------------------------------------- profiles = runs
+# A profile is one run: one PostgreSQL schema and one Neo4j namespace (ns), both named after it. Its corpus,
+# ontology and embedding model are fixed for its life (work plan A3, A4, A10); its agent-model assignment is
+# registered at `init` and cannot change either: another assignment is another profile. A protected profile is
+# refused by reset and wipe.
+profiles:
+  qwen_test:                        # benchmark set for the v0.2 build steps
+    corpus: car_manufacture
+    ontology: ee_v0_9_3
+    embedding: bge_m3
+    agents:
+      extractor: {model: qwen35_a3b_8bit}
+      resolver:  {model: qwen35_a3b_8bit}
+      verifier:  {model: qwen35_a3b_8bit}
+    triage: {enabled: false, model: models/triage_bge_m3_v0_1_qwen_full.json}   # work plan C7; bench_step10.md
+  qwen_full:                        # main run on the whole corpus
+    corpus: car_manufacture
+    ontology: ee_v0_9_3
+    embedding: bge_m3
+    agents:
+      extractor: {model: qwen35_a3b_8bit}
+      resolver:  {model: qwen35_a3b_8bit}
+      verifier:  {model: qwen35_a3b_8bit}
+    triage: {enabled: false, model: models/triage_bge_m3_v0_1_qwen_full.json}   # work plan C7; bench_step10.md
+  opus_full:                        # Test 2 (later, paid): every run needs the user's OK
+    protected: true
+    corpus: car_manufacture
+    ontology: ee_v0_9_3
+    embedding: bge_m3
+    agents:
+      extractor: {model: claude_opus_5_5}
+      resolver:  {model: claude_opus_5_5}
+      verifier:  {model: claude_opus_5_5}
+    triage: {enabled: false, model: models/triage_bge_m3_v0_1_qwen_full.json}   # work plan C7; bench_step10.md
+
+# ---------------------------------------------------------------- corpora and domains
+# A corpus: where the PDFs are and where their metadata comes from. The whole metadata seeds the issuer registry.
+corpora:
+  car_manufacture:
+    pdf_dir: ../Data_sources/car_manufacture/Orig_files
+    metadata_db: car_manufacture    # table info_financiere, on the server of EE_PG_DSN (read only)
+    docling_csv: true               # use the existing <doc_id>_extracted.csv beside each PDF instead of running docling
+    # Corpus waves (work plan A14-A19; sampling_criteria.md "Corpus waves"). wave add moves each delivered metadata
+    # file here; the table document_waves (in metadata_db) records which wave every metadata row came with.
+    metadata_dir: ../Data_sources/car_manufacture/Metadata
+    docling:                        # how wave add writes the missing <doc_id>_extracted.csv (A15, bench_w1.md)
+      version: 2.145.0              # must be the installed docling; recorded per document in document_waves
+      ocr: true                     # default pipeline, RapidOCR (user, 2026-11-22, after W1)
+      table_structure: true
+      workers: 4                    # parallel processes, each its own docling with 4 threads (output unchanged)
+
+# Economic domains (ontology 0.9.3, membershipDomain): every primitive committed from a document is a member of
+# that document's domain. A document's domain is the CSV column `domain` when present, else default_domain.
+default_domain: automotive
+domains:
+  automotive:
+    name: Automotive and electric-vehicle manufacturing
+    description: >
+      Design, manufacturing, software, components, charging and supply of passenger and
+      fleet vehicles, including electric and software-defined vehicles.
+
+# ---------------------------------------------------------------- stage settings
+ingest:
+  keep_labels: [title, section_header, text, paragraph, list_item]
+  chunk_target_chars: 3600          # about 600 words
+  overlap_max_chars: 600            # the last paragraph is repeated in the next chunk when shorter than this
+
+resolution:
+  trigram_threshold: 0.45
+  cosine_threshold: 0.80
+  max_candidates: 5
+
+# Sampling (python -m agentee.cli --profile <p> sample; project_description/sampling_criteria.md, decision D12):
+# which chunks a profile processes. Document rules first (no PDF, dropped subtypes, empty or garbled text, one language
+# per bilingual pair), then every candidate chunk gets a cue score, then the budget is allocated over issuer x year
+# cells (min_per_cell best chunks each, the rest by score). qwen_full: the 4,000-chunk sample (of 10,573 candidate
+# chunks in car_manufacture). budget_chunks: all would take every candidate chunk (about 25-31 h with v0.2).
+# Test sets (sample --test-of) and the Test 2 subset (--subset-of, test2_share) set their own size.
+sampling:
+  budget_chunks: 4000             # chunks of qwen_full's sample; "all" = every candidate chunk
+  test2_share: 0.08
+  min_per_cell: 8
+  min_space_ratio: 0.10             # documents whose kept text has fewer spaces than this are garbled: skipped
+  prefer_language: Français         # bilingual pairs (same issuer, day and subtype): the other language is skipped
+  drop_subtypes:                    # holdings and availability notices: little relational content
+    - Total du nombre de droits de vote et du capital
+    - Acquisition ou cession des actions de l'émetteur
+    - Décision de franchissement de seuil
+    - Modalités de mise à disposition de document de référence ou de ses actualisations
+    - Modalités de mise à disposition des documents préparatoires à l'AG
+    - Modalités de mise à disposition de prospectus
+    - Modalités de mise à disposition de l’information et du rapport sur gouvernement d’entreprise
+    - Honoraires des contrôleurs légaux des comptes
+    - Etat membre d'origine
+    - Communiqués de mise à disposition de documents
+  cues:                             # a chunk's score is its best embedding cosine to one of these
+    - partenariat stratégique ou accord de coopération entre deux entreprises
+    - acquisition, cession ou prise de participation dans une société
+    - création d'une coentreprise (joint venture) avec un partenaire industriel
+    - contrat de fourniture de composants, de matériaux ou de services à un constructeur
+    - lancement d'un nouveau produit, d'une technologie ou d'une plateforme
+    - filiale, marque ou usine contrôlée par le groupe
+    - programme de recherche et développement mené avec des partenaires
+    - strategic partnership, supply agreement or joint venture between companies
+    - acquisition of a company or a stake in a business
+    - launch of a new vehicle, battery, component or technology platform
+  # ---- corpus waves (work plan A16-A17; sampling_criteria.md "Corpus waves"). Wave 1 used budget_chunks above.
+  # Tail issuers get no cell minimum; there is no filter on their content at sampling (pruning decides, A19).
+  rate: 0.378                       # budget of a wave = rate x its candidate chunks (4,000 / 10,573, wave 1's share)
+  core_issuers:                     # LEI (else ISIN) of issuers treated as core besides wave 1's (approved by the user,
+                                    # 2026-11-23, from the W5 report)
+    - NFONVGN05Z0FMN5PEC35          # Compagnie de Saint-Gobain
+    - 9695000EHMS84KKP2785          # Arkema
+    - 549300SOSI58J6VIW052          # Michelin
+    - 969500TZ5950IT5FPQ42          # Peugeot S.A.
+    - 9695001VLC2KYXX0DW73          # Compagnie Plastic Omnium
+    - 969500F0VMZLK2IULV85          # Forvia (Faurecia)
+                                    # Saft (FR0010208165) is a wave-1 issuer, so core already
+
+# Pruning of tail primitives after a wave's run (work plan A19, `cli graph prune`): a primitive mentioned only in tail
+# documents is kept when a chain of edges (either direction) reaches an anchor (a primitive with a mention in a core
+# document) within max_hops; otherwise it is pruned (left out of the engine, kept in PostgreSQL).
+#   max_hops: an integer >= 1, or "half_diameter": ceil(d / 2), d = diameter of the largest connected piece of the
+#   mirror graph, recomputed on every call (user, 2026-11-23).
+pruning:
+  max_hops: half_diameter

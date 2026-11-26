@@ -1,0 +1,709 @@
+index_in_doc;label;text;page_num;fichierdecontenu_inf_fic_nom
+0;section_header;VALEO;1;FCECO010426_20090213.pdf
+1;section_header;ETATS FINANCIERS CONSOLIDES 2008;1;FCECO010426_20090213.pdf
+2;text;(AUDITES);1;FCECO010426_20090213.pdf
+3;section_header;4.A - COMPTE DE RÉSULTAT CONSOLIDÉ;2;FCECO010426_20090213.pdf
+4;table;;2;FCECO010426_20090213.pdf
+5;text;(1) La marge brute est la différence entre le chiffre d'affaires et le coût des ventes, et elle n'intègre pas les autres produits de l'activité.;2;FCECO010426_20090213.pdf
+6;text;Les notes annexes font partie intégrante des états financiers consolidés.;2;FCECO010426_20090213.pdf
+7;section_header;4.B - BILAN CONSOLIDÉ;3;FCECO010426_20090213.pdf
+8;table;;3;FCECO010426_20090213.pdf
+9;text;Les notes annexes font partie intégrante des états financiers consolidés.;3;FCECO010426_20090213.pdf
+10;section_header;4.C - TABLEAU DES FLUX DE TRÉSORERIE CONSOLIDÉS;4;FCECO010426_20090213.pdf
+11;table;;4;FCECO010426_20090213.pdf
+12;text;(1) Y compris contributions perçues.;4;FCECO010426_20090213.pdf
+13;text;(2) Ce montant correspond au remboursement par l'Etat, conformément au jugement du tribunal administratif de décembre 2007, du précompte mobilier payé par Valeo en 2000.;4;FCECO010426_20090213.pdf
+14;text;Les notes annexes font partie intégrante des états financiers consolidés.;4;FCECO010426_20090213.pdf
+15;section_header;4. D - ÉTAT DES PRODUITS ET CHARGES COMPTABILISÉS SUR LA PÉRIODE;5;FCECO010426_20090213.pdf
+16;table;;5;FCECO010426_20090213.pdf
+17;text;Les notes annexes font partie intégrante des états financiers consolidés.;5;FCECO010426_20090213.pdf
+18;section_header;4.E - VARIATION DES CAPITAUX PROPRES CONSOLIDÉS;6;FCECO010426_20090213.pdf
+19;table;;6;FCECO010426_20090213.pdf
+20;text;Les notes annexes font partie intégrante des états financiers consolidés.;6;FCECO010426_20090213.pdf
+21;section_header;NOTES ANNEXES AUX ÉTATS FINANCIERS CONSOLIDÉS;7;FCECO010426_20090213.pdf
+22;section_header;Sommaire détaillé;7;FCECO010426_20090213.pdf
+23;list_item;Principes comptables………………………………………………………………………………..…………………….…… 8;7;FCECO010426_20090213.pdf
+24;list_item;Evolution du périmètre de consolidation…………………………………………………………………………….. 18;7;FCECO010426_20090213.pdf
+25;list_item;Notes relatives au compte de résultat………………………………………………………………………………… 19;7;FCECO010426_20090213.pdf
+26;list_item;Notes relatives au bilan………………………………………………………………………………………………………… 24;7;FCECO010426_20090213.pdf
+27;list_item;Informations complémentaires…………………………………………………………………………………………….. 41;7;FCECO010426_20090213.pdf
+28;list_item;Retraitements des informations financières des exercices antérieurs…………………………….…. 55;7;FCECO010426_20090213.pdf
+29;list_item;Liste des sociétés consolidées………………………………………………………………………………………….…… 56;7;FCECO010426_20090213.pdf
+30;section_header;4.F - NOTES ANNEXES AUX ÉTATS FINANCIERS CONSOLIDÉS;8;FCECO010426_20090213.pdf
+31;section_header;1. Principes comptables;8;FCECO010426_20090213.pdf
+32;text;Les états financiers consolidés du Groupe Valeo pour l'exercice clos le 31 décembre 2008 comprennent la société Valeo, ses filiales ainsi que sa quote-part dans les entreprises associées ou sous contrôle conjoint.;8;FCECO010426_20090213.pdf
+33;text;Valeo est un groupe indépendant entièrement focalisé sur la conception, la fabrication et la vente de composants, de systèmes intégrés et de modules pour le secteur automobile. Il compte parmi les premiers équipementiers mondiaux.;8;FCECO010426_20090213.pdf
+34;text;Valeo est une société de droit français, cotée à la Bourse de Paris, dont le siège social est situé au 43, rue Bayen, 75017 Paris.;8;FCECO010426_20090213.pdf
+35;text;Les comptes consolidés de Valeo ont été arrêtés par le Conseil d'Administration le 12 février 2009.;8;FCECO010426_20090213.pdf
+36;text;Ils seront soumis à l'approbation de la prochaine Assemblée Générale Ordinaire des Actionnaires.;8;FCECO010426_20090213.pdf
+37;section_header;1.1 Référentiel appliqué;8;FCECO010426_20090213.pdf
+38;text;Les états financiers sont établis conformément au référentiel IFRS publié par l'International Accounting Standards Board (IASB) et tel qu'approuvé par l'Union européenne.;8;FCECO010426_20090213.pdf
+39;list_item;square4 Normes, amendements et interprétations adoptés dans l'Union européenne et d'application obligatoire aux exercices ouverts à compter du 1 er janvier 2008;8;FCECO010426_20090213.pdf
+40;text;Les nouveaux textes d'application obligatoire à compter du 1 er janvier 2008 n'ont pas d'incidence significative sur les états financiers consolidés établis pour la période close au 31 décembre 2008.;8;FCECO010426_20090213.pdf
+41;list_item;square4 Normes, amendements et interprétations publiés par l'International Accounting Standards Boards (IASB) et d'application obligatoires aux exercices ouverts à compter du 1 er janvier 2009 ou postérieurement au 1 er janvier 2009;8;FCECO010426_20090213.pdf
+42;text;Les textes suivants, qui n'ont pas fait l'objet d'une application anticipée, sont susceptibles d'avoir une incidence sur les comptes publiés à compter du 1 er janvier 2009 :;8;FCECO010426_20090213.pdf
+43;list_item;norme IFRS 8 relative à l'information sectorielle;8;FCECO010426_20090213.pdf
+44;text;Cette norme requiert une présentation de l'information sectorielle basée sur le reporting interne régulièrement examiné par les principaux décideurs opérationnels du Groupe, afin d'évaluer les performances des secteurs opérationnels et de leur allouer des ressources. Les travaux sur ce sujet sont en cours de finalisation.;8;FCECO010426_20090213.pdf
+45;list_item;norme IAS 23 révisée «Coûts d'emprunts»;8;FCECO010426_20090213.pdf
+46;text;Cette norme, applicable à compter du 1 er janvier 2009, prévoit la capitalisation obligatoire des coûts d'emprunts dans la valeur comptable des actifs, pour les projets d'investissement démarrant à compter de cette date. Cette norme d'application prospective ne donnera pas lieu en 2009 à des retraitements sur les états financiers 2008.;8;FCECO010426_20090213.pdf
+47;list_item;norme IFRS 3 révisée «Regroupement d'entreprises» et norme IAS 27 révisée «Etats financiers consolidés et individuels»;8;FCECO010426_20090213.pdf
+48;text;Ces deux normes, applicables aux exercices ouverts à compter du 1 er juillet 2009, seront adoptées de façon prospective et auront notamment des impacts sur la comptabilisation des opérations d'acquisition à partir du 1 er janvier 2010.;8;FCECO010426_20090213.pdf
+49;list_item;"IFRIC 14 : « IAS 19 - le plafonnement de l'actif au titre des régimes à prestations définies, les exigences de financement minimal et leur interaction""";8;FCECO010426_20090213.pdf
+50;text;Cette interprétation, non appliquée par anticipation, aura un impact négatif de l'ordre de 7 millions d'euros sur les capitaux propres au 1 er janvier 2009. Celui-ci est lié à la réévaluation des engagements de retraite au Japon, du fait de la prise en compte de la législation locale et des caractéristiques des plans quant aux exigences de financement minimal.;8;FCECO010426_20090213.pdf
+51;section_header;1.2 Bases de préparation;9;FCECO010426_20090213.pdf
+52;text;Les états financiers sont présentés en euros et sont arrondis au million le plus proche.;9;FCECO010426_20090213.pdf
+53;text;Ils ont, par ailleurs, été établis selon les principes généraux des normes IFRS :;9;FCECO010426_20090213.pdf
+54;list_item;"image fidèle ;";9;FCECO010426_20090213.pdf
+55;list_item;"continuité d'exploitation ;";9;FCECO010426_20090213.pdf
+56;list_item;"méthode de la comptabilité d'engagement ;";9;FCECO010426_20090213.pdf
+57;list_item;"permanence de la présentation ;";9;FCECO010426_20090213.pdf
+58;list_item;importance relative et regroupement.;9;FCECO010426_20090213.pdf
+59;text;La préparation des états financiers nécessite, de la part de Valeo, d'effectuer des estimations et de faire des hypothèses susceptibles d'avoir un impact tant sur les montants des actifs et des passifs que sur ceux des produits et des charges. Ces estimations et hypothèses concernent à la fois les risques spécifiques liés au métier d'équipementier automobile, qui sont les risques relatifs aux normes de qualité et de sécurité (cf. note I.2.1.du rapport de gestion), et les risques plus généraux auxquels le Groupe est exposé du fait de son activité industrielle dans un contexte international. Celui-ci est fortement affecté depuis plusieurs mois par la crise financière, et la crise économique qui en découle. Valeo doit faire face à une forte dégradation du marché automobile mondial qui s'est accélérée au cours du quatrième trimestre 2008. Au regard de cette situation, le Groupe a annoncé en décembre 2008 un plan de réduction des effectifs de l'ordre de 5 000 personnes dans le monde et a également renforcé ses plans de réduction des coûts. Les états financiers, pour la période close au 31 décembre 2008 prennent donc en compte l'incidence de ces différentes mesures qui impactent le résultat opérationnel (cf. note 3.4) et principalement les postes du bilan relatifs aux provisions pour restructuration (cf. note 4.9.1) et aux actifs immobilisés pour les dépréciations complémentaires résultant des pertes de valeur (cf. note 3.4.3).;9;FCECO010426_20090213.pdf
+60;text;La crise du marché automobile mondial et les graves difficultés que connaissent les constructeurs nord-américains ont également conduit le Groupe à renforcer son suivi des risques (cf. note 5.3).;9;FCECO010426_20090213.pdf
+61;text;Pour l'ensemble de ces risques, le Groupe doit exercer son jugement, il travaille à partir de son expérience passée et tient compte d'autres facteurs considérés comme déterminants au vu des circonstances. C'est dans un contexte de difficulté certaine à appréhender les perspectives économiques du secteur automobile que Valeo a arrêté ses estimations et hypothèses. Celles-ci sont réexaminées de façon continue. Les montants qui figureront dans les futurs états financiers de Valeo peuvent être différents des valeurs actuellement estimées. A la date d'arrêté des comptes, Valeo prévoit d'être en mesure de respecter ses obligations financières sur les douze prochains mois.;9;FCECO010426_20090213.pdf
+62;text;Comme expliqué ci-dessus, les informations sur les principaux risques auxquels est confronté le Groupe ainsi que les hypothèses associées et les jugements exercés pour appliquer les méthodes comptables, sont inclus dans les notes suivantes :;9;FCECO010426_20090213.pdf
+63;list_item;"3.4 Autres produits et charges;";9;FCECO010426_20090213.pdf
+64;list_item;"4.9 Provisions pour autres passifs;";9;FCECO010426_20090213.pdf
+65;list_item;5.3 Politique de gestion des risques.;9;FCECO010426_20090213.pdf
+66;section_header;1.3 Méthodes de consolidation;9;FCECO010426_20090213.pdf
+67;text;La méthode de l'intégration globale est appliquée aux états financiers des sociétés dans lesquelles Valeo exerce directement ou indirectement le contrôle.;9;FCECO010426_20090213.pdf
+68;text;La méthode de l'intégration proportionnelle est utilisée lorsque les contrats organisant le contrôle d'une société prévoient un contrôle conjoint des deux partenaires. Une société de ce type est appelée coentreprise. Dans ce cas, la quote-part du Groupe de chacun des actifs, passifs, produits et charges de la coentreprise est regroupée, ligne par ligne, avec les éléments similaires dans les états financiers consolidés.;9;FCECO010426_20090213.pdf
+69;text;Toutes les transactions significatives entre les sociétés consolidées sont éliminées (à hauteur de la part d'intérêt détenue par le Groupe pour les coentreprises), de même que les résultats internes au Groupe (plus-values, profits sur stocks, dividendes).;9;FCECO010426_20090213.pdf
+70;text;Les sociétés dans lesquelles Valeo exerce une influence notable, appelées entreprises associées, sont consolidées par mise en équivalence, l'influence notable étant présumée lorsque plus de 20% des droits de vote sont détenus. Cette méthode consiste à substituer, à la valeur comptable des titres de participation, le coût d'acquisition initial augmenté ou diminué de la quote-part du Groupe dans les résultats de l'entreprise détenue après la date d'acquisition.;9;FCECO010426_20090213.pdf
+71;text;Les résultats des sociétés acquises sont consolidés à compter de la date à laquelle le contrôle (exclusif ou conjoint) ou l'influence notable est exercé.;10;FCECO010426_20090213.pdf
+72;section_header;1.4 Principes de conversion;10;FCECO010426_20090213.pdf
+73;text;La comptabilité est tenue dans la monnaie fonctionnelle de chacune des sociétés du Groupe, c'està-dire dans la monnaie de l'environnement économique principal dans lequel elle opère et qui correspond, en général, à la monnaie locale.;10;FCECO010426_20090213.pdf
+74;text;Les transactions réalisées par une société dans une devise autre que sa monnaie fonctionnelle sont converties au cours de change en vigueur au moment de la transaction. Les actifs et passifs monétaires exprimés en devises sont convertis au cours de clôture. Les actifs et passifs non monétaires libellés en devises étrangères sont comptabilisés au cours historique en vigueur à la date de la transaction. Les différences de change résultant de la conversion des transactions en devises sont incluses dans le compte de résultat, à l'exception de celles relatives à des prêts et emprunts qui, en substance, font partie intégrante de l'investissement net dans une filiale étrangère. Celles-ci sont comptabilisées dans les réserves de conversion incluses dans les capitaux propres consolidés, pour leur montant net d'impôts jusqu'à la date de sortie de l'investissement net où elles sont enregistrées en résultat.;10;FCECO010426_20090213.pdf
+75;text;Les états financiers des sociétés dont la monnaie fonctionnelle n'est pas l'euro sont convertis en euros comme indiqué ci-après :;10;FCECO010426_20090213.pdf
+76;list_item;"les postes du bilan sont convertis sur la base des cours de change en vigueur à la date de clôture de l'exercice ;";10;FCECO010426_20090213.pdf
+77;list_item;"les postes du compte de résultat sont convertis en euros au cours de change aux dates de transaction ou en pratique, au cours moyen de la période tant que celui-ci n'est pas remis en cause par des évolutions significatives des cours ;";10;FCECO010426_20090213.pdf
+78;list_item;les gains et pertes latents résultant de la conversion des états financiers des sociétés étrangères sont comptabilisés dans les capitaux propres.;10;FCECO010426_20090213.pdf
+79;section_header;1.5 Produits de l'activité;10;FCECO010426_20090213.pdf
+80;text;Les produits de l'activité se composent du chiffre d'affaires et des autres produits de l'activité.;10;FCECO010426_20090213.pdf
+81;text;Le chiffre d'affaires inclut essentiellement les ventes de produits finis et l'ensemble des revenus sur outillages. Pour les ventes de produits ou d'outillages, il est enregistré à la date à laquelle le Groupe a transféré à l'acheteur l'essentiel des risques et avantages liés à la propriété et n'est plus impliqué ni dans la gestion, ni dans le contrôle effectif des biens cédés. Dans le cas où le Groupe conserve le contrôle des avantages économiques futurs et des risques liés aux outillages, le financement éventuel est étalé sur la durée de vie du projet dans la limite de 4 ans.;10;FCECO010426_20090213.pdf
+82;text;Les autres produits de l'activité regroupent les revenus pour lesquels les coûts associés sont comptabilisés sous la marge brute. Il s'agit essentiellement des ventes de prototypes et des contributions reçues de clients sur frais de développement. Ces dernières sont le cas échéant différées et rapportées au résultat sur la période de commercialisation des produits correspondants, dans la limite de 4 ans.;10;FCECO010426_20090213.pdf
+83;section_header;1.6 Marge brute et résultat opérationnel;10;FCECO010426_20090213.pdf
+84;text;La marge brute est définie comme la différence entre le chiffre d'affaires et le coût des ventes, ce dernier correspondant pour sa majeure partie au coût des produits vendus.;10;FCECO010426_20090213.pdf
+85;text;Le résultat opérationnel inclut l'ensemble des produits et des charges autres que :;10;FCECO010426_20090213.pdf
+86;list_item;"les charges et produits d'intérêts ;";10;FCECO010426_20090213.pdf
+87;list_item;"les autres produits et charges financiers ;";10;FCECO010426_20090213.pdf
+88;list_item;"la quote-part dans les résultats des entreprises associées ;";10;FCECO010426_20090213.pdf
+89;list_item;"les impôts sur les résultats ;";10;FCECO010426_20090213.pdf
+90;list_item;le résultat des activités non stratégiques (ou activités abandonnées).;10;FCECO010426_20090213.pdf
+91;text;Afin de faciliter la lisibilité du compte de résultat et de la performance du Groupe, les éléments inhabituels et significatifs à l'échelle de l'ensemble consolidé sont identifiés sur la ligne du résultat opérationnel intitulée « Autres produits et charges ».;10;FCECO010426_20090213.pdf
+92;section_header;1.7 Produits et charges financiers;11;FCECO010426_20090213.pdf
+93;text;Les produits et charges financiers se composent d'une part des charges et produits d'intérêts et, d'autre part, des autres produits et charges financiers.;11;FCECO010426_20090213.pdf
+94;text;Les charges d'intérêts correspondent au montant des intérêts versés au titre des dettes financières, et les produits d'intérêts au montant des intérêts reçus sur les placements de trésorerie.;11;FCECO010426_20090213.pdf
+95;text;Les autres produits et charges financiers comprennent notamment :;11;FCECO010426_20090213.pdf
+96;list_item;"le résultat sur les opérations de couverture de change et de taux ;";11;FCECO010426_20090213.pdf
+97;list_item;"les résultats sur les opérations non qualifiées de couverture au sens de la norme IAS 39 sur les instruments financiers relatifs aux opérations de change ou matières ;";11;FCECO010426_20090213.pdf
+98;list_item;"les dotations aux provisions pour risque de crédit ainsi que le coût des assurances crédit ;";11;FCECO010426_20090213.pdf
+99;list_item;"l'effet de la désactualisation des provisions, y compris celui relatif aux provisions pour retraites et engagements assimilés pour tenir compte du passage du temps ;";11;FCECO010426_20090213.pdf
+100;list_item;le rendement attendu des fonds affectés à la couverture des engagements de retraites et assimilés.;11;FCECO010426_20090213.pdf
+101;section_header;1.8 Résultat par action;11;FCECO010426_20090213.pdf
+102;text;Le résultat net par action (avant dilution) est calculé en faisant le rapport entre le résultat net de l'exercice et le nombre moyen pondéré d'actions en circulation au cours de l'exercice, sous déduction du nombre moyen d'actions auto-détenues.;11;FCECO010426_20090213.pdf
+103;text;Le résultat net dilué par action est calculé en retenant les instruments donnant un accès différé au capital de Valeo (options de souscription ou obligations convertibles) lorsque ceux-ci sont susceptibles d'avoir un effet dilutif, ce qui est notamment le cas, pour les options de souscription, lorsque leur prix d'exercice est inférieur au prix du marché (cours moyen de l'action Valeo sur l'exercice). Lorsque les fonds sont recueillis lors de l'exercice des droits (cas des options de souscription), ils sont supposés être affectés en priorité au rachat d'actions au prix du marché. Cette méthode dite du « rachat d'actions » permet de déterminer les actions « non rachetées » qui viennent s'ajouter aux actions ordinaires en circulation et qui constituent ainsi l'effet dilutif. Lorsque les fonds sont recueillis dès la date d'émission des instruments dilutifs (cas des obligations convertibles), le résultat net est corrigé de l'économie de frais financiers nette d'impôts qui résulterait de la conversion en actions des obligations convertibles.;11;FCECO010426_20090213.pdf
+104;section_header;1.9 Regroupements d'entreprises;11;FCECO010426_20090213.pdf
+105;text;Tous les éléments identifiables d'actif acquis et d'éléments de passif acquis ou éventuels sont comptabilisés à leur juste valeur à la date du transfert de contrôle au profit du Groupe (date d'acquisition), indépendamment de la prise en compte de tout intérêt minoritaire.;11;FCECO010426_20090213.pdf
+106;text;Le coût d'un regroupement d'entreprises est égal au prix d'acquisition, augmenté des coûts directement attribuables à l'acquisition. Tout excédent du coût d'acquisition sur la juste valeur de l'actif net acquis, du passif et des passifs éventuels comptabilisés, est inscrit à l'actif en goodwill. Les goodwill ne sont pas amortis mais font l'objet d'un test de dépréciation au moins une fois par an.;11;FCECO010426_20090213.pdf
+107;text;Les ajustements des valeurs des actifs et passifs relatifs à des acquisitions comptabilisées sur une base provisoire (en raison de l'absence de résultat d'expertises ou d'analyses complémentaires) sont comptabilisés comme un ajustement rétrospectif du goodwill s'ils interviennent dans la période de douze mois à compter de la date d'acquisition. Au-delà de ce délai, les effets sont constatés directement en résultat sauf s'ils correspondent à des corrections d'erreurs.;11;FCECO010426_20090213.pdf
+108;section_header;1.10 Immobilisations incorporelles;11;FCECO010426_20090213.pdf
+109;text;Le processus d'innovation peut s'analyser en une activité de recherche et une activité de développement. La recherche est l'activité programmée en vue d'acquérir une compréhension et des connaissances scientifiques ou des techniques nouvelles. Le développement est l'application des résultats de la recherche en vue de la réalisation des produits, avant le commencement de leur production commerciale.;11;FCECO010426_20090213.pdf
+110;text;Les coûts liés à la recherche sont comptabilisés en charge dans l'exercice dans lequel ils sont encourus.;11;FCECO010426_20090213.pdf
+111;text;Les frais de développement sont, quant à eux, immobilisés dès lors que le Groupe est en mesure de démontrer :;12;FCECO010426_20090213.pdf
+112;list_item;"son intention ainsi que sa capacité financière et technique de mener le projet de développement à son terme ;";12;FCECO010426_20090213.pdf
+113;list_item;"que l'actif incorporel générera des avantages économiques futurs ;";12;FCECO010426_20090213.pdf
+114;list_item;et que le coût de cet actif incorporel peut être évalué de façon fiable.;12;FCECO010426_20090213.pdf
+115;text;Les frais de développement inscrits à l'actif du bilan correspondent donc à des projets d'application spécifique pour les clients, qui reposent sur des standards génériques validés ou sur des technologies déjà appliquées en production. Ces projets font l'objet d'une analyse au cas par cas afin de s'assurer qu'ils répondent bien aux critères de capitalisation énoncés ci-dessus.;12;FCECO010426_20090213.pdf
+116;text;Ils sont ensuite amortis sur une durée maximale de 4 ans à compter de la date de démarrage de la production en série, et peuvent donner lieu, le cas échéant, à la constatation d'une perte de valeur.;12;FCECO010426_20090213.pdf
+117;text;Les autres immobilisations incorporelles sont évaluées à leur coût diminué des amortissements et pertes de valeur constatés. Elles sont amorties selon la méthode linéaire, en fonction des durées d'utilisation prévue :;12;FCECO010426_20090213.pdf
+118;table;;12;FCECO010426_20090213.pdf
+119;text;Les immobilisations incorporelles font l'objet d'un test de dépréciation selon la méthode exposée dans la note 1.12.;12;FCECO010426_20090213.pdf
+120;section_header;1.11 Immobilisations corporelles;12;FCECO010426_20090213.pdf
+121;text;Les immobilisations corporelles sont évaluées à leur coût, abstraction faite de toute charge financière, diminuée des amortissements et pertes de valeurs constatés. Les réévaluations significatives, pratiquées conformément aux dispositions réglementaires des pays dans lesquels le Groupe opère, ont été éliminées pour assurer l'homogénéité de l'ensemble des valeurs immobilisées à l'intérieur du Groupe.;12;FCECO010426_20090213.pdf
+122;text;Les outillages spécifiques à un projet font l'objet d'une analyse économique de la relation contractuelle avec le constructeur afin de déterminer à qui revient le contrôle des avantages économiques futurs et les risques liés à ces équipements. Ils sont immobilisés au bilan du Groupe lorsque ce contrôle revient à Valeo ou comptabilisés en stocks (jusqu'à leur cession) dans le cas contraire. La perte sur le contrat d'outillage qui peut en découler (correspondant à l'écart entre la contribution du client et le prix de revient de l'outillage) est provisionnée dès qu'elle est connue.;12;FCECO010426_20090213.pdf
+123;text;Lorsqu'au terme d'un contrat de location dont le Groupe est preneur, il apparaît que la quasitotalité des risques et des avantages inhérents à la propriété sont transférés par le bailleur au preneur, les actifs correspondants sont inscrits lors de leur première comptabilisation, en immobilisations corporelles dans le bilan du Groupe, pour un montant égal à la juste valeur du bien loué ou à la valeur actualisée des paiements minimaux au titre de la location, si celle-ci est inférieure. Ce montant est ensuite diminué des amortissements et des pertes de valeur constatés. Les engagements financiers qui en découlent figurent dans les dettes financières.;12;FCECO010426_20090213.pdf
+124;text;Les amortissements sont calculés selon la méthode linéaire, en fonction des durées d'utilisation estimées des immobilisations :;12;FCECO010426_20090213.pdf
+125;table;;12;FCECO010426_20090213.pdf
+126;text;Les terrains ne sont pas amortis.;12;FCECO010426_20090213.pdf
+127;text;Les subventions reçues sont comptabilisées au passif du bilan et sont rapportées au compte de résultat proportionnellement aux amortissements des biens auxquels ces aides se rapportent.;12;FCECO010426_20090213.pdf
+128;section_header;1.12 Dépréciation d'actifs;13;FCECO010426_20090213.pdf
+129;text;Le Groupe évalue à chaque date d'arrêté des comptes s'il existe un indice de perte de valeur d'un actif (autre qu'un actif financier), d'une Unité Génératrice de Trésorerie (UGT), telle que définie par la norme IAS 36, ou d'un groupe d'UGT.;13;FCECO010426_20090213.pdf
+130;text;Les UGT sont des entités de gestion largement autonomes au niveau desquelles les processus d'allocation des ressources et d'analyse des résultats sont effectués. Elles correspondent généralement à des sites de production ou à des groupes de sites de production.;13;FCECO010426_20090213.pdf
+131;text;Les immobilisations incorporelles avec une durée d'utilité indéfinie et les immobilisations incorporelles non encore prêtes à être mises en service font l'objet d'un test systématique de dépréciation au moins une fois par an. Si la valeur comptable est supérieure à la valeur recouvrable, l'actif correspondant est ramené à sa valeur recouvrable.;13;FCECO010426_20090213.pdf
+132;text;La valeur recouvrable d'un actif ou d'une UGT est la valeur la plus élevée entre sa juste valeur diminuée des coûts de vente et sa valeur d'utilité. Dans la pratique, compte tenu du fait qu'il existe rarement une base fiable pour évaluer la juste valeur diminuée des coûts de la vente des UGT du Groupe, Valeo utilise sauf indication contraire, la valeur d'utilité pour déterminer la valeur recouvrable d'une UGT, conformément au paragraphe 20 de la norme IAS 36. La valeur d'utilité correspond à la valeur actuelle des flux de trésorerie futurs que l'on espère obtenir d'un actif ou d'une UGT. Le taux d'actualisation est le taux qui reflète l'appréciation courante du marché de la valeur temps de l'argent et des risques spécifiques à l'actif (ou groupe d'actifs), pour laquelle les estimations de flux de trésorerie futurs n'ont pas été ajustées.;13;FCECO010426_20090213.pdf
+133;text;La perte de valeur est allouée aux actifs de l'UGT dans l'ordre suivant : en premier lieu, au goodwill affecté le cas échéant à l'UGT, puis aux autres actifs de l'UGT au prorata de leur valeur comptable.;13;FCECO010426_20090213.pdf
+134;text;Dans le Groupe, les goodwill sont principalement testés au niveau des Familles de Produits, qui constituent les principaux regroupements d'UGT auxquels ils sont alloués. Les pertes de valeur comptabilisées pour les goodwill ne sont jamais reprises. Pour les autres actifs, lorsque apparaît un indice montrant qu'une perte de valeur est susceptible de ne plus exister, la reprise de perte de valeur antérieurement constatée est déterminée sur la base de la valeur recouvrable nouvellement estimée, mais ne doit pas conduire à une valeur comptable supérieure à celle qui aurait été déterminée si aucune perte de valeur n'avait été constatée.;13;FCECO010426_20090213.pdf
+135;section_header;1.13 Actifs et passifs financiers;13;FCECO010426_20090213.pdf
+136;text;L'évaluation des actifs et passifs financiers est définie dans les normes IAS 32 et IAS 39.;13;FCECO010426_20090213.pdf
+137;section_header;1.13.1 Actifs financiers disponibles à la vente;13;FCECO010426_20090213.pdf
+138;text;Cette catégorie comprend les titres de participation non consolidés.;13;FCECO010426_20090213.pdf
+139;text;Les actifs financiers disponibles à la vente sont enregistrés à leur initiation à la juste valeur. Toute variation de cette dernière est par la suite enregistrée par contrepartie des capitaux propres ou du résultat en cas de baisse importante ou prolongée de la juste valeur.;13;FCECO010426_20090213.pdf
+140;text;Les titres pour lesquels il ne peut être établi de juste valeur demeurent inscrits à leur coût. Ces actifs sont classés en actifs financiers non courants.;13;FCECO010426_20090213.pdf
+141;section_header;1.13.2 Prêts et créances à long terme;13;FCECO010426_20090213.pdf
+142;text;Cette catégorie regroupe essentiellement les prêts à long terme. Ils sont évalués selon la méthode du coût amorti en utilisant le taux d'intérêt effectif. Ils figurent au bilan dans les actifs financiers non courants.;13;FCECO010426_20090213.pdf
+143;section_header;1.13.3 Autres actifs financiers non courants;13;FCECO010426_20090213.pdf
+144;text;Les autres actifs financiers non courants sont évalués à la juste valeur, les variations de juste valeur étant comptabilisées en contrepartie du résultat.;13;FCECO010426_20090213.pdf
+145;section_header;1.13.4 Actifs et passifs financiers courants;14;FCECO010426_20090213.pdf
+146;text;Les actifs et passifs financiers courants comprennent les créances et dettes commerciales, les instruments financiers dérivés, la trésorerie, les équivalents de trésorerie.;14;FCECO010426_20090213.pdf
+147;section_header;square4 Trésorerie et équivalents de trésorerie;14;FCECO010426_20090213.pdf
+148;text;Ce poste est constitué de valeurs mobilières de placement (de type OPCVM de trésorerie) ayant un risque de variation de valeur faible, de dépôts et placements sans risque à très court terme facilement mobilisables ou cessibles, de maturité inférieure à trois mois, ainsi que de liquidités sur des comptes courants bancaires.;14;FCECO010426_20090213.pdf
+149;text;Ces actifs financiers courants, comptabilisés à la juste valeur par le résultat, sont détenus dans l'optique d'être cédés à court terme.;14;FCECO010426_20090213.pdf
+150;section_header;square4 Créances et dettes commerciales;14;FCECO010426_20090213.pdf
+151;text;Les créances et dettes commerciales sont enregistrées à leur initiation à la juste valeur et ultérieurement au coût amorti. La juste valeur des créances clients et des dettes fournisseurs est assimilée à la valeur nominale compte tenu des échéances de paiement généralement inférieures à 3 mois.;14;FCECO010426_20090213.pdf
+152;text;Les créances clients peuvent, le cas échéant, faire l'objet d'une dépréciation. Si un évènement conduisant à une perte est avéré et intervient en cours d'exercice après l'enregistrement initial de la créance, la provision sera déterminée en comparant les flux futurs de trésorerie actualisés au taux d'intérêt effectif d'origine, à la valeur inscrite au bilan. Elle sera comptabilisée en autres charges financières si elle est liée à un risque de cessation de paiement du débiteur.;14;FCECO010426_20090213.pdf
+153;section_header;square4 Instruments financiers dérivés;14;FCECO010426_20090213.pdf
+154;text;Les instruments dérivés sont comptabilisés au bilan à leur juste valeur sur les lignes autres actifs financiers courants ou autres passifs financiers courants. L'impact comptable des variations de juste valeur de ces instruments dérivés est différent selon que l'on applique ou non la comptabilité de couverture.;14;FCECO010426_20090213.pdf
+155;text;Lorsque la comptabilité de couverture est appliquée :;14;FCECO010426_20090213.pdf
+156;list_item;"pour les couvertures de juste valeur d'actifs ou de passifs existants au bilan, la partie couverte de ces éléments est évaluée à sa juste valeur. La variation de cette juste valeur est enregistrée en résultat et compensée (pour la part efficace) par les variations symétriques de juste valeur des instruments dérivés ;";14;FCECO010426_20090213.pdf
+157;list_item;"pour les couvertures de flux futurs de trésorerie, la part efficace de la variation de juste valeur des instruments dérivés est enregistrée directement en capitaux propres et la part inefficace impacte les autres produits et charges financiers ;";14;FCECO010426_20090213.pdf
+158;list_item;pour la couverture d'investissement net à l'étranger, la variation de juste valeur des instruments de couverture mis en place, est différée en capitaux propres, pour la partie efficace, jusqu'à la sortie de l'investissement net.;14;FCECO010426_20090213.pdf
+159;text;Dans le cas où la comptabilité de couverture n'est pas appliquée, la variation de juste valeur des instruments dérivés est enregistrée dans la rubrique « Autres produits et charges financiers ».;14;FCECO010426_20090213.pdf
+160;section_header;square4 Change;14;FCECO010426_20090213.pdf
+161;text;Les instruments financiers dérivés de change, bien qu'ils offrent une couverture économique au Groupe, ne répondent pas toujours aux critères de la comptabilité de couverture. Aussi, la variation de valeur des dérivés est enregistrée en résultat financier et est compensée le cas échéant par la variation de valeur des dettes et créances sous-jacentes.;14;FCECO010426_20090213.pdf
+162;text;Le Groupe a recours à la comptabilité de couverture pour un nombre limité de transactions, généralement significatives. Dans ce cas, la variation de valeur des instruments dérivés est comptabilisée en capitaux propres pour la part efficace et est ensuite reprise en résultat opérationnel dès que l'élément couvert affecte ce dernier. La part inefficace est inscrite en autres produits et charges financiers.;14;FCECO010426_20090213.pdf
+163;section_header;square4 Métal;15;FCECO010426_20090213.pdf
+164;text;En principe le Groupe, applique la comptabilité de couverture dite de flux futurs. La part efficace de la couverture est reclassée des capitaux propres en résultat opérationnel lorsque la position couverte affecte le résultat. La part inefficace est comptabilisée en autres produits et charges financiers. Lorsqu'il s'avère qu'une transaction prévue n'est plus hautement probable, le montant des gains et pertes accumulés dans les capitaux propres est immédiatement comptabilisé en résultat financier.;15;FCECO010426_20090213.pdf
+165;section_header;square4 Taux d'intérêt;15;FCECO010426_20090213.pdf
+166;text;Le Groupe applique en général la comptabilité de juste valeur lorsqu'il utilise des swaps de taux d'intérêts pour échanger le taux des dettes à taux fixe contre des dettes à taux variable. Les variations de juste valeur des dettes financières, liées à l'évolution des seuls taux d'intérêt, ainsi que les variations symétriques de juste valeur des dérivés de taux sont alors comptabilisées en autres produits et charges financiers de la période.;15;FCECO010426_20090213.pdf
+167;text;Dans certains cas, les dérivés de taux ne sont pas qualifiés d'instruments de couverture au sens de la norme IAS 39. Dans ce cas, leur variation de juste valeur est comptabilisée en autres produits et charges financiers de la période.;15;FCECO010426_20090213.pdf
+168;section_header;1.13.5 Dettes financières;15;FCECO010426_20090213.pdf
+169;section_header;square4 Emprunts obligataires et autres emprunts;15;FCECO010426_20090213.pdf
+170;text;Les emprunts sont évalués au coût amorti. Le montant des intérêts comptabilisés en charges financières est déterminé par application du taux d'intérêt effectif de l'emprunt à sa valeur comptable. La différence entre la charge calculée à partir du taux d'intérêt effectif et le coupon impacte la valeur de la dette.;15;FCECO010426_20090213.pdf
+171;text;Les dettes financières couvertes par des swaps de taux d'intérêt font généralement l'objet d'une comptabilité de couverture. Elles sont réévaluées à leur juste valeur, liée à l'évolution des seuls taux d'intérêts.;15;FCECO010426_20090213.pdf
+172;section_header;square4 OCEANE;15;FCECO010426_20090213.pdf
+173;text;Les obligations à option de conversion en actions nouvelles et/ou d'échange en actions existantes (OCEANE) octroient aux porteurs une option de conversion en actions de Valeo. Elles constituent un instrument financier hybride qui, selon la norme IAS 32, doit être scindé en deux composantes :;15;FCECO010426_20090213.pdf
+174;list_item;la valeur de la composante dette est déterminée en actualisant les flux de trésorerie contractuels futurs au taux de marché en vigueur à la date d'émission (tenant compte du risque de crédit à l'émission) d'un instrument similaire présentant les mêmes conditions mais sans option de conversion,;15;FCECO010426_20090213.pdf
+175;list_item;la valeur de la composante des capitaux propres est déterminée par différence entre le produit d'émission de l'emprunt et le montant calculé de la composante dette.;15;FCECO010426_20090213.pdf
+176;section_header;square4 Crédits à court terme et banques;15;FCECO010426_20090213.pdf
+177;text;Ce poste inclut essentiellement les soldes créditeurs de banques et également les billets de trésorerie émis par Valeo pour se financer à court terme. Les billets de trésorerie ont une maturité maximum de 3 mois et sont évalués au coût amorti.;15;FCECO010426_20090213.pdf
+178;section_header;1.14 Stocks et en-cours;15;FCECO010426_20090213.pdf
+179;text;"Les stocks et en-cours sont évalués au plus bas du coût ou de la valeur nette de réalisation. Le coût comprend le coût des matières et de la main-d'œuvre de production, ainsi que les autres frais directement rattachables à la fabrication sur la base du niveau d'activité normal. Ces coûts sont déterminés par référence à la méthode « Premier Entré, Premier Sorti » (""First In, First Out"") et, compte tenu de la rotation des stocks, sont proches des derniers prix de revient.";15;FCECO010426_20090213.pdf
+180;text;Une provision pour dépréciation est constatée par comparaison à la valeur nette de réalisation.;15;FCECO010426_20090213.pdf
+181;section_header;1.15 Impôts;16;FCECO010426_20090213.pdf
+182;text;La charge d'impôt sur les résultats comprend l'impôt exigible et les impôts différés des sociétés consolidées. Les impôts différés sont calculés selon l'approche bilancielle de la méthode du report variable pour toutes les différences temporelles provenant de la différence entre la base fiscale et la base comptable des actifs et passifs, ainsi que pour les pertes fiscales reportables. Les principales différences temporelles sont liées aux provisions pour retraites et autres avantages assimilés et aux autres provisions temporairement non déductibles fiscalement. Les actifs et passifs d'impôts différés sont calculés en utilisant les taux d'impôt votés ou quasi adoptés qui seront en vigueur au moment du renversement des différences temporelles.;16;FCECO010426_20090213.pdf
+183;text;Les actifs d'impôts différés ne sont comptabilisés que dans la mesure où il est probable que Valeo disposera de bénéfices futurs imposables sur lesquels ces actifs pourront être imputés.;16;FCECO010426_20090213.pdf
+184;text;Les perspectives de récupération des impôts différés actifs sont revues périodiquement et peuvent, le cas échéant, conduire à ne plus reconnaître des impôts différés actifs antérieurement constatés.;16;FCECO010426_20090213.pdf
+185;text;Les impôts à payer et les crédits d'impôt à recevoir sur les distributions de dividendes prévues par les sociétés du Groupe sont enregistrés au compte de résultat.;16;FCECO010426_20090213.pdf
+186;section_header;1.16 Paiements en actions;16;FCECO010426_20090213.pdf
+187;text;Les plans d'attribution d'options de souscriptions, d'achat d'actions ou d'actions gratuites et les droits à l'appréciation d'actions (SAR) donnent lieu à la comptabilisation d'une charge de personnel. Cette charge correspond à la juste valeur de l'instrument émis et est étalée sur la période d'acquisition des droits. La juste valeur est déterminée sur la base de modèles d'évaluation adaptés aux caractéristiques des instruments (modèle de Black-Scholes Merton pour les options, méthode Monte Carlo pour les SARs…).;16;FCECO010426_20090213.pdf
+188;section_header;1.17 Retraites et engagements assimilés;16;FCECO010426_20090213.pdf
+189;text;Les engagements de retraites et avantages assimilés couvrent deux catégories d'avantages au personnel :;16;FCECO010426_20090213.pdf
+190;list_item;les avantages postérieurs à l'emploi qui incluent notamment les indemnités de départ à la retraite, les compléments de retraite ainsi que la couverture de certains frais médicaux pour les retraités et préretraités.;16;FCECO010426_20090213.pdf
+191;list_item;les autres avantages à long terme (pendant l'emploi) qui recouvrent principalement les médailles du travail.;16;FCECO010426_20090213.pdf
+192;text;Ces avantages se caractérisent de deux manières :;16;FCECO010426_20090213.pdf
+193;list_item;les régimes dits à cotisations définies qui ne sont pas porteurs d'engagement futur puisque l'obligation de l'employeur est limitée au versement régulier de cotisations,;16;FCECO010426_20090213.pdf
+194;list_item;les régimes dits à prestations définies par lesquels l'employeur garantit un niveau futur de prestations.;16;FCECO010426_20090213.pdf
+195;text;La provision pour retraites, engagements assimilés et avantages à long terme est égale à la valeur actualisée des obligations diminuée, le cas échéant, de la juste valeur des actifs versés dans des fonds affectés à leur financement. La détermination de cette provision repose sur des évaluations effectuées par des actuaires indépendants selon la méthode des unités de crédit projetées avec salaire de fin de carrière. Ces évaluations intègrent des hypothèses tant financières (taux d'actualisation, taux de rentabilité à long terme des actifs, croissance des salaires, évolution des dépenses de santé) que démographiques (taux de rotation des effectifs, âge de départ en retraite, espérance de vie).;16;FCECO010426_20090213.pdf
+196;text;Des écarts actuariels se créent lorsque des différences sont constatées entre les données réelles et les prévisions effectuées antérieurement, ou suite à des changements d'hypothèses actuarielles. Dans le cas d'avantages à long terme pendant l'emploi, les écarts actuariels sont intégralement comptabilisés dans le résultat de l'exercice correspondant. En revanche, en ce qui concerne les avantages postérieurs à l'emploi, ces écarts sont comptabilisés directement en capitaux propres dans l'exercice au cours duquel ils sont évalués.;16;FCECO010426_20090213.pdf
+197;section_header;1.18 Provisions;17;FCECO010426_20090213.pdf
+198;text;Une provision est constituée lorsque le Groupe a une obligation juridique ou implicite résultant d'un événement passé et qu'il est probable qu'une sortie de ressources représentatives d'avantages économiques sera nécessaire pour éteindre l'obligation, et le montant de l'obligation peut être estimé de manière fiable. Les engagements résultant de plans de restructuration sont comptabilisés lorsque des plans détaillés ont été établis et qu'un commencement de mise en oeuvre ou une annonce ont créé une attente fondée chez les personnes concernées.;17;FCECO010426_20090213.pdf
+199;text;Une provision pour garantie est constituée pour couvrir le coût estimé des retours des équipements vendus. La charge correspondante est enregistrée dans le coût des ventes.;17;FCECO010426_20090213.pdf
+200;text;Lorsque l'effet de la valeur temps de l'argent est significatif, le montant de la provision est actualisé en utilisant un taux qui reflète les appréciations actuelles du marché de la valeur temps de l'argent et des risques spécifiques à ce passif. L'augmentation de la provision liée à l'écoulement du temps (« désactualisation ») est enregistrée en résultat dans les autres produits et charges financiers.;17;FCECO010426_20090213.pdf
+201;section_header;1.19 Actifs destinés à être cédés et activités non stratégiques;17;FCECO010426_20090213.pdf
+202;text;Lorsque le Groupe s'attend à recouvrer la valeur d'un actif, ou d'un groupe d'actifs, par sa vente plutôt que par son utilisation, cet actif est présenté distinctement sur la ligne « Actifs destinés à être cédés » du bilan. Les passifs relatifs à cet actif sont également présentés le cas échéant, sur une ligne distincte au passif du bilan. Un actif classé comme tel est évalué au montant le plus faible de sa valeur comptable et de son prix de vente estimé « diminué des frais liés à la vente ». Il ne fait en conséquence plus l'objet d'un amortissement. Les éventuelles pertes de valeur et le résultat de cession de ces actifs sont inclus dans le résultat opérationnel du Groupe.;17;FCECO010426_20090213.pdf
+203;text;Une activité non stratégique représente, selon la norme IFRS 5, une composante majeure du Groupe, une activité faisant partie d'un plan unique et coordonné pour se séparer d'une ligne d'activité ou une société acquise exclusivement dans la perspective d'une cession ultérieure. La classification comme activité non stratégique intervient au moment de la cession ou à une date antérieure lorsque l'activité satisfait aux critères pour être classée comme détenue en vue de la vente. Le résultat ainsi que la plus ou moins value de cession de ces activités sont alors présentés, net d'impôt, sur une ligne distincte du compte de résultat. Le même traitement est appliqué de manière comparative au compte de résultat de l'exercice précédent.;17;FCECO010426_20090213.pdf
+204;section_header;1.20 Information sectorielle;17;FCECO010426_20090213.pdf
+205;text;Selon la norme IAS 14, l'information sectorielle doit être fournie selon deux niveaux, un niveau primaire et un niveau secondaire. Le choix des secteurs et des niveaux d'information dépend des différences de risque et de rentabilité ainsi que de la structure d'organisation du Groupe.;17;FCECO010426_20090213.pdf
+206;text;Les facteurs de risque et de rentabilité du Groupe reposent sur la nature des produits ou services et des procédés de fabrication, le type de clients auxquels sont destinés les produits ou services, les méthodes utilisées pour distribuer les produits ou fournir les services et la nature de l'environnement réglementaire. Ils dépendent également des pays où le Groupe exerce son activité et commercialise ses produits, des coûts des matières premières entrant dans le cycle de production et de sa capacité d'innovation afin de proposer à ses clients des produits répondant aux attentes du marché.;17;FCECO010426_20090213.pdf
+207;text;L'analyse de ces facteurs démontre qu'ils sont communs à l'ensemble de l'Activité du Groupe et ne permet donc pas de distinguer plusieurs secteurs d'Activité au sens de la norme IAS 14.;17;FCECO010426_20090213.pdf
+208;text;L'organisation du Groupe est multidimensionnelle :;17;FCECO010426_20090213.pdf
+209;list_item;le Groupe est organisé de manière décentralisée en divisions autonomes au niveau desquelles s'effectuent les processus d'allocation des ressources et d'évaluation de la performance. Leur nombre, de l'ordre d'une centaine, ne confère cependant à aucune d'entre elles un caractère significatif au sens de la norme IAS 14.;17;FCECO010426_20090213.pdf
+210;list_item;ces divisions bénéficient tant du support des réseaux fonctionnels et des Branches, lesquelles assurent la cohérence des Familles de Produits du Groupe, que des synergies des domaines d'innovation ou encore de la coordination des Directions Nationales.;17;FCECO010426_20090213.pdf
+211;text;L'analyse de cette organisation ne permet donc pas de privilégier une dimension sur une autre dans l'Activité du Groupe au sens de la norme IAS 14.;17;FCECO010426_20090213.pdf
+212;text;En conséquence, les développements précédents conduisent :;18;FCECO010426_20090213.pdf
+213;list_item;à considérer le Groupe dans son ensemble comme un unique secteur d'activité («Equipement automobile»),;18;FCECO010426_20090213.pdf
+214;list_item;à fournir, pour le second niveau d'information sectorielle, une information par zone géographique, complétée par des informations selon les axes d'analyse les plus pertinents pour la compréhension de l'Activité du Groupe.;18;FCECO010426_20090213.pdf
+215;section_header;2. Évolution du périmètre de consolidation;18;FCECO010426_20090213.pdf
+216;section_header;2.1 Opérations réalisées sur l'exercice 2008;18;FCECO010426_20090213.pdf
+217;section_header;2.1.1 Prise de contrôle de la société Valeo Radar Systems, Inc.;18;FCECO010426_20090213.pdf
+218;text;A compter du 15 décembre 2008, Valeo a pris le contrôle à 100% de la société Valeo Radar Systems, Inc. (ex. Valeo Raytheon Systems Inc.). Cette entité auparavant détenue à 77,8% et consolidée par intégration proportionnelle compte tenu des caractéristiques du contrat de jointventure, est désormais intégrée globalement. Cette prise de contrôle a entraîné la constatation d'un goodwill de 6 millions d'euros et par ailleurs a donné lieu à la mise en place d'un contrat de redevance au profit du cédant.;18;FCECO010426_20090213.pdf
+219;section_header;2.1.2 Création de l'entité Valeo Climate Control Tomilino LLC en Russie;18;FCECO010426_20090213.pdf
+220;text;Valeo a signé le 18 juin 2008 un accord pour la création d'une entité en Russie, détenue à 95% par Valeo et à 5% par la société russe Itelma. La nouvelle entité, baptisée Valeo Climate Control Tomilino LLC, produira des systèmes de chauffage, de ventilation et de climatisation. La consolidation de cette entité, par intégration globale, n'a pas d'incidence significative sur les comptes du Groupe au 31 décembre 2008. C'est seulement à partir de 2009 que cette société commencera à livrer le marché russe.;18;FCECO010426_20090213.pdf
+221;section_header;2.1.3 Cession de l'activité Thermique Moteur poids lourds;18;FCECO010426_20090213.pdf
+222;text;Valeo a cédé le 30 mai 2008 son activité Thermique Moteur poids lourds à la société suédoise EQT pour un montant de 77 millions d'euros. La plus-value définitive après impôt dégagée sur cette opération est enregistrée sous la rubrique « Autres produits et charges » s'établit à 25 millions d'euros. Cette division a contribué au chiffre d'affaires consolidé à hauteur de 76 millions d'euros sur les cinq premiers mois de l'exercice 2008 (172 millions d'euros pour la période close au 31 décembre 2007).;18;FCECO010426_20090213.pdf
+223;section_header;2.1.4 Cession de Valeo Armco Engine Cooling Co;18;FCECO010426_20090213.pdf
+224;text;Valeo a conclu le 20 décembre 2008 la cession de ses titres dans la joint-venture iranienne Valeo Armco Engine Cooling Co au groupe Armco. Cette cession est sans impact significatif sur les comptes 2008.;18;FCECO010426_20090213.pdf
+225;section_header;2.2 Opérations réalisées sur l'exercice 2007;18;FCECO010426_20090213.pdf
+226;section_header;2.2.1 Cession de l'activité Câblage au Groupe Leoni;18;FCECO010426_20090213.pdf
+227;text;En décembre 2007, le Groupe Valeo a vendu son activité Câblage au Groupe allemand Leoni pour un montant de 143 millions d'euros. L'impact de cette cession sur le résultat de la période close au 31 décembre 2007 s'est traduit par une moins value de 51 millions d'euros après impôts. Celle-ci a été enregistrée dans le compte de résultat consolidé du Groupe sous la rubrique « Résultat des activités non stratégiques ».;18;FCECO010426_20090213.pdf
+228;text;Sur l'exercice 2007, cette activité avait réalisé un chiffre d'affaires de 551 millions d'euros et un résultat opérationnel de 3 millions d'euros. Conformément à la norme IFRS 5 relative aux activités détenues en vue de la vente ou cédées, le résultat net d'impôts de l'activité Câblage a été présenté de manière agrégée, sous la rubrique « Résultat des activités non stratégiques » pour la période close au 31 décembre 2007.;18;FCECO010426_20090213.pdf
+229;section_header;2.2.2 Acquisition du Groupe Connaught Electronics Ltd (CEL);19;FCECO010426_20090213.pdf
+230;text;En juillet 2007, le Groupe a acquis Connaught Electronics Ltd (CEL), fabricant irlandais d'équipements électroniques pour l'automobile. La consolidation par intégration globale de cette entité n'a pas eu d'impact significatif sur le compte de résultat et le bilan consolidés du Groupe au 31 décembre 2007. La finalisation des travaux d'identification des actifs acquis et des passifs assumés dans le cadre de cette acquisition, n'a pas donné lieu à la constatation d'ajustements importants. La contribution de Connaught Electronics Ltd (CEL) au chiffre d'affaires consolidé du Groupe s'établit à 24 millions d'euros pour la période close au 31 décembre 2008.;19;FCECO010426_20090213.pdf
+231;section_header;2.2.3 Création de deux nouvelles joint-venture en Inde;19;FCECO010426_20090213.pdf
+232;text;Valeo a créé en mai 2007 une joint-venture spécialisée dans les systèmes de sécurité pour l'automobile avec le Groupe Minda, un équipementier leader en Inde. La consolidation de cette entité par intégration proportionnelle, n'a pas d'impact significatif sur les comptes du Groupe au 31 décembre 2007 et au 31 décembre 2008.;19;FCECO010426_20090213.pdf
+233;text;Le 24 juillet 2007, Valeo a créé avec le même partenaire une joint-venture détenue à 66,7% par Valeo et à 33 ,3% par le Groupe Minda afin de produire des alternateurs et démarreurs pour véhicules de tourisme. Compte tenu des accords entre les deux partenaires, cette entité est consolidée par intégration globale. Son entrée dans le périmètre de consolidation n'a pas impacté de manière significative les comptes du Groupe pour les périodes closes au 31 décembre 2007 et au 31 décembre 2008.;19;FCECO010426_20090213.pdf
+234;text;La contribution de ces deux joint-ventures indiennes au chiffre d'affaires consolidé est de 12 millions d'euros pour l'exercice 2008.;19;FCECO010426_20090213.pdf
+235;section_header;2.2.4 Ichikoh;19;FCECO010426_20090213.pdf
+236;text;Valeo a augmenté sa participation de 29,4% au 31 décembre 2006 à 31,6% au 31 décembre 2007 dans la société Ichikoh, un des plus grands équipementiers de systèmes d'éclairage japonais. Cette participation dont le pourcentage de contrôle est resté inchangé au 31 décembre 2008, est consolidée par mise en équivalence.;19;FCECO010426_20090213.pdf
+237;section_header;3. Notes relatives au compte de résultat;19;FCECO010426_20090213.pdf
+238;section_header;3.1 Chiffre d'affaires;19;FCECO010426_20090213.pdf
+239;text;Le chiffre d'affaires du Groupe Valeo s'est élevé à 8 664 millions d'euros en 2008, contre 9 555 millions d'euros en 2007, soit une diminution de 9,3%. Cette baisse est attribuable pour 1,5% à l'effet négatif des variations nettes de change, les effets de périmètre ayant un impact négatif de 0,7%.;19;FCECO010426_20090213.pdf
+240;text;A périmètre et change constants le chiffre d'affaires consolidé diminue de 7,1% entre les exercices 2007 et 2008.;19;FCECO010426_20090213.pdf
+241;section_header;3.2 Coût des ventes;19;FCECO010426_20090213.pdf
+242;text;Le coût des ventes se décompose comme suit :;19;FCECO010426_20090213.pdf
+243;table;;19;FCECO010426_20090213.pdf
+244;text;(1) Ce montant n'inclut pas les amortissements sur les frais de développement capitalisés et sur les outillages.;19;FCECO010426_20090213.pdf
+245;section_header;3.3 Charges de personnel;20;FCECO010426_20090213.pdf
+246;table;;20;FCECO010426_20090213.pdf
+247;text;(1) Effectifs intérimaires inclus.;20;FCECO010426_20090213.pdf
+248;text;Le compte de résultat présente les frais d'exploitation par destination. Ils comprennent notamment les éléments relatifs au personnel suivants :;20;FCECO010426_20090213.pdf
+249;table;;20;FCECO010426_20090213.pdf
+250;text;(1) Effectifs intérimaires inclus.;20;FCECO010426_20090213.pdf
+251;text;Les charges de retraite des régimes à prestations définies sont présentées dans la note 4.9.2.;20;FCECO010426_20090213.pdf
+252;section_header;3.4 Autres produits et charges;20;FCECO010426_20090213.pdf
+253;table;;20;FCECO010426_20090213.pdf
+254;section_header;3.4.1 Litiges;20;FCECO010426_20090213.pdf
+255;text;Sur la période close au 31 décembre 2007, le Groupe a repris une provision de 22 millions d'euros suite à la résolution d'un litige commercial.;20;FCECO010426_20090213.pdf
+256;section_header;3.4.2 Restructurations;20;FCECO010426_20090213.pdf
+257;text;Suite à l'annonce en décembre 2008 d'un plan mondial qui le conduira à réduire ses effectifs de 5 000 personnes, le Groupe a enregistré un montant de 225 millions d'euros qui s'analyse en:;20;FCECO010426_20090213.pdf
+258;list_item;"une dotation aux provisions pour restructuration d'un montant de 232 millions d'euros ;";20;FCECO010426_20090213.pdf
+259;list_item;"une reprise de provision sur les retraites France à hauteur de 16 millions d'euros (cf. note 4.9.2.) ;";20;FCECO010426_20090213.pdf
+260;list_item;une charge de 9 millions d'euros correspondant aux coûts déjà encourus sur la période.;20;FCECO010426_20090213.pdf
+261;text;Ce plan, initié fin décembre 2008, devrait être achevé à la fin de l'exercice 2009.;20;FCECO010426_20090213.pdf
+262;text;Les montants comptabilisés couvrent les coûts sociaux et de licenciement d'environ 3 400 personnes en Europe. Hors Europe, le plan concerne essentiellement l'Amérique du Nord et le Brésil et devrait toucher 1 600 personnes.;20;FCECO010426_20090213.pdf
+263;text;Pour la période close au 31 décembre 2007, les charges de restructuration s'établissaient à 37 millions d'euros et étaient constituées de coûts de rationalisation ou de fermetures de sites industriels essentiellement en Europe.;20;FCECO010426_20090213.pdf
+264;section_header;3.4.3 Pertes de valeur sur actifs immobilisés;21;FCECO010426_20090213.pdf
+265;section_header;square4 Immobilisations corporelles et incorporelles (hors goodwill);21;FCECO010426_20090213.pdf
+266;text;Les pertes de valeur relatives aux actifs corporels et incorporels résultent principalement de tests de dépréciation réalisés à partir des Unités Génératrices de Trésorerie (UGT) selon la méthode suivante :;21;FCECO010426_20090213.pdf
+267;list_item;la valeur d'utilité des UGT est déterminée en utilisant les projections à 5 ans des flux de trésorerie après impôts, établies à partir des budgets et plans à moyen terme préparés par les divisions du Groupe. Les prévisions sont fondées sur l'expérience passée, les données macroéconomiques concernant le marché de l'automobile, les carnets de commandes et les produits en développement. Le contexte actuel de détérioration brutale de la production automobile a conduit le Groupe à réexaminer les hypothèses sur lesquelles s'appuyaient les précédents budgets et plans à moyen terme. Les valeurs d'utilité ont donc été calculées à partir :;21;FCECO010426_20090213.pdf
+268;list_item;"square4 d'un budget 2009 fortement impacté par une baisse des volumes des ventes prévisionnelles, consécutives à celle déjà constatée sur le dernier trimestre 2008;";21;FCECO010426_20090213.pdf
+269;list_item;square4 de plans à moyen terme qui prévoient une sortie de crise à horizon trois ans.;21;FCECO010426_20090213.pdf
+270;list_item;"au-delà de ces 5 années, les flux de trésorerie sont extrapolés à partir d'un taux de croissance de 1%. Ce dernier qui reste en deçà du taux de croissance moyen à long terme du secteur d'activité du Groupe, est identique à celui retenu pour l'exercice 2007;";21;FCECO010426_20090213.pdf
+271;list_item;l'actualisation des flux de trésorerie est effectuée en utilisant un coût moyen pondéré du capital (WACC) de 8,5% après impôts en 2008 (7,5% en 2007). Cette hausse de 1% du taux d'actualisation résulte notamment de la prise en compte de la détérioration du marché du refinancement et d'une hausse de la volatilité des cours de bourse. Le Groupe s'est appuyé sur un expert indépendant pour déterminer la méthode de calcul du WACC. La méthode mise en place en 2007, repose notamment sur un échantillon de 20 sociétés du secteur des équipementiers automobiles.;21;FCECO010426_20090213.pdf
+272;section_header;Période close au 31 décembre 2008;21;FCECO010426_20090213.pdf
+273;text;Ces tests ont abouti à la constatation de pertes de valeur pour un montant net de 58 millions d'euros. Les principales pertes de valeur sont les suivantes :;21;FCECO010426_20090213.pdf
+274;list_item;"20 millions d'euros ont été affectés aux immobilisations incorporelles (hors goodwill) et corporelles d'une UGT de la Famille de Produits Compresseurs située en République Tchèque ;";21;FCECO010426_20090213.pdf
+275;list_item;"20 millions d'euros correspondent à des dépréciations d'actifs d'UGT situées sur le continent américain et rattachées aux Familles de Produits Systèmes d'Essuyage, Thermique Habitacle et Contrôles Intérieurs ;";21;FCECO010426_20090213.pdf
+276;list_item;10 millions d'euros ont été enregistrés sur les actifs d'une UGT de la Famille de Produits Systèmes d'Essuyage dont les sites sont localisés en France et en Espagne.;21;FCECO010426_20090213.pdf
+277;section_header;Période close au 31 décembre 2007;21;FCECO010426_20090213.pdf
+278;text;Les tests ont conduit le Groupe à enregistrer des pertes de valeur à hauteur de 26 millions d'euros, principalement sur une UGT de la Famille de Produits Contrôles Intérieurs, une UGT de la Famille de Produits Compresseurs, et une UGT de la Famille de Produits Thermique Moteur localisée en Iran. Les pertes de valeur ont été affectées à hauteur de 24 millions d'euros à des immobilisations incorporelles (hors goodwill) et corporelles et à hauteur de 2 millions d'euros au goodwill de l'UGT iranienne de la Famille de Produits Thermique Moteur.;21;FCECO010426_20090213.pdf
+279;section_header;square4 Sensibilité des tests de perte de valeur sur les UGT au taux d'actualisation;21;FCECO010426_20090213.pdf
+280;section_header;Période close au 31 décembre 2008;21;FCECO010426_20090213.pdf
+281;text;Une hausse de 1% du taux d'actualisation conduirait à constater une perte de valeur complémentaire de 10 millions d'euros sur les immobilisations incorporelles et corporelles du Groupe. A l'inverse une baisse de 1% du taux d'actualisation conduirait à reprendre 14 millions d'euros de perte de valeur sur les actifs immobilisés. Ces données ont été calculées en retenant un taux de conversion moyen de l'euro par rapport au dollar de 1,5.;21;FCECO010426_20090213.pdf
+282;section_header;Période close au 31 décembre 2007;22;FCECO010426_20090213.pdf
+283;text;Une hausse de 0,5% du taux d'actualisation aurait conduit à constater une perte de valeur complémentaire de 7 millions d'euros sur les immobilisations incorporelles et corporelles du Groupe. A l'inverse une baisse de 0,5% du taux d'actualisation aurait conduit à reprendre 6 millions d'euros de perte de valeur sur les actifs immobilisés.;22;FCECO010426_20090213.pdf
+284;section_header;square4 Goodwill;22;FCECO010426_20090213.pdf
+285;text;Les goodwill sont alloués à des groupes d'Unités Génératrices de Trésorerie (UGT) en fonction des Familles de Produits auxquelles ils se rapportent. Les goodwill font l'objet d'un test de dépréciation au moins une fois par an, suivant la même méthode et les mêmes hypothèses que celles retenues pour les UGT, décrites ci-dessus.;22;FCECO010426_20090213.pdf
+286;text;Les valeurs d'utilité des groupes d'UGT ont été calculées à partir d'un budget 2009 fortement impacté par une baisse des volumes de ventes prévisionnelles et des plans à moyen terme qui anticipent une sortie de crise dans trois ans. Les tests réalisés n'ont donné lieu à aucune dépréciation des goodwill pour la période close au 31 décembre 2008.;22;FCECO010426_20090213.pdf
+287;text;Au 31 décembre 2007, ces tests n'avaient donné lieu à aucune dépréciation à l'exception du goodwill de l'UGT iranienne.;22;FCECO010426_20090213.pdf
+288;section_header;square4 Sensibilité des tests de perte de valeur sur les goodwill;22;FCECO010426_20090213.pdf
+289;text;Une hausse de 1% du taux d'actualisation n'aurait pas d'impact sur les résultats des tests de dépréciation des goodwill au 31 décembre 2008.;22;FCECO010426_20090213.pdf
+290;text;Le report d'un an de la sortie de crise n'aboutirait pas à la constatation d'une dépréciation des goodwill.;22;FCECO010426_20090213.pdf
+291;text;Une hausse de 0,5% du taux d'actualisation n'aurait pas eu d'impact sur les résultats des tests de dépréciation des goodwill au 31 décembre 2007.;22;FCECO010426_20090213.pdf
+292;section_header;3.4.4 Autres;22;FCECO010426_20090213.pdf
+293;text;Au 31 décembre 2008, ce poste est constitué principalement de la plus-value de 25 millions d'euros réalisée sur la cession de l'activité Thermique Moteur poids lourds.;22;FCECO010426_20090213.pdf
+294;text;Pour la période close au 31 décembre 2007, ce poste comprenait des plus-values sur cession de biens immobiliers pour un montant de 27 millions d'euros. Le solde de ce poste était constitué de dépenses relatives à des opérations stratégiques.;22;FCECO010426_20090213.pdf
+295;section_header;3.5 Coût de l'endettement financier net;22;FCECO010426_20090213.pdf
+296;table;;22;FCECO010426_20090213.pdf
+297;text;Malgré la hausse des taux d'intérêts sur les neuf premiers mois de l'année 2008, le coût de l'endettement net financier du Groupe est en diminution. En effet, l'impact négatif de la hausse des taux a été compensé par la diminution de l'endettement grâce à la trésorerie reçue lors des cessions des activités Thermique Moteur poids lourds et Câblage respectivement au 2 ème trimestre 2008 et fin décembre 2007.;22;FCECO010426_20090213.pdf
+298;section_header;3.6 Autres produits et charges financiers;23;FCECO010426_20090213.pdf
+299;table;;23;FCECO010426_20090213.pdf
+300;text;(1) Voir note 4.9.2;23;FCECO010426_20090213.pdf
+301;text;Pour la période close au 31 décembre 2008, les baisses rapides et fortes de volume mises en œuvre par les clients ont engendré une perte de 17 millions d'euros sur les couvertures de matières premières : les volumes initialement couverts étant largement excédentaires par rapport aux besoins révisés.;23;FCECO010426_20090213.pdf
+302;text;Pour la période close au 31 décembre 2007, le résultat de change correspondait principalement à des pertes de change enregistrées sur les transactions du Groupe en Europe de l'Est et en Turquie.;23;FCECO010426_20090213.pdf
+303;section_header;3.7 Impôts sur les résultats;23;FCECO010426_20090213.pdf
+304;section_header;3.7.1 Détail des impôts sur les résultats;23;FCECO010426_20090213.pdf
+305;table;;23;FCECO010426_20090213.pdf
+306;section_header;3.7.2 Analyse de la charge d'impôts;23;FCECO010426_20090213.pdf
+307;text;Pour la période close au 31 décembre 2008, le Groupe constate une charge d'impôts de 51 millions d'euros alors que le résultat avant impôts est déficitaire.;23;FCECO010426_20090213.pdf
+308;table;;23;FCECO010426_20090213.pdf
+309;text;Aucun impôt différé actif n'a été enregistré sur les coûts relatifs au plan de réduction des effectifs en France et aux Etats-Unis. Ceci explique l'évolution du taux effectif d'impôts du Groupe sur l'exercice 2008 par comparaison avec l'exercice 2007.;23;FCECO010426_20090213.pdf
+310;section_header;3.8 Résultat par action;24;FCECO010426_20090213.pdf
+311;section_header;3.8.1 Résultat de base;24;FCECO010426_20090213.pdf
+312;table;;24;FCECO010426_20090213.pdf
+313;section_header;3.8.2 Résultat dilué;24;FCECO010426_20090213.pdf
+314;table;;24;FCECO010426_20090213.pdf
+315;section_header;3.8.3 Résultat des activités non stratégiques;24;FCECO010426_20090213.pdf
+316;table;;24;FCECO010426_20090213.pdf
+317;section_header;4. Notes relatives au bilan;24;FCECO010426_20090213.pdf
+318;section_header;4.1 Goodwill;24;FCECO010426_20090213.pdf
+319;table;;24;FCECO010426_20090213.pdf
+320;text;(1) Cf. note 2.1.1;24;FCECO010426_20090213.pdf
+321;text;Pour les périodes closes au 31 décembre 2008 et au 31 décembre 2007, la variation des goodwill hors effet de change s'explique principalement par les opérations de cession :;24;FCECO010426_20090213.pdf
+322;list_item;"de l'activité Thermique Moteur poids lourds (cf. note 2.1.3) ;";24;FCECO010426_20090213.pdf
+323;list_item;de l'activité Câblage en décembre 2007 (cf. note 2.2.1).;24;FCECO010426_20090213.pdf
+324;text;La perte de valeur de 2 millions d'euros enregistrée sur l'exercice 2007 provient de la dépréciation à 100% du goodwill de l'UGT iranienne.;24;FCECO010426_20090213.pdf
+325;text;Les principaux goodwill se répartissent par groupe d'UGT comme suit :;25;FCECO010426_20090213.pdf
+326;table;;25;FCECO010426_20090213.pdf
+327;section_header;4.2 Autres immobilisations incorporelles;25;FCECO010426_20090213.pdf
+328;table;;25;FCECO010426_20090213.pdf
+329;text;Les relations clients ont été valorisées dans le cadre d'opérations d'acquisitions, notamment au cours de l'exercice 2005. De même, le poste « Brevets et licences » comprend des actifs représentatifs des technologies acquises.;25;FCECO010426_20090213.pdf
+330;text;Les variations des immobilisations incorporelles sur les exercices 2008 et 2007 sont analysées cidessous :;25;FCECO010426_20090213.pdf
+331;section_header;Année 2008;25;FCECO010426_20090213.pdf
+332;table;;25;FCECO010426_20090213.pdf
+333;section_header;Année 2007;26;FCECO010426_20090213.pdf
+334;table;;26;FCECO010426_20090213.pdf
+335;section_header;4.3 Immobilisations corporelles;26;FCECO010426_20090213.pdf
+336;table;;26;FCECO010426_20090213.pdf
+337;text;Les immobilisations corporelles ne font pas l'objet de nantissements significatifs au 31 décembre 2008.;26;FCECO010426_20090213.pdf
+338;text;Le montant des contrats de location capitalisés sur le poste immobilisations corporelles se décompose comme suit :;26;FCECO010426_20090213.pdf
+339;table;;26;FCECO010426_20090213.pdf
+340;text;Les variations des immobilisations corporelles sur les exercices 2008 et 2007 sont analysées cidessous :;27;FCECO010426_20090213.pdf
+341;section_header;Année 2008;27;FCECO010426_20090213.pdf
+342;table;;27;FCECO010426_20090213.pdf
+343;text;Dans le cadre de l'application de la norme IFRS 5, les bâtiments pour lesquels le Groupe cherche activement des acquéreurs, sont classés au bilan sur le poste Actifs destinés à être cédés (5 millions d'euros au 31 décembre 2008).;27;FCECO010426_20090213.pdf
+344;section_header;Année 2007;27;FCECO010426_20090213.pdf
+345;table;;27;FCECO010426_20090213.pdf
+346;section_header;4.4 Participations dans les entreprises associées;27;FCECO010426_20090213.pdf
+347;text;L'évolution du poste « Participations dans les entreprises associées » s'analyse comme suit :;27;FCECO010426_20090213.pdf
+348;table;;27;FCECO010426_20090213.pdf
+349;text;(1) Essentiellement lié à l'appréciation du Yen sur la participation Ichikoh.;27;FCECO010426_20090213.pdf
+350;table;;28;FCECO010426_20090213.pdf
+351;text;Valeo a renforcé début juin 2008 son rôle dans la direction d'Ichikoh industries Ltd par la signature d'un accord sur la gouvernance d'entreprise et la direction opérationnelle d'Ichikoh. Cet accord permettra à Valeo de mettre en œuvre des synergies entre les deux Groupes et de renforcer son influence sur cette participation.;28;FCECO010426_20090213.pdf
+352;text;Ichikoh est une société cotée à la bourse de Tokyo. Au 31 décembre 2008, la chute des marchés ramène la valorisation boursière des titres détenus par le groupe Valeo à 30 millions d'euros (49 millions d'euros au 31 décembre 2007). La valeur de mise en équivalence de cette participation est justifiée par sa valeur d'utilité pour Valeo.;28;FCECO010426_20090213.pdf
+353;text;Les données financières résumées des entreprises associées sont les suivantes :;28;FCECO010426_20090213.pdf
+354;table;;28;FCECO010426_20090213.pdf
+355;section_header;4.5 Impôt différé;28;FCECO010426_20090213.pdf
+356;text;Les actifs et passifs d'impôts différés sont compensés lorsqu'il existe un droit juridiquement exécutoire de compenser les actifs et passifs d'impôts exigibles et que les actifs et passifs d'impôts différés concernent des impôts sur le résultat prélevés par la même autorité fiscale. En France, Valeo a opté en faveur du régime d'intégration fiscale. Le Groupe intégré comprend la société mère et ses principales filiales françaises éligibles à ce régime.;28;FCECO010426_20090213.pdf
+357;text;Le Groupe Valeo a également opté pour des régimes d'intégration fiscale (ou assimilés) pour ses filiales implantées dans des pays dont la législation offre cette possibilité (Allemagne, Espagne, Italie, Royaume-Uni et Etats-Unis).;28;FCECO010426_20090213.pdf
+358;text;Les impôts différés par catégorie de différences temporelles se répartissent comme suit :;28;FCECO010426_20090213.pdf
+359;table;;28;FCECO010426_20090213.pdf
+360;text;(1) Des impôts différés actifs sont comptabilisés au titre des pertes fiscales reportables dans la mesure ou il est probable que des bénéfices imposables futurs seront disponibles. Dans le cas contraire, ils font l'objet d'une provision.;28;FCECO010426_20090213.pdf
+361;text;Au 31 décembre 2008, les actifs d'impôts différés non reconnus par le Groupe se ventilent comme suit :;29;FCECO010426_20090213.pdf
+362;table;;29;FCECO010426_20090213.pdf
+363;text;Pour la période close au 31 décembre 2007, le montant total des actifs d'impôts différés non constatés s'élevait à 761 millions d'euros.;29;FCECO010426_20090213.pdf
+364;section_header;4.6 Stocks et en-cours;29;FCECO010426_20090213.pdf
+365;text;Au 31 décembre 2008, les stocks se décomposent comme suit :;29;FCECO010426_20090213.pdf
+366;table;;29;FCECO010426_20090213.pdf
+367;text;Les dépréciations sur stocks et en-cours s'élèvent à 101 millions d'euros au 31 décembre 2008 (110 millions d'euros au 31 décembre 2007) avec des dotations d'un montant de 29 millions d'euros sur la période.;29;FCECO010426_20090213.pdf
+368;text;Sur l'exercice 2007, les dotations pour dépréciation des stocks s'établissaient à 35 millions d'euros.;29;FCECO010426_20090213.pdf
+369;section_header;4.7 Créances clients;29;FCECO010426_20090213.pdf
+370;table;;29;FCECO010426_20090213.pdf
+371;text;Les dotations pour dépréciation des créances clients sont enregistrées en « Autres produits et charges financiers » lorsque la dépréciation est liée au risque de défaut du client (cf. note 3.6), en frais administratifs dans les autres cas.;29;FCECO010426_20090213.pdf
+372;section_header;4.8 Capitaux propres;29;FCECO010426_20090213.pdf
+373;section_header;4.8.1 Capital;29;FCECO010426_20090213.pdf
+374;text;Au 31 décembre 2008, le capital est de 235 millions d'euros, divisé en 78 209 617 actions de 3 euros chacune, entièrement libérées, avant prise en compte des actions propres (cf. note 4.8.6). Les actions nominatives inscrites au nom du même titulaire depuis au moins quatre ans (3 152 418 actions au 31 décembre 2008) bénéficient d'un droit de vote double.;29;FCECO010426_20090213.pdf
+375;text;Le capital potentiel théorique de Valeo s'élèverait à 272 millions d'euros correspondant à 90 665 384 actions, en cas :;29;FCECO010426_20090213.pdf
+376;list_item;"d'exercice des options de souscription en faveur du personnel du Groupe Valeo ;";29;FCECO010426_20090213.pdf
+377;list_item;de conversion des actions nouvelles des obligations émises dans le cadre de l'emprunt OCEANE (cf. note 4.10.2).;29;FCECO010426_20090213.pdf
+378;text;Le Groupe vise une base de capital solide, afin de préserver la confiance des investisseurs, des créanciers et du marché et afin de pouvoir assurer son développement futur. Son objectif est de maintenir un équilibre entre dettes et fonds propres et de ne pas dépasser durablement un ratio d'endettement sur fonds propres de 100%.;30;FCECO010426_20090213.pdf
+379;text;Le Groupe rachète ses propres actions sur le marché dans le but d'assurer la couverture des plans d'options et d'actions gratuites, les plans d'actionnariat salarié et la mise en œuvre du contrat de liquidité (cf. note D.2.2 du rapport de gestion).;30;FCECO010426_20090213.pdf
+380;text;Les caractéristiques des plans d'options de souscription, d'achat d'actions ou d'actions gratuites en faveur du personnel du Groupe Valeo, autorisés par l'Assemblée Générale des actionnaires, sont les suivantes au 31 décembre 2008:;30;FCECO010426_20090213.pdf
+381;section_header;square4 Caractéristiques des plans d'options de souscription d'actions;30;FCECO010426_20090213.pdf
+382;table;;30;FCECO010426_20090213.pdf
+383;text;(1) Prix d'exercice égal à 100 % de la moyenne des cours de l'action Valeo au titre des 20 jours de cotation précédant le Conseil d'Administration ou les réunions du Directoire attribuant les options de souscription;30;FCECO010426_20090213.pdf
+384;text;(2) Ce nombre d'actions intègre les effets de l'offre publique de rachat d'actions et de l'offre publique d'achat simplifiée, qui ont porté le ratio d'attribution d'actions de 1 action à 1,01 action Valeo.;30;FCECO010426_20090213.pdf
+385;section_header;square4 Caractéristiques des plans d'options d'achat d'actions;30;FCECO010426_20090213.pdf
+386;table;;30;FCECO010426_20090213.pdf
+387;text;(1) Prix d'exercice égal à 100% de la moyenne des cours de l'action Valeo au titre des 20 jours de cotation précédant le Conseil d'Administration, ou à 100% du cours moyen d'achat des actions détenues par la société si celui-ci est supérieur au cours de l'action Valeo.;30;FCECO010426_20090213.pdf
+388;text;(2) Ce nombre d'actions intègre les effets de l'offre publique de rachat d'actions et de l'offre publique d'achat simplifiée, applicables aux plans antérieurs à 2005, qui ont porté le ratio d'attribution d'actions de 1 action à 1,01 action Valeo.;30;FCECO010426_20090213.pdf
+389;section_header;square4 Caractéristiques des plans d'attribution d'actions gratuites;30;FCECO010426_20090213.pdf
+390;table;;30;FCECO010426_20090213.pdf
+391;text;Les mouvements intervenus sur les plans se présentent de la manière suivante :;31;FCECO010426_20090213.pdf
+392;section_header;Année 2008;31;FCECO010426_20090213.pdf
+393;table;;31;FCECO010426_20090213.pdf
+394;text;(1) Ce nombre d'actions n'intègre pas les effets de l'offre publique de rachat d'actions et de l'offre publique d'achat simplifiée.;31;FCECO010426_20090213.pdf
+395;section_header;Année 2007;31;FCECO010426_20090213.pdf
+396;table;;31;FCECO010426_20090213.pdf
+397;text;Les principales données et hypothèses sous-tendant l'évaluation de la juste valeur des instruments de capitaux propres sont les suivantes :;31;FCECO010426_20090213.pdf
+398;table;;31;FCECO010426_20090213.pdf
+399;text;La volatilité attendue est déterminée comme étant la volatilité implicite à la date d'attribution du plan. La maturité retenue de 4 ans pour les plans d'achat ou de souscription d'actions correspond à la période d'indisponibilité fiscale, estimée correspondre à la durée de vie de l'option.;31;FCECO010426_20090213.pdf
+400;text;La charge enregistrée en 2008 relative aux plans d'options d'achat d'actions et d'attribution d'actions gratuites s'établit à 8 millions d'euros (11 millions d'euros sur l'exercice 2007).;31;FCECO010426_20090213.pdf
+401;section_header;4.8.2 Primes d'émission;31;FCECO010426_20090213.pdf
+402;text;Les primes d'émission représentent la différence entre la valeur nominale des titres émis et le montant, net de frais, des apports reçus en numéraire ou en nature par Valeo lors de l'émission.;31;FCECO010426_20090213.pdf
+403;section_header;4.8.3 Ecarts de conversion;31;FCECO010426_20090213.pdf
+404;text;Les écarts de conversion de la période comprennent essentiellement les gains et les pertes résultant de la conversion des capitaux propres des filiales asiatiques, brésiliennes, turques et polonaises.;31;FCECO010426_20090213.pdf
+405;section_header;4.8.4 Réserves consolidées;32;FCECO010426_20090213.pdf
+406;text;Les réserves consolidées incluent notamment la perte de l'exercice de (199) millions d'euros avant répartition.;32;FCECO010426_20090213.pdf
+407;section_header;4.8.5 Dividendes par action;32;FCECO010426_20090213.pdf
+408;text;Les réserves distribuables de la société mère s'élèvent à 1 544 millions d'euros, avant affectation du résultat 2008. Elles étaient de 1 592 millions d'euros en 2007.;32;FCECO010426_20090213.pdf
+409;text;Les dividendes versés en 2008 se sont élevés à 92 millions d'euros soit 1,20 euro par action.;32;FCECO010426_20090213.pdf
+410;text;Les dividendes versés en 2007 se sont établis à 85 millions d'euros, soit 1,10 euro par action.;32;FCECO010426_20090213.pdf
+411;section_header;4.8.6 Actions propres;32;FCECO010426_20090213.pdf
+412;text;Au 31 décembre 2008, Valeo détient 3 142 499 de ses propres actions, soit 4,02% du capital social, contre 1 432 804 actions (1,83%) au 31 décembre 2007.;32;FCECO010426_20090213.pdf
+413;section_header;4.8.7 Intérêts minoritaires;32;FCECO010426_20090213.pdf
+414;text;L'évolution des intérêts minoritaires s'analyse comme suit :;32;FCECO010426_20090213.pdf
+415;table;;32;FCECO010426_20090213.pdf
+416;section_header;4.9 Provisions pour autres passifs;33;FCECO010426_20090213.pdf
+417;text;L'évolution des provisions pour autres passifs est la suivante :;33;FCECO010426_20090213.pdf
+418;table;;33;FCECO010426_20090213.pdf
+419;section_header;4.9.1 Provisions pour coûts sociaux et de restructuration;33;FCECO010426_20090213.pdf
+420;text;Les provisions pour coûts sociaux et de restructuration s'élèvent à 314 millions d'euros au 31 décembre 2008. Ce montant comprend :;33;FCECO010426_20090213.pdf
+421;list_item;"le plan d'adaptation des effectifs annoncé le 17 décembre 2008 à hauteur de 232 millions d'euros. Les grandes étapes de ce plan devraient être achevées fin 2009 ;";33;FCECO010426_20090213.pdf
+422;list_item;des provisions relatives à des plans de rationalisations industrielles et de réductions d'effectifs notamment aux Etats-Unis.;33;FCECO010426_20090213.pdf
+423;section_header;4.9.2 Provisions pour retraites et engagements assimilés.;33;FCECO010426_20090213.pdf
+424;section_header;square4 Description des régimes;33;FCECO010426_20090213.pdf
+425;text;Les engagements du Groupe au titre des retraites et avantages similaires concernent essentiellement les régimes à prestations définies suivants :;33;FCECO010426_20090213.pdf
+426;list_item;"des indemnités de cessation de service (France, Italie, Corée du Sud);";33;FCECO010426_20090213.pdf
+427;list_item;"des compléments de retraite (Etats-Unis, Allemagne, France, Royaume-Uni, Japon) qui s'ajoutent aux régimes nationaux;";33;FCECO010426_20090213.pdf
+428;list_item;"la prise en charge de certains frais médicaux et d'assurance-vie des retraités (Etats-Unis) ;";33;FCECO010426_20090213.pdf
+429;list_item;"certains avantages mentionnés ci-dessus accordés spécifiquement dans le cadre de régimes de préretraite (Etats-Unis, Allemagne, France);";33;FCECO010426_20090213.pdf
+430;list_item;d'autres avantages à long terme (médailles du travail en France, en Allemagne, en Corée du Sud et au Japon).;33;FCECO010426_20090213.pdf
+431;text;Tous ces régimes sont comptabilisés conformément à la méthode décrite dans la note 1.17.;33;FCECO010426_20090213.pdf
+432;section_header;square4 Hypothèses actuarielles;34;FCECO010426_20090213.pdf
+433;text;Les hypothèses actuarielles retenues pour l'évaluation des engagements tiennent compte des conditions démographiques et financières propres à chaque pays ou société du Groupe.;34;FCECO010426_20090213.pdf
+434;text;Les taux d'actualisation ont été déterminés par référence aux rendements procurés par les obligations émises par des entreprises de premier plan sur des durées équivalentes à celles des engagements à la date d'évaluation.;34;FCECO010426_20090213.pdf
+435;text;Pour la période close au 31 décembre 2008, le Groupe a conservé pour la détermination des taux d'actualisation, les indices de référence qu'il utilisait les années précédentes. Les taux retenus, pour les pays dont les engagements sont les plus significatifs, ont été les suivants :;34;FCECO010426_20090213.pdf
+436;table;;34;FCECO010426_20090213.pdf
+437;text;La sensibilité des principaux engagements à une variation de plus ou moins 0,5% des taux d'actualisation est présentée ci-après.;34;FCECO010426_20090213.pdf
+438;text;Les taux de rendement à long terme attendus sur les actifs de couverture ont été déterminés en tenant compte, pour chaque pays, de la structure du portefeuille d'investissements. Les taux sont les suivants pour les principaux fonds investis du Groupe :;34;FCECO010426_20090213.pdf
+439;table;;34;FCECO010426_20090213.pdf
+440;text;Le taux moyen pondéré de progression des salaires à long terme est de 3,5% au 31 décembre 2008, inchangé par rapport au 31 décembre 2007.;34;FCECO010426_20090213.pdf
+441;text;Le taux de croissance des frais médicaux aux Etats-Unis retenu pour l'évaluation des engagements au 31 décembre 2008 est de 10% jusqu'à fin 2009 puis diminue sur les 23 années suivantes pour atteindre 5%. Cette hypothèse a été modifiée en 2008 suite à une étude récente menée par la Society of Actuaries aux Etats-Unis. Ce changement n'a pas d'impact significatif sur l'évaluation des engagements et des charges associées.;34;FCECO010426_20090213.pdf
+442;section_header;square4 Détail des engagements;34;FCECO010426_20090213.pdf
+443;section_header;Année 2008;34;FCECO010426_20090213.pdf
+444;table;;34;FCECO010426_20090213.pdf
+445;section_header;Année 2007;35;FCECO010426_20090213.pdf
+446;table;;35;FCECO010426_20090213.pdf
+447;section_header;square4 Evolution des provisions;35;FCECO010426_20090213.pdf
+448;table;;35;FCECO010426_20090213.pdf
+449;text;(1) Y compris amortissements du coût des services passés non comptabilisés;35;FCECO010426_20090213.pdf
+450;text;Les charges de l'exercice 2008 relatives aux retraites et autres engagements sociaux s'établissent à 31 millions d'euros contre 57 millions d'euros pour la période close au 31 décembre 2007. Cette baisse s'explique principalement par :;35;FCECO010426_20090213.pdf
+451;list_item;"une reprise de 16 millions d'euros sur les engagements de retraite France suite à l'annonce du plan d'adaptation des effectifs, les engagements sociaux liés aux départs annoncés étant pris en compte dans les provisions pour coûts sociaux ;";35;FCECO010426_20090213.pdf
+452;list_item;des modifications des dispositions des plans aux Etats-Unis qui ont réduit la charge de l'exercice à hauteur de 4 millions d'euros.;35;FCECO010426_20090213.pdf
+453;text;Suite à la modification effective à compter du 1 er janvier 2009 du financement du Fonds de Cessation Anticipée d'Activité des Travailleurs de l'Amiante, le Groupe a reclassé les montants restants à payer au titre de la taxe amiante en autres dettes sociales.;35;FCECO010426_20090213.pdf
+454;section_header;square4 Evolution des engagements;36;FCECO010426_20090213.pdf
+455;table;;36;FCECO010426_20090213.pdf
+456;text;(1) Ce poste correspond à la réduction de l'engagement relatif à la contribution à l'amiante suite à la modification du financement du Fonds de Cessation Anticipée d'Activité des Travailleurs de l'Amiante. Cette diminution n'a pas impacté le résultat de l'exercice 2008 puisqu'elle provient de la réduction d'un élément hors bilan (coût des services passés non comptabilisés).;36;FCECO010426_20090213.pdf
+457;table;;36;FCECO010426_20090213.pdf
+458;section_header;square4 Evolution des actifs investis;36;FCECO010426_20090213.pdf
+459;table;;36;FCECO010426_20090213.pdf
+460;text;Suite à la forte chute du marché des actions, la juste valeur des actifs investis a fortement baissé au 31 décembre 2008. Ceci explique le montant très significatif des écarts actuariels d'expérience générés sur les actifs investis, correspondant à la différence entre le rendement réel et le rendement attendu. Ces écarts ont été constatés en réduction des capitaux propres pour la période close au 31 décembre 2008.;36;FCECO010426_20090213.pdf
+461;text;Le rendement effectif des fonds s'établit à (75) millions d'euros en 2008, contre 23 millions d'euros en 2007.;36;FCECO010426_20090213.pdf
+462;text;Les contributions versées aux fonds externes se sont élevées à 17 millions d'euros pour l'année 2008 et sont estimées à 28 millions d'euros pour l'année 2009.;37;FCECO010426_20090213.pdf
+463;section_header;square4 Détail des actifs investis;37;FCECO010426_20090213.pdf
+464;table;;37;FCECO010426_20090213.pdf
+465;section_header;square4 Historique;37;FCECO010426_20090213.pdf
+466;text;L'historique de l'engagement, des actifs financiers et des pertes et gains actuariels se décline comme suit :;37;FCECO010426_20090213.pdf
+467;table;;37;FCECO010426_20090213.pdf
+468;text;(1) Dont pertes actuarielles d'expérience générées sur actifs financiers de 95 millions d'euros, gains actuariels d'expérience générés sur engagements de 8 millions d'euros et gains actuariels d'hypothèses de 31 millions d'euros au 31 décembre 2008;37;FCECO010426_20090213.pdf
+469;section_header;square4 Sensibilité des engagements aux taux d'actualisation et au taux de croissance des frais médicaux;37;FCECO010426_20090213.pdf
+470;text;L'évolution des engagements est sensiblement impactée par les taux d'actualisation retenus par zone géographique. Ainsi, une hausse de 0,5% des taux d'actualisation aurait pour conséquence une diminution de la provision de 46 millions d'euros et du coût des services rendus d'environ 1 million d'euros. Une baisse de 0,5% des taux d'actualisation aurait l'effet inverse.;37;FCECO010426_20090213.pdf
+471;text;Une variation de 1% du taux croissance des frais médicaux aux Etats-Unis n'aurait pas d'incidence significative sur le montant des engagements et sur la charge de l'exercice.;37;FCECO010426_20090213.pdf
+472;section_header;square4 Sensibilité des actifs de couverture au taux de rendement;37;FCECO010426_20090213.pdf
+473;text;Une diminution de 1% du taux de rendement attendu sur les actifs conduirait à diminuer d'environ 2 millions d'euros le produit financier annuel constaté sur le rendement de ces actifs. Une hausse de 1% du taux de rendement attendu sur les actifs aurait l'effet inverse.;37;FCECO010426_20090213.pdf
+474;section_header;4.9.3 Autres provisions;37;FCECO010426_20090213.pdf
+475;table;;37;FCECO010426_20090213.pdf
+476;text;Pour la période close au 31 décembre 2008, le poste « autres » comprend des provisions pour risques fiscaux à hauteur de 56 millions d'euros ainsi qu'un montant de 20 millions d'euros au titre de la remise en état de sites. Le solde est destiné à couvrir les autres risques opérationnels tels que des litiges sur les prix ou avec les fournisseurs.;37;FCECO010426_20090213.pdf
+477;section_header;4.10 Endettement financier;38;FCECO010426_20090213.pdf
+478;section_header;4.10.1 Endettement financier brut;38;FCECO010426_20090213.pdf
+479;text;Au 31 décembre 2008, l'endettement financier brut du Groupe s'analyse ainsi :;38;FCECO010426_20090213.pdf
+480;table;;38;FCECO010426_20090213.pdf
+481;section_header;4.10.2 Dettes financières à long terme;38;FCECO010426_20090213.pdf
+482;section_header;square4 Détail des dettes financières à long terme;38;FCECO010426_20090213.pdf
+483;table;;38;FCECO010426_20090213.pdf
+484;text;(1) La valeur comptable de l'OCEANE a été ramenée de 463 millions d'euros suite à l'application de la norme IAS 32 au 1 er janvier 2005.;38;FCECO010426_20090213.pdf
+485;text;Les dettes financières à long terme incluent :;38;FCECO010426_20090213.pdf
+486;list_item;"un emprunt obligataire de 600 millions d'euros émis le 24 juin 2005 pour une période de 8 ans avec un coupon fixe de 3,75%. Cet emprunt est réalisé dans le cadre du programme Euro Medium Term Notes. Le taux d'intérêt effectif de cet emprunt s'élève à 3,89 % ;";38;FCECO010426_20090213.pdf
+487;list_item;"un emprunt de 463 millions d'euros émis le 4 août 2003 représenté par des Obligations Convertibles En Actions Nouvelles ou Existantes (OCEANE) soit 9 975 754 obligations de valeur nominale unitaire de 46,4 euros. Les obligations portent intérêt à un taux de 2,375 % l'an, payable à terme échu le 1er janvier de chaque année. Les porteurs d'obligations peuvent à tout moment demander la conversion et/ou l'échange en actions à raison de 1,013 action Valeo pour une obligation. Par ailleurs, Valeo dispose d'un call émetteur exerçable entre le 31 janvier 2007 et le 31 décembre 2010 si l'action de Valeo est valorisée à 60 euros en moyenne. Le taux d'intérêt effectif de l'OCEANE s'élève à 4,54% (4,46 % hors call émetteur) ;";38;FCECO010426_20090213.pdf
+488;list_item;deux emprunts syndiqués d'un montant total de 225 millions d'euros émis le 29 juillet 2005 pour une période de 7 ans couverts par deux swaps de taux parfaitement adossés en montant et en durée. Les caractéristiques de ces emprunts et les couvertures associées sont les suivantes :;38;FCECO010426_20090213.pdf
+489;list_item;"la première tranche est un emprunt à taux variable incluant un cap qui plafonne la charge d'intérêt au taux de 4,735%. Elle est couverte par un dérivé compensant l'achat d'option inclus dans l'emprunt ;";38;FCECO010426_20090213.pdf
+490;list_item;la seconde tranche est un emprunt rémunéré au taux fixe de 3,62% incluant une option sur swap qui permet au Groupe d'opter en 2009 pour le taux variable. Elle est couverte par un dérivé présentant des caractéristiques identiques à celles de l'option incluse dans l'emprunt.;38;FCECO010426_20090213.pdf
+491;text;Les covenants relatifs aux dettes financières sont détaillés en note 5.3.2.;38;FCECO010426_20090213.pdf
+492;section_header;square4 Echéancier des dettes financières à plus d'un an;39;FCECO010426_20090213.pdf
+493;table;;39;FCECO010426_20090213.pdf
+494;section_header;4.10.3 Crédits à court terme et banques;39;FCECO010426_20090213.pdf
+495;table;;39;FCECO010426_20090213.pdf
+496;section_header;4.10.4 Trésorerie et équivalents de trésorerie;39;FCECO010426_20090213.pdf
+497;table;;39;FCECO010426_20090213.pdf
+498;text;Les valeurs mobilières de placement sont constituées de SICAV monétaires investies dans des titres de créances négociables émis ou garantis par les Etats de la zone Euro à hauteur de 349 millions d'euros.;39;FCECO010426_20090213.pdf
+499;section_header;4.10.5 Endettement financier net;39;FCECO010426_20090213.pdf
+500;text;L'endettement financier net est défini de la manière suivante : il comprend l'ensemble des dettes financières à long terme, les crédits à court terme et découverts bancaires diminués des prêts et autres actifs financiers long terme, et de la trésorerie et équivalents de trésorerie.;39;FCECO010426_20090213.pdf
+501;section_header;square4 Analyse de l'endettement financier net;39;FCECO010426_20090213.pdf
+502;table;;39;FCECO010426_20090213.pdf
+503;section_header;4.10.6 Endettement financier net par devise;40;FCECO010426_20090213.pdf
+504;text;L'endettement financier net par devise de remboursement est le suivant :;40;FCECO010426_20090213.pdf
+505;table;;40;FCECO010426_20090213.pdf
+506;section_header;4.11 Détail des flux de trésorerie;40;FCECO010426_20090213.pdf
+507;section_header;4.11.1 Charges (produits) sans effet sur la trésorerie;40;FCECO010426_20090213.pdf
+508;table;;40;FCECO010426_20090213.pdf
+509;section_header;4.11.2 Variation du besoin en fonds de roulement;40;FCECO010426_20090213.pdf
+510;table;;40;FCECO010426_20090213.pdf
+511;text;La forte dégradation du marché automobile mondial et l'arrêt des productions à la fin de l'exercice 2008 ont eu pour effet la diminution très significative des stocks et des créances clients du Groupe, en partie compensée par la baisse des dettes fournisseurs.;40;FCECO010426_20090213.pdf
+512;section_header;4.11.3 Incidences des variations de périmètre;41;FCECO010426_20090213.pdf
+513;text;Pour la période close au 31 décembre 2008, les variations de périmètre ont une incidence favorable sur les flux de trésorerie à hauteur de 52 millions d'euros. Ce montant correspond principalement :;41;FCECO010426_20090213.pdf
+514;list_item;"à l'encaissement du prix de cession de l'activité Thermique Moteur poids lourds à la société suédoise EQT (net de la trésorerie des entités cédées et des frais payés en 2008) à hauteur de 73 millions d'euros ;";41;FCECO010426_20090213.pdf
+515;list_item;à une sortie de trésorerie du 19 millions d'euros relative à la cession en décembre 2007 de l'activité câblage conformément au contrat de vente. Ce montant entièrement provisionné au 31 décembre 2007 n'a pas impacté le résultat 2008.;41;FCECO010426_20090213.pdf
+516;text;Au 31 décembre 2007, l'incidence des variations de périmètre provient essentiellement de la cession de l'activité Câblage au groupe allemand Leoni.;41;FCECO010426_20090213.pdf
+517;table;;41;FCECO010426_20090213.pdf
+518;section_header;5. Informations complémentaires;41;FCECO010426_20090213.pdf
+519;section_header;5.1 Information sectorielle;41;FCECO010426_20090213.pdf
+520;text;Le Groupe Valeo est constitué d'un unique secteur d'activité («Equipement automobile»). Les zones géographiques présentées au titre du second niveau d'information correspondent aux zones de production. Des informations complémentaires sont données selon les axes d'analyse les plus pertinents pour la compréhension de l'activité du Groupe.;41;FCECO010426_20090213.pdf
+521;text;Les éléments de résultat et de bilan relatifs aux « Activités non stratégiques » sont retraités comme indiqué en note 2.1.;41;FCECO010426_20090213.pdf
+522;section_header;5.1.1 Par zone géographique;41;FCECO010426_20090213.pdf
+523;section_header;Année 2008;41;FCECO010426_20090213.pdf
+524;table;;41;FCECO010426_20090213.pdf
+525;section_header;Année 2007;42;FCECO010426_20090213.pdf
+526;table;;42;FCECO010426_20090213.pdf
+527;text;(1) Les investissements de l'exercice 2007 ne comprennent pas ceux relatifs à l'activité Câblage cédée en 2007.;42;FCECO010426_20090213.pdf
+528;text;Le total des actifs sectoriels se réconcilie de la manière suivante avec le total des actifs du Groupe :;42;FCECO010426_20090213.pdf
+529;table;;42;FCECO010426_20090213.pdf
+530;text;Les goodwill ne peuvent être ventilés par zone géographique dans la mesure où ils sont alloués à des groupes d'UGT qui appartiennent à plusieurs zones.;42;FCECO010426_20090213.pdf
+531;section_header;5.1.2 Dépenses de recherche et développement par domaine et chiffre d'affaires par Famille de Produits;42;FCECO010426_20090213.pdf
+532;text;Les domaines ont pour vocation de favoriser l'innovation par le croisement des technologies et des Familles de Produits afin de proposer au marché des solutions globales autour des thèmes de la sécurité, de l'environnement et du confort.;42;FCECO010426_20090213.pdf
+533;table;;42;FCECO010426_20090213.pdf
+534;text;Les domaines visent au développement du chiffre d'affaires du portefeuille de produits, dont la production et la commercialisation sont placées sous la responsabilité des divisions du Groupe. Ce portefeuille est organisé autour des Familles de Produits suivantes :;43;FCECO010426_20090213.pdf
+535;table;;43;FCECO010426_20090213.pdf
+536;section_header;5.2 Instruments financiers;43;FCECO010426_20090213.pdf
+537;section_header;5.2.1 Juste valeur des instruments financiers;43;FCECO010426_20090213.pdf
+538;text;L'évaluation des actifs et passifs financiers est définie dans les normes IAS 32 et IAS 39. Le classement dans les différentes catégories est explicité dans la note 1.13.;43;FCECO010426_20090213.pdf
+539;table;;43;FCECO010426_20090213.pdf
+540;text;Les caractéristiques principales des emprunts (emprunt obligataire, OCEANE et emprunts syndiqués) sont détaillées au paragraphe 4.10.2, et la méthodologie de comptabilisation retenue est explicitée dans la note 1.13.;44;FCECO010426_20090213.pdf
+541;text;La juste valeur de l'emprunt obligataire est calculée à partir des prix cotés sur le marché actif pour les emprunts obligataires, elle s'établit à 455 millions d'euros au 31 décembre 2008 et à 560 millions d'euros au 31 décembre 2007.;44;FCECO010426_20090213.pdf
+542;text;Pour la composante dette de l'OCEANE et les emprunts syndiqués, la juste valeur est estimée en actualisant les flux futurs au taux de marché à la date de clôture en tenant compte d'un spread émetteur du Groupe estimé à 7,68% pour l'OCEANE et à 6,32% pour les emprunts syndiqués. Les spreads émetteurs estimés à 7,68% pour l'OCEANE et à 6,32% pour les emprunts syndiqués correspondent respectivement aux spreads des « Credit Default Swaps » de Valeo à 3 et 5 ans. Les justes valeurs s'établissent à 397 millions d'euros pour l'OCEANE et 186 millions d'euros pour les emprunts syndiqués au 31 décembre 2008 (437 millions d'euros pour l'OCEANE et 221 millions d'euros pour les emprunts syndiqués au 31 décembre 2007).;44;FCECO010426_20090213.pdf
+543;text;La juste valeur des autres composantes de la dette est égale à la valeur comptable.;44;FCECO010426_20090213.pdf
+544;section_header;5.2.2 Juste valeur des instruments financiers dérivés;44;FCECO010426_20090213.pdf
+545;table;;44;FCECO010426_20090213.pdf
+546;text;L'impact des instruments financiers sur le résultat des exercices clos au 31 décembre 2008 et 2007 est détaillé en note 3.6.;44;FCECO010426_20090213.pdf
+547;section_header;5.2.2.1 Juste valeur des dérivés de change;44;FCECO010426_20090213.pdf
+548;section_header;Au 31 décembre;44;FCECO010426_20090213.pdf
+549;table;;44;FCECO010426_20090213.pdf
+550;text;La juste valeur des couvertures de change est déterminée par la technique de valorisation suivante : les cash flows futurs sont calculés en utilisant les cours de change à terme à la date de clôture, et sont actualisés au taux d'intérêt de la devise de valorisation.;45;FCECO010426_20090213.pdf
+551;section_header;5.2.2.2 Juste valeur des dérivés matières (Métal);45;FCECO010426_20090213.pdf
+552;section_header;Au 31 décembre;45;FCECO010426_20090213.pdf
+553;table;;45;FCECO010426_20090213.pdf
+554;text;La juste valeur des couvertures de matières est déterminée par la technique de valorisation suivante : les cash flows futurs sont calculés en utilisant les cours de matières premières et les cours de change à terme à la date de clôture, et sont actualisés au taux d'intérêt de la devise de valorisation.;45;FCECO010426_20090213.pdf
+555;section_header;5.2.2.3 Juste valeur des dérivés de taux d'intérêt;45;FCECO010426_20090213.pdf
+556;table;;45;FCECO010426_20090213.pdf
+557;text;La juste valeur des swaps de taux est déterminée en actualisant les cash flows futurs au taux d'intérêt de marché à la date de clôture.;45;FCECO010426_20090213.pdf
+558;section_header;5.3 Politique de gestion des risques;45;FCECO010426_20090213.pdf
+559;text;La politique de gestion des risques est décrite en détail dans le rapport de gestion (cf. chapitre 3.I.3).;45;FCECO010426_20090213.pdf
+560;section_header;5.3.1 Risque de marché;45;FCECO010426_20090213.pdf
+561;section_header;5.3.1.1 Risque de Change;45;FCECO010426_20090213.pdf
+562;section_header;square4 Exposition au risque de change;45;FCECO010426_20090213.pdf
+563;text;La politique de gestion du risque de change est décrite en détail dans le rapport de gestion (cf. chapitre 3.I.3.1).;45;FCECO010426_20090213.pdf
+564;text;Les principaux instruments de couverture auxquels le Groupe a habituellement recours sont les achats et ventes à terme fermes en devises, les swaps ainsi que les options. Les produits dérivés utilisés par le Groupe pour couvrir son risque de change ne sont pas qualifiés d'instruments de couverture au sens de la norme IAS 39. Par exception le Groupe applique la comptabilité de couverture sur des flux futurs hautement probables dès la mise en place des dérivés correspondants. Sur l'exercice 2008, des opérations en Pologne ont fait l'objet d'une couverture de flux de trésorerie : la perte latente de 3 millions d'euros sur ces couvertures est enregistrée dans les capitaux propres au 31 décembre 2008.;45;FCECO010426_20090213.pdf
+565;text;L'exposition nette du Groupe, basée sur les montants notionnels, se concentre sur les principales devises suivantes (hors devises fonctionnelles des entités) :;46;FCECO010426_20090213.pdf
+566;table;;46;FCECO010426_20090213.pdf
+567;text;Dans le tableau ci-dessus, la colonne libellée en euro correspond à l'exposition euro des entreprises du Groupe dont la monnaie fonctionnelle n'est pas l'euro.;46;FCECO010426_20090213.pdf
+568;text;Au 31 décembre 2007, l'exposition bilancielle nette d'un montant de (342) millions d'euros se décomposait par devise de la façon suivante (en millions d'euros):;46;FCECO010426_20090213.pdf
+569;list_item;"12 millions pour le dollar américain ;";46;FCECO010426_20090213.pdf
+570;list_item;"18 millions pour le yen japonais ;";46;FCECO010426_20090213.pdf
+571;list_item;(372) millions pour l'euro.;46;FCECO010426_20090213.pdf
+572;section_header;square4 Analyse de sensibilité de la situation nette au risque de change;46;FCECO010426_20090213.pdf
+573;text;Les cours de change retenus pour le dollar américain et pour le yen japonais s'établissent respectivement pour 1 euro à 1,39 et 126,14 au 31 décembre 2008, contre 1,47 pour le dollar américain et 164,93 pour le yen japonais au 31 décembre 2007.;46;FCECO010426_20090213.pdf
+574;text;Une appréciation de 10% de l'euro au 31 décembre 2008 par rapport à ces devises, aurait les effets suivants sur le résultat. La même analyse est présentée au titre de 2007. Pour les besoins de ces analyses, toutes les autres variables en particulier les taux d'intérêts, sont supposées rester constantes.;46;FCECO010426_20090213.pdf
+575;section_header;Au 31 décembre;46;FCECO010426_20090213.pdf
+576;table;;46;FCECO010426_20090213.pdf
+577;text;Une dépréciation de 10% de l'euro au 31 décembre 2008 par rapport à ces devises, aurait l'effet inverse en faisant l'hypothèse que toutes les autres variables restent constantes.;46;FCECO010426_20090213.pdf
+578;section_header;square4 Risque d'investissement net;46;FCECO010426_20090213.pdf
+579;text;La politique de gestion du risque d'investissement net est décrite en détail dans le rapport de gestion (cf. chapitre 3.I.3.1).;46;FCECO010426_20090213.pdf
+580;text;Si le Groupe décide de pratiquer la couverture d'investissement net, dans ce cas la perte ou le gain résultant de cette couverture sera différé en capitaux propres jusqu'à la cession totale ou partielle de l'investissement à l'étranger.;46;FCECO010426_20090213.pdf
+581;text;Aucun instrument dérivé relatif à la couverture d'investissement net n'est comptabilisé dans le bilan du Groupe au 31 décembre 2008.;46;FCECO010426_20090213.pdf
+582;section_header;5.3.1.2 Risque matières premières;47;FCECO010426_20090213.pdf
+583;section_header;square4 Exposition au risque matières premières;47;FCECO010426_20090213.pdf
+584;text;La politique de gestion du risque matières premières est décrite en détail dans le rapport de gestion (cf. chapitre 3.I.3.2).;47;FCECO010426_20090213.pdf
+585;text;Le Groupe privilégie les instruments de couverture sans livraison du sous-jacent physique : swaps et options sur le cours moyen mensuel.;47;FCECO010426_20090213.pdf
+586;text;Les volumes couverts de métaux non ferreux en fin de période s'établissent aux 31 décembre 2008 et 2007 respectivement à 39 000 tonnes et 63 000 tonnes.;47;FCECO010426_20090213.pdf
+587;text;Les produits dérivés sur métaux de base utilisés par le Groupe sont qualifiés de couverture de flux de trésorerie en IAS 39. Pour la période close au 31 décembre 2008, une perte latente de 13 millions d'euros liée aux couvertures en place est comptabilisée directement dans les capitaux propres conformément à la norme IAS 39. Le résultat de la période comprend une perte de 17 millions d'euros sur les opérations matières (cf. note 3.6).;47;FCECO010426_20090213.pdf
+588;text;La perte latente de 12 millions d'euros comptabilisés en capitaux propres au 31 décembre 2007 relative à des couvertures matières du second semestre 2007, a été entièrement reclassée en résultat opérationnel au cours du 1 er semestre 2008.;47;FCECO010426_20090213.pdf
+589;section_header;square4 Analyse de sensibilité de la situation nette au risque métal;47;FCECO010426_20090213.pdf
+590;text;Une augmentation de 10% des cours à terme des métaux au 31 décembre 2008 aurait un impact positif de l'ordre de 3 millions d'euros, en partie dans les capitaux propres lié à la comptabilisation des dérivés qualifiés d'instrument de couvertures de flux de trésorerie et pour le solde dans le résultat. Pour la période close au 31 décembre 2007, le même calcul se serait traduit également par un gain de 9 millions d'euros.;47;FCECO010426_20090213.pdf
+591;text;Une diminution de 10% des cours retenus aurait eu les mêmes impacts mais de sens contraire.;47;FCECO010426_20090213.pdf
+592;text;Pour les besoins de cette analyse, toutes les autres variables sont supposées rester constantes.;47;FCECO010426_20090213.pdf
+593;section_header;5.3.1.3 Risque de taux;47;FCECO010426_20090213.pdf
+594;section_header;square4 Exposition au risque de taux;47;FCECO010426_20090213.pdf
+595;text;La politique de gestion du risque de taux est exposée en détail dans le rapport de gestion (cf. chapitre 3.I.3.3).;47;FCECO010426_20090213.pdf
+596;text;Le Groupe peut utiliser les swaps de taux d'intérêt pour échanger le taux de la dette, dès l'origine ou pendant la durée de l'emprunt, contre un taux variable ou fixe. La trésorerie et les équivalents de trésorerie sont placés majoritairement à taux variable. La dette financière est essentiellement à taux fixe.;47;FCECO010426_20090213.pdf
+597;text;Les dérivés de taux utilisés par le Groupe pour couvrir les variations de valeur des dettes à taux fixe sont qualifiés de couverture de juste valeur en IAS 39. Ces dérivés sont réévalués dans le bilan avec impact en résultat qui est neutralisé pour la part efficace par une réévaluation symétrique de la composante couverte des dettes. Les dérivés de taux utilisés par le Groupe pour couvrir les dettes à taux variable ne sont pas qualifiés d'instruments de couverture au sens de l'IAS 39.;47;FCECO010426_20090213.pdf
+598;text;Le taux de financement du Groupe s'établit à 4,9% pour l'exercice 2008 (4,6 % pour l'exercice 2007 hors activités non stratégiques).;47;FCECO010426_20090213.pdf
+599;text;A la date de la clôture, la position nette du Groupe en matière de taux d'intérêt, sur la base des valeurs nominales, s'analyse comme suit :;48;FCECO010426_20090213.pdf
+600;section_header;Année 2008;48;FCECO010426_20090213.pdf
+601;table;;48;FCECO010426_20090213.pdf
+602;section_header;Année 2007;48;FCECO010426_20090213.pdf
+603;table;;48;FCECO010426_20090213.pdf
+604;section_header;square4 Analyse de sensibilité au risque de taux;48;FCECO010426_20090213.pdf
+605;text;Au 31 décembre 2008, 83% des dettes financières à long terme sont à taux fixe (83% au 31 décembre 2007).;48;FCECO010426_20090213.pdf
+606;text;Les dettes à taux fixe comptabilisées au coût amorti ne rentrent pas dans le calcul de la sensibilité au risque de taux. L'exposition du Groupe au risque de taux est donc limitée à son endettement à taux variable.;48;FCECO010426_20090213.pdf
+607;text;Ainsi une hausse instantanée de 1% des taux d'intérêt à court terme appliquée aux actifs et passifs financiers à taux variable aurait un impact maximum, après prise en compte des produits dérivés, estimé à 2 millions d'euros de gain sur le résultat consolidé du Groupe avant l'impôt (3 millions d'euros de gain au 31 décembre 2007).;48;FCECO010426_20090213.pdf
+608;text;Une diminution instantanée de 1% des taux d'intérêt à court terme aurait eu les mêmes impacts mais de sens contraire.;48;FCECO010426_20090213.pdf
+609;section_header;5.3.1.4 Risque action;48;FCECO010426_20090213.pdf
+610;text;La politique de gestion du risque action est décrite en détail dans le rapport de gestion (cf. chapitre 3.I.3.4).;48;FCECO010426_20090213.pdf
+611;section_header;5.3.2 Risque de liquidité;48;FCECO010426_20090213.pdf
+612;text;Le Groupe se porte emprunteur de fonds long terme soit auprès des banques soit en faisant appel au marché. Ainsi en 2003, Valeo a émis un emprunt représenté par des obligations à options de conversion en actions (OCEANE) de 463 millions d'euros à échéance 2011, et en 2005, Valeo a émis un Euro Medium Term Note de 600 millions d'euros à échéance 2013. Il a également souscrit deux emprunts syndiqués d'un montant total de 225 millions d'euros à échéance 2012.;48;FCECO010426_20090213.pdf
+613;text;Par ailleurs, Valeo bénéficie de plusieurs lignes de crédit bancaire confirmées à échéance moyenne de 2,3 ans pour un montant total de 1,2 milliard d'euros. Aucune de ces lignes n'était utilisée au 31 décembre 2008.;49;FCECO010426_20090213.pdf
+614;text;Le Groupe dispose également d'un programme de financement court terme de billets de trésorerie dont le plafond est de 1,2 milliard d'euros et d'un programme de financement à moyen et long terme Euro Medium Term Notes d'un montant maximum de 2 milliards d'euros. L'accès au marché des billets de trésorerie est désormais restreint pour Valeo depuis l'abaissement de sa notation Moodys le 7 janvier 2009. Depuis cette date, la dette court terme est notée « not prime ».;49;FCECO010426_20090213.pdf
+615;text;Covenants : Les lignes de crédit ainsi que les deux emprunts syndiqués font l'objet d'une clause de remboursement anticipé liée au ratio d'endettement financier. Elle requiert que le ratio d'endettement financier net sur fonds propres après répartition et hors intérêts minoritaires du Groupe ne dépasse pas 120%. Le non respect de ce ratio a pour effet de suspendre les lignes de crédit, d'entraîner le remboursement anticipé des tirages effectués et de rendre les emprunts syndiqués exigibles. Au 31 décembre 2008, le ratio du Groupe se situe à 63% (contre 46% au 31 décembre 2007).;49;FCECO010426_20090213.pdf
+616;text;Les lignes de crédit avec les banques et les dettes long terme du Groupe comportent des clauses qui stipulent que lorsqu'un montant de dette financière devient exigible par anticipation, les autres dettes le sont également (clause de « cross default »). Toutefois, les contrats accordent un délai avant mise en œuvre de cette clause d'exigibilité. A la date d'arrêté des comptes, le Groupe prévoit de respecter ces covenants sur les douze prochains mois.;49;FCECO010426_20090213.pdf
+617;text;L'Euro Medium Term Note comporte une option accordée aux obligataires qui peuvent demander le remboursement anticipé ou le rachat de leurs obligations si un changement de contrôle de Valeo intervient et qu'il entraîne une baisse de notation de l'obligation en dessous de celle de valeur d'investissement (Investment grade). Ce changement de contrôle existe si un ou plusieurs actionnaires agissant de concert acquièrent plus de 50% du capital de Valeo ou détiennent plus de 50% des droits de vote.;49;FCECO010426_20090213.pdf
+618;text;Les échéances contractuelles résiduelles relatives aux instruments financiers non dérivés s'analysent comme suit :;49;FCECO010426_20090213.pdf
+619;section_header;Année 2008;49;FCECO010426_20090213.pdf
+620;table;;49;FCECO010426_20090213.pdf
+621;text;Les échéances contractuelles résiduelles relatives aux instruments financiers dérivés s'analysent comme suit :;50;FCECO010426_20090213.pdf
+622;table;;50;FCECO010426_20090213.pdf
+623;section_header;5.3.2.1 Risque de crédit;50;FCECO010426_20090213.pdf
+624;section_header;square4 Risque de contrepartie;50;FCECO010426_20090213.pdf
+625;text;Dans le cadre des opérations effectuées sur les marchés financiers pour la gestion des risques et la gestion de la trésorerie, le Groupe est exposé au risque de contrepartie financière. Les limites par contrepartie sont établies en considérant la notation des contreparties auprès des agences de rating et ont également pour effet d'éviter une trop grande concentration des opérations de marché sur un nombre restreint d'établissements financiers.;50;FCECO010426_20090213.pdf
+626;section_header;square4 Risque de crédit commercial;50;FCECO010426_20090213.pdf
+627;text;De par son activité, Valeo est exposé au risque de crédit, notamment au risque de défaut de ses clients. Valeo dépend uniquement du secteur automobile qui se trouve fragilisé dans le contexte de crise actuelle. Cela a entraîné un contrôle renforcé du risque client et des délais de règlement, qui au cas par cas peuvent faire l'objet de renégociations bilatérales avec les clients. Le délai de règlement moyen au 31 décembre 2008 est de 69 jours.;50;FCECO010426_20090213.pdf
+628;text;Valeo travaille avec tous les constructeurs, dont les trois grands constructeurs américains. Au 31 décembre 2008, le montant des créances du Groupe vis-à-vis de ces trois clients est de 57 millions d'euros, soit 5% du total des créances clients.;50;FCECO010426_20090213.pdf
+629;text;Pour la période close au 31 décembre 2008, le premier groupe automobile client de Valeo représente 18% des créances clients.;50;FCECO010426_20090213.pdf
+630;text;L'antériorité des créances commerciales à la date de la clôture s'analyse comme suit :;50;FCECO010426_20090213.pdf
+631;table;;50;FCECO010426_20090213.pdf
+632;text;Les créances échues sont dépréciées à hauteur de 32 millions d'euros.;50;FCECO010426_20090213.pdf
+633;section_header;5.4 Engagements donnés;51;FCECO010426_20090213.pdf
+634;text;Il n'existe pas, à la connaissance de Valeo, d'autres engagements significatifs que ceux identifiés dans les notes annexes ou de faits exceptionnels susceptibles d'avoir une influence significative sur l'activité, la situation financière, les résultats et le patrimoine du Groupe.;51;FCECO010426_20090213.pdf
+635;section_header;5.4.1 Contrats de location;51;FCECO010426_20090213.pdf
+636;text;Les engagements futurs minimum relatifs aux contrats de location en cours au 31 décembre 2008 (hors loyers de biens capitalisés) sont les suivants :;51;FCECO010426_20090213.pdf
+637;table;;51;FCECO010426_20090213.pdf
+638;text;Les loyers enregistrés en charges de l'exercice s'élèvent à :;51;FCECO010426_20090213.pdf
+639;table;;51;FCECO010426_20090213.pdf
+640;text;Les engagements relatifs aux contrats de location et biens capitalisés sont les suivants :;51;FCECO010426_20090213.pdf
+641;text;Au 31 décembre;51;FCECO010426_20090213.pdf
+642;table;;51;FCECO010426_20090213.pdf
+643;section_header;5.4.2 Autres engagements donnés;51;FCECO010426_20090213.pdf
+644;text;Valeo porte les engagements suivants :;51;FCECO010426_20090213.pdf
+645;table;;51;FCECO010426_20090213.pdf
+646;text;Les autres engagements correspondent aux garanties accordées par Valeo dans le cadre des opérations de cession.;51;FCECO010426_20090213.pdf
+647;text;Les éléments suivants, inscrits à l'actif du Groupe, ont été donnés en nantissement :;52;FCECO010426_20090213.pdf
+648;table;;52;FCECO010426_20090213.pdf
+649;section_header;5.4.3 Litiges;52;FCECO010426_20090213.pdf
+650;text;Chacun des litiges connus, dans lesquels Valeo ou des sociétés du Groupe sont impliqués, a fait l'objet d'un examen à la date d'arrêté des comptes et, après avis des conseils juridiques, les provisions jugées nécessaires ont, le cas échéant, été constituées pour couvrir les risques estimés.;52;FCECO010426_20090213.pdf
+651;section_header;5.5 Engagements reçus;52;FCECO010426_20090213.pdf
+652;text;Lors du rachat par Valeo à Johnson Controls Inc. de sa division Electronique Moteurs le 1 er mars 2005, Johnson Controls Inc. a consenti une garantie de passif couvrant notamment pour une durée de 4 ans les litiges qualité et responsabilité produit liés aux activités de cette division.;52;FCECO010426_20090213.pdf
+653;section_header;5.6 Passifs éventuels;52;FCECO010426_20090213.pdf
+654;text;Le Groupe a des passifs éventuels se rapportant à des actions en justice survenant dans le cadre habituel de ses activités.;52;FCECO010426_20090213.pdf
+655;text;Le Groupe ne s'attend pas à ce que ces éléments donnent lieu à des passifs significatifs autres que ceux déjà provisionnés.;52;FCECO010426_20090213.pdf
+656;section_header;5.7 Droit Individuel à la Formation;52;FCECO010426_20090213.pdf
+657;text;La loi du 4 mai 2004 relative à la formation professionnelle a mis en place le Droit Individuel à la Formation permettant à chaque salarié, quelle que soit sa qualification, de se constituer un capital de formation qu'il utilisera à son initiative mais avec l'accord de son employeur. Ainsi, depuis 2004, chaque salarié dispose d'un nouveau droit lui permettant de capitaliser un minimum de 20 heures par an.;52;FCECO010426_20090213.pdf
+658;text;Le volume d'heures de formation cumulée correspondant aux droits acquis par les salariés du Groupe et non encore utilisés, au titre du Droit Individuel à la Formation (DIF) s'établit à 1 240 976 heures au 31 décembre 2008 (1 008 800 au 31 décembre 2007), soit un taux d'utilisation effectif de l'ordre de 5%.;52;FCECO010426_20090213.pdf
+659;section_header;5.8 Transaction avec des parties liées;52;FCECO010426_20090213.pdf
+660;section_header;5.8.1 Rémunération des dirigeants;52;FCECO010426_20090213.pdf
+661;text;Les dirigeants sont les membres du Comité de Gestion. Les rémunérations versées au cours de l'exercice se décomposent de la manière suivante :;52;FCECO010426_20090213.pdf
+662;table;;52;FCECO010426_20090213.pdf
+663;text;Le Groupe a enregistré dans ses comptes des charges relatives aux plans d'options de souscription ou d'achat d'actions et d'attribution d'actions gratuites pour un montant de 3 millions d'euros en 2008 (3 millions d'euros en 2007). Une charge relative aux engagements de retraite des dirigeants a également été comptabilisée pour un montant de 3 millions d'euros (2 millions d'euros en 2007). Au 31 décembre 2008, les provisions incluses dans le bilan du Groupe au titre de ces engagements de retraites s'élèvent à 18 millions d'euros (15 millions d'euros en 2007).;53;FCECO010426_20090213.pdf
+664;section_header;5.8.2 Transactions avec les entreprises associées;53;FCECO010426_20090213.pdf
+665;text;Les comptes consolidés incluent des opérations effectuées par le groupe dans le cadre normal de ses activités avec ses entreprises associées. Ces transactions se font au prix du marché.;53;FCECO010426_20090213.pdf
+666;table;;53;FCECO010426_20090213.pdf
+667;table;;53;FCECO010426_20090213.pdf
+668;section_header;5.8.3 Transactions avec les coentreprises;53;FCECO010426_20090213.pdf
+669;text;Les comptes consolidés incluent des opérations effectuées par le groupe dans le cadre normal de ses activités avec ses coentreprises. Ces transactions se font au prix du marché.;53;FCECO010426_20090213.pdf
+670;table;;53;FCECO010426_20090213.pdf
+671;table;;53;FCECO010426_20090213.pdf
+672;section_header;5.9 Coentreprises;53;FCECO010426_20090213.pdf
+673;text;Les montants suivants sont inclus dans les comptes consolidés du groupe au titre des coentreprises consolidées par intégration proportionnelle :;53;FCECO010426_20090213.pdf
+674;table;;53;FCECO010426_20090213.pdf
+675;list_item;Retraitements des informations financières des exercices antérieurs;54;FCECO010426_20090213.pdf
+676;text;Le référentiel IFRS impose de retraiter a posteriori les périodes antérieurement publiées dans les cas :;54;FCECO010426_20090213.pdf
+677;list_item;"d'activités répondant aux critères de la norme IFRS 5 relative aux actifs non courants détenus en vue de la vente et aux activités abandonnées ;";54;FCECO010426_20090213.pdf
+678;list_item;"de regroupements d'entreprises (comptabilisation du montant définitif de la juste valeur des actifs acquis ainsi que des passifs et passifs éventuels assumés lorsque cette juste valeur avait été déterminée de manière provisoire à la clôture précédente) ;";54;FCECO010426_20090213.pdf
+679;list_item;"de changements de méthodes comptables (sous réserve de dispositions transitoires contraires lors de la première application de nouvelles normes) ;";54;FCECO010426_20090213.pdf
+680;list_item;de corrections d'erreurs.;54;FCECO010426_20090213.pdf
+681;text;Aucun évènement justifiant le retraitement du compte de résultat de la période close au 31 décembre 2007 publié en février 2008, n'est intervenu sur l'exercice 2008.;54;FCECO010426_20090213.pdf
+682;section_header;7. Liste des sociétés consolidées;55;FCECO010426_20090213.pdf
+683;table;;55;FCECO010426_20090213.pdf
+684;footnote;(1) Société mise en équivalence;55;FCECO010426_20090213.pdf
+685;list_item;Intégration proportionnelle;55;FCECO010426_20090213.pdf
+686;footnote;(3) Société cédée ou liquidée en 2008;55;FCECO010426_20090213.pdf
+687;footnote;(4) Cf. note 2.1.1.;55;FCECO010426_20090213.pdf
+688;table;;56;FCECO010426_20090213.pdf
+689;text;(1) Société mise en équivalence;56;FCECO010426_20090213.pdf
+690;text;(2) Intégration proportionnelle;56;FCECO010426_20090213.pdf
+691;text;(3) Société cédée ou liquidée en 2008;56;FCECO010426_20090213.pdf
+692;text;(4) Cf. note 2.1.1.;56;FCECO010426_20090213.pdf
+693;table;;57;FCECO010426_20090213.pdf
+694;text;(1) Société mise en équivalence;57;FCECO010426_20090213.pdf
+695;text;(2) Intégration proportionnelle;57;FCECO010426_20090213.pdf
+696;text;(3) Société cédée ou liquidée en 2008;57;FCECO010426_20090213.pdf
+697;footnote;(4) Cf. note 2.1.1.;57;FCECO010426_20090213.pdf
+698;table;;58;FCECO010426_20090213.pdf
+699;text;(1) Société mise en équivalence;58;FCECO010426_20090213.pdf
+700;text;(2) Intégration proportionnelle;58;FCECO010426_20090213.pdf
+701;text;(3) Société cédée ou liquidée en 2008;58;FCECO010426_20090213.pdf
+702;text;(4) Cf. note 2.1.1.;58;FCECO010426_20090213.pdf
+703;table;;59;FCECO010426_20090213.pdf
+704;text;(1) Société mise en équivalence;59;FCECO010426_20090213.pdf
+705;text;(2) Intégration proportionnelle;59;FCECO010426_20090213.pdf
+706;text;(3) Société cédée ou liquidée en 2008;59;FCECO010426_20090213.pdf
+707;text;(4) Cf. note 2.1.1.;59;FCECO010426_20090213.pdf

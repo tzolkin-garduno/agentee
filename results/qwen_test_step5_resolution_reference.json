@@ -1,0 +1,3426 @@
+{
+ "note": "qwen_test resolution decisions of the v0.1 resolver on the v0.2 extraction (steps 4-5 run), reference for step 6",
+ "calls": {
+  "n": 25,
+  "sec": "40",
+  "i": "421",
+  "o": "140"
+ },
+ "runs": {
+  "n": 14,
+  "steps": "1.79"
+ },
+ "decisions": [
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "org|@issuer",
+   "decision": "SAME",
+   "rule": "issuer_anchor",
+   "low_confidence": false,
+   "entity_name": "RENAULT",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "org|named|avtovaz",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "AvtoVAZ",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "org|named|bajaj",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Bajaj",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "org|named|carlos ghosn",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Carlos Ghosn",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "org|named|dacia",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Dacia",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "org|named|gita roux",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Gita ROUX",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "org|named|patrick pelata",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Patrick Pélata",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "org|named|rci banque",
+   "decision": "SAME",
+   "rule": "exact_alias",
+   "low_confidence": false,
+   "entity_name": "RCI BANQUE",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|generic|droit de fabrication et de commercialisation d un modele",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "droits de fabrication et de commercialisation d'un modèle",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|generic|financement des vente",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "Financement des ventes",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|generic|organe",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "organes",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|named|clio iii",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Clio III",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|named|kangoo be bop",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Kangoo Be Bop",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|named|laguna coupe",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Laguna Coupé",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|named|logan mcv",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Logan MCV",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|named|nouvelle kangoo",
+   "decision": "DIFFERENT",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": "Nouvelle Kangoo",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|named|nouvelle laguna",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Nouvelle Laguna",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|named|nouvelle megane",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Nouvelle Mégane",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|named|nouvelle twingo",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Nouvelle Twingo",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|named|renault symbol",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Renault Symbol",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|named|sandero",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Sandero",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|named|vehicule zero emission",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "véhicule zéro émission",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014633_20081023",
+   "group_key": "tech|named|voiture ultra low cost",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "voiture ultra-low cost",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|@issuer",
+   "decision": "SAME",
+   "rule": "issuer_anchor",
+   "low_confidence": false,
+   "entity_name": "ERAMET",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|airbus",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Airbus",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|aubert duval",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Aubert & Duval",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|boeing",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Boeing",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|comilog",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Comilog",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|eramet alliages",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Eramet Alliages",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|eramet manganese",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Eramet Manganèse",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|eramet nickel",
+   "decision": "DIFFERENT",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": "Eramet Nickel",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|erasteel",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Erasteel",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|norvegien tinfos",
+   "decision": "SAME",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": "Tinfos",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|oreport",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Oreport",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|otjozondu holdings",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Otjozondu Holdings",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|otjozondu mining",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Otjozondu Mining",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|patrick buffet",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Patrick BUFFET",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|philippe joly",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Philippe Joly",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "org|named|tinfos",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Tinfos",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|acier au carbone",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "acier au carbone",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|acier d outillage",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "aciers d'outillage",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|acier inoxydable",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "acier inoxydable",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|acier rapide",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "aciers rapides",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|activite recyclage",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "activité recyclage",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|alliage de manganese",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "alliages de manganèse",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|alliage de manganese affine",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "alliages de manganèse affinés",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|chimie du manganese",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "chimie du manganèse",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|couverture",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "couvertures",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|demande d acier rapide",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "demande d'aciers rapides",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|dioxyde de titane",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "dioxyde de titane",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|etude de faisabilite",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "étude de faisabilité",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|fonte de haute purete",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "fonte de haute pureté",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|four electrique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "fours électriques",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|generation d electricite",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "génération d'électricité",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|livraison",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "livraisons",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|livraison d alliage de manganese",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "livraisons d'alliages de manganèse",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|livraison de nickel",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "livraisons de nickel",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|minerai",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "minerai",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|minerai de manganese a haute teneur",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "minerai de manganèse à haute teneur",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|negoce international de produit metallurgique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "négoce international de produits métallurgiques",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|nickel",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "nickel",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|nucleaire",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "nucléaire",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|pri moyen des alliage de mangane",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "prix moyens des alliages de manganès",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|pri moyen du minerai de manganese",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "prix moyen du minerai de manganèse",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|production",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "production",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|production d acier",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "production d'acier",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|production da 320",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "production d'A 320",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|production de minerai et d agglomere de manganese",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "production de minerai et d'aggloméré de manganèse",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|production de nickel",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "production de nickel",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|production metallurgique de nickel",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "production métallurgique de nickel",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|production mondiale d acier au carbone",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "production mondiale d'acier au carbone",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|production mondiale d acier inoxydable",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "production mondiale d'acier inoxydable",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|reconstruction d un des trois four electrique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "reconstruction d'un des trois fours électriques",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|silico manganese",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "silico-manganèse",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|generic|turbine a gaz",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "turbines à gaz",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|named|a 320",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "A 320",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|named|centrale de nottoden",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "centrale de Nottoden",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS014712_20081029",
+   "group_key": "tech|named|gisement de manganese d otjozondu",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "gisement de manganèse d'Otjozondu",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "org|@issuer",
+   "decision": "SAME",
+   "rule": "issuer_anchor",
+   "low_confidence": false,
+   "entity_name": "ERAMET",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "org|named|bollore",
+   "decision": "SAME",
+   "rule": "exact_alias",
+   "low_confidence": false,
+   "entity_name": "BOLLORE",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "org|named|deux groupes",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Les deux Groupes",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "org|named|indonesien antam",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "groupe indonésien Antam",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "org|named|mitsubishi",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Mitsubishi Corporation",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "org|named|patrick buffet",
+   "decision": "SAME",
+   "rule": "exact_alias",
+   "low_confidence": false,
+   "entity_name": "Patrick BUFFET",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "org|named|pt weda bay nickel",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "PT Weda Bay Nickel",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "org|named|strand minerals",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Strand Minerals",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "tech|generic|developpement possible",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "développements possibles",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "tech|generic|extraction et la transformation du lithium",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "extraction et la transformation du lithium",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "tech|generic|fabrication de batterie electrique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "fabrication de batteries électriques",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "tech|named|etude pour le projet weda bay",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "études pour le projet Weda Bay",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "tech|named|projet de developpement du gisement de nickel de weda bay",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "projet de développement du gisement de nickel de Weda Bay",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS017325_20090219",
+   "group_key": "tech|named|weda bay",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Weda Bay",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|@issuer",
+   "decision": "SAME",
+   "rule": "issuer_anchor",
+   "low_confidence": false,
+   "entity_name": "RENAULT",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|alliance",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Alliance",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|carlos ghosn",
+   "decision": "SAME",
+   "rule": "exact_alias",
+   "low_confidence": false,
+   "entity_name": "Carlos Ghosn",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|cette equipe de l alliance",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Cette équipe de l'Alliance",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|cinq de renault",
+   "decision": "NOT_A_PRIMITIVE",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": null,
+   "is_issuer": null
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|deux entreprises",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "les deux entreprises",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|deux partenaires",
+   "decision": "DIFFERENT",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": "les deux partenaires",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|l alliance",
+   "decision": "SAME",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": "Alliance",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|nissan",
+   "decision": "SAME",
+   "rule": "exact_alias",
+   "low_confidence": false,
+   "entity_name": "Nissan",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|renault nissan purchasing organization",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Renault-Nissan Purchasing Organization",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|rnpo",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "RNPO",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|samsung",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Samsung",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|six collaborateurs de nissan",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "six collaborateurs de Nissan",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|une petite equipe dediee",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "une petite équipe dédiée",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "org|named|une seule societe",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "une seule société",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|accroissement des approvisionnement",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "accroissement des approvisionnements",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|achat",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "achats",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|achat des service",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "achat des services",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|artager des site de productio",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "artager des sites de productio",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|centre ckd",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "centres CKD",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|collaboration",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "collaboration",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|composant interchangeable",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "composants interchangeables",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|cout de fabrication",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "coûts de fabrication",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|creer en commun des famille de moteur",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "créer en commun des familles de moteurs",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|developpe",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "développe",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|developpement",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "développement",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|fabrication",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "fabrication",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|famille de moteur",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "familles de moteurs",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|flu logistique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "flux logistiques",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|gamme de produit",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "gammes de produits",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|gere",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "gère",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|logistique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "logistique",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|matiere premiere",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "matières premières",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|methode de production",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "méthodes de production",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|moteur",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "moteurs",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|moteur a essence turbocompresse",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "moteurs à essence turbocompressés",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|optimisation des achat commun",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "optimisation des achats communs",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|optimiser les capacite de production",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "optimiser les capacités de production",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|organe mecanique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "organes mécaniques",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|piece",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "pièces",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|plate forme",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "plates-formes",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|plate forme commune",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "plate-forme commune",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|production",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "production",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|service",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "services",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|site de production",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "sites de production",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|standardisation des flu logistique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "standardisation des flux logistiques",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|systeme de freinage",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "systèmes de freinage",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|technologie avancee",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "technologies avancées",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|utilisation de composant interchangeable",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "utilisation de composants interchangeables",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|utilisation de plate forme commune",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "utilisation de plates-formes communes",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|generic|vehicule",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "véhicules",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|batterie",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "batteries",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|composant central du systeme de climatisation",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "composant central du système de climatisation",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|deu vehicule utilitaire differencie",
+   "decision": "DIFFERENT",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": "deux véhicules utilitaires différenciés",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|la logistique mondiale",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "la logistique mondiale",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|la recherche et les etude avancee",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "la recherche et les études avancées",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|la technologie de nissan",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "la technologie de Nissan",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|le sourcing mondial",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "le sourcing mondial",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|le vehicule equipe de pile a combustible de renault",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Le véhicule équipé de piles à combustible de Renault",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|les achat",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "les achats",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|les fonction support",
+   "decision": "NOT_A_PRIMITIVE",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": null,
+   "is_issuer": null
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|les organe mecanique",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "les organes mécaniques",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|les plate forme et les piece commune",
+   "decision": "NOT_A_PRIMITIVE",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": null,
+   "is_issuer": null
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|les systeme d information",
+   "decision": "NOT_A_PRIMITIVE",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": null,
+   "is_issuer": null
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|les vehicule electrique de renault et de nissan",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "les véhicules électriques de Renault et de Nissan",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|les vehicule utilitaire",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Les véhicules utilitaires",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|les vehicule zero emission",
+   "decision": "SAME",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": "véhicule zéro émission",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|leur infrastructure de reseau de donnee",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "leur infrastructure de réseau de données",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|ressource informatique interne",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "ressources informatiques internes",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|systeme d information fonction support",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "systèmes d'informations fonctions support",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS019934_20090529",
+   "group_key": "tech|named|une plate forme commune",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "une plate-forme commune",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS023015_20091015",
+   "group_key": "org|@issuer",
+   "decision": "SAME",
+   "rule": "issuer_anchor",
+   "low_confidence": false,
+   "entity_name": "ATOS ORIGIN",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCCNS023015_20091015",
+   "group_key": "org|named|francois gitton",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "François Gitton",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS023015_20091015",
+   "group_key": "org|named|renault",
+   "decision": "SAME",
+   "rule": "exact_alias",
+   "low_confidence": false,
+   "entity_name": "RENAULT",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCCNS023015_20091015",
+   "group_key": "tech|generic|application",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "applications",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS023015_20091015",
+   "group_key": "tech|generic|it service contract",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "IT services contract",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS023015_20091015",
+   "group_key": "tech|generic|it system",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "IT systems",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS023015_20091015",
+   "group_key": "tech|generic|owneroperator support service",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "owneroperator support services",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS023015_20091015",
+   "group_key": "tech|named|cmmi 3 certification",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "CMMI 3 certification",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "org|@issuer",
+   "decision": "SAME",
+   "rule": "issuer_anchor",
+   "low_confidence": false,
+   "entity_name": "ERAMET",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "org|named|conseil d administration",
+   "decision": "SAME",
+   "rule": "exact_alias",
+   "low_confidence": false,
+   "entity_name": "Conseil d'Administration",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "org|named|conseil d administration d eramet",
+   "decision": "DIFFERENT",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": "Conseil d'administration d'ERAMET",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "org|named|conseil de sln",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Conseil de la SLN",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "org|named|nisshin steel",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "NISSHIN STEEL",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "org|named|nouvelle caledonie",
+   "decision": "DIFFERENT",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": "Nouvelle-Calédonie",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "org|named|patrick buffet",
+   "decision": "SAME",
+   "rule": "exact_alias",
+   "low_confidence": false,
+   "entity_name": "Patrick BUFFET",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "org|named|philippe joly",
+   "decision": "SAME",
+   "rule": "exact_alias",
+   "low_confidence": false,
+   "entity_name": "Philippe Joly",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "org|named|provinces de nouvelle caledonie",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Provinces de Nouvelle-Calédonie",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "org|named|sln",
+   "decision": "DIFFERENT",
+   "rule": "agent",
+   "low_confidence": false,
+   "entity_name": "SLN",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "org|named|societe nickel sln",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Société Le Nickel-SLN",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "org|named|societe territoriale caledonienne de participation industrielle stcpi",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Société Territoriale Calédonienne de Participation Industrielle (STCPI)",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "org|named|stcpi",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "STCPI",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "tech|generic|lithium",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "lithium",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "tech|generic|manganese",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "manganèse",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "tech|generic|nickel",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "nickel",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "tech|generic|procede hydrometallurgique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "procédé hydrométallurgique",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "tech|generic|recyclage",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "recyclage",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCCNS028820_20100713",
+   "group_key": "tech|named|centrale electrique de doniambo",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "centrale électrique de Doniambo",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "org|@issuer",
+   "decision": "SAME",
+   "rule": "issuer_anchor",
+   "low_confidence": false,
+   "entity_name": "VALEO",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "org|named|anand",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Groupe Anand",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "org|named|citroen",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Citroën",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "org|named|comite des nominations des remunerations et de gouvernance",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Comité des Nominations, des Rémunérations et de la Gouvernance",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "org|named|comite strategique",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Comité Stratégique",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "org|named|conseil d administration",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Conseil d'Administration",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "org|named|kate philipps",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Kate Philipps",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "org|named|mercedes benz",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Mercedes-Benz",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "org|named|nissan",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Nissan",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "org|named|president",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Président",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "org|named|psa peugeot citroen",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "PSA Peugeot Citroën",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "org|named|remy dumoulin",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Rémy Dumoulin",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "org|named|smart",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Smart",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "tech|generic|centre de distribution",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "centres de distribution",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "tech|generic|centre de recherche et developpement",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "centres de Recherche et Développement",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "tech|generic|composant",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "composants",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "tech|generic|consolidation de la ligne de produit eclairage arriere",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "consolidation de la ligne de produits éclairage arrière",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "tech|generic|module",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "modules",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "tech|generic|production locale",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "production locale",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "tech|generic|site de production",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "sites de production",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "tech|generic|systeme integre",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "systèmes intégrés",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "tech|generic|transfert des production",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "transfert des productions",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "tech|named|ligne de produit eclairage arriere",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "ligne de produits éclairage arrière",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "tech|named|systeme d eclairage",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "systèmes d'éclairage",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "tech|named|systeme de surveillance de trajectoire",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "système de surveillance de trajectoire",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009000_20081021",
+   "group_key": "tech|named|systeme micro hybride star",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "système micro-hybride StARS",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|@issuer",
+   "decision": "SAME",
+   "rule": "issuer_anchor",
+   "low_confidence": false,
+   "entity_name": "SCHNEIDER ELECTRIC SE",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|named|carina ho",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Carina Ho",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|named|ecp",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "ECP",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|named|fuji electric fa composants systemes",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Fuji Electric FA Composants & Systèmes CO",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|named|fuji electric holdings",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Fuji Electric Holdings",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|named|jean pascal tricoire",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Jean-Pascal Tricoire",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|named|marisio",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Marisio",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|named|michel calzaroni",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Michel Calzaroni",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|named|olivier labesse",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Olivier Labesse",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|named|pelco",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Pelco",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|named|ram",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Ram",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|named|veronique roquet montegon",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Véronique Roquet Montegon",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|named|wessen",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Wessen",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "org|named|xantrex",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Xantrex",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|activite produit",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "activité produits",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|automatisme controle",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "Automatismes & Contrôle",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|canau de distribution",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "canaux de distribution",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|carnet de commande",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "carnet de commandes",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|connaissance du marche",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "connaissance du marché",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|controle industriel",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "contrôle industriel",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|couverture mondiale",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "couverture mondiale",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|croissance organique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "croissance organique",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|ctivite projet et solut ion",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "ctivité projets et solut ions",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|demande de service",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "demande de services",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|demande sur le segment des ressource naturelle",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "demande sur le segment des ressources naturelles",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|distribution electrique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "distribution électrique",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|eequilibrage de la production",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "ééquilibrage d e la production",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|efficacite energetique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "efficacité énergétique",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|energie securisee",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "Energie Sécurisée",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|greve",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "grèves",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|i nstallation solaire",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "i nstallations solaire",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|i vision capteur adapte",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "i vision capteurs adaptés",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|joint venture",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "joint-venture",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|lobalis ation des achat",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "lobalis ation des achats",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|logistique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "logistique",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|marche d europe de l est",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "marchés d'Europe de l'Est",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|marche de l automobile",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "marché de l'automobile",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|marche des oem",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "marché des OEMs",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|marche du batiment",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "marché du bâtiment",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|marche du residentiel",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "marché du résidentiel",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|marche residentiel",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "marché résidentiel",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|marge ebita",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "marge EBITA",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|mesure de reduction des cout",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "mesures de réduction des coûts",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|offre de solution d automation",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "offre de solutions d'automation",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|offre dediee",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "offre dédiée",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|onduleur",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "onduleurs",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|plan de reduction des cout",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "plans de réduction des coûts",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|productivite industrielle",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "productivité industrielle",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|produit",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "produits",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|programme d entreprise",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "programme d'entreprise",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|programme de rationalisation des fonction support",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "programme de rationalisation des fonctions support",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|savoir faire",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "savoir-faire",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|secteur de l energie et des infrastructure",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "secteur de l'énergie et des infrastructures",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|service",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "services",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|service associe",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "services associés",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|service professionnel en automatisme",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "services professionnels en automatismes",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|simplification de la chaine logistique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "simplification de la chaîne logistique",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|solution",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "solutions",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|solution complete",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "solutions complètes",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|solution d acce al energie renouvelable",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "solutions d'accès à l'énergie renouvelable",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|synergie",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "synergies",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|systeme d installation et controle",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "Systèmes d'Installation et Contrôle",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|systeme de forte puissance",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "systèmes de forte puissance",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|technologie",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "technologie",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|generic|technologie de pointe",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "technologie de pointe",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|named|capteur adapte",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Capteurs Adaptés",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009027_20081022",
+   "group_key": "tech|named|offre schneider electric en moyenne et basse tension",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "offre Schneider Electric en moyenne et basse tension",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009087_20081027",
+   "group_key": "org|@issuer",
+   "decision": "SAME",
+   "rule": "issuer_anchor",
+   "low_confidence": false,
+   "entity_name": "MANITOU BF",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCECO009087_20081027",
+   "group_key": "org|named|ce attachments",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "CE Attachments, Inc.",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009087_20081027",
+   "group_key": "org|named|gehl",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "GEHL",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009087_20081027",
+   "group_key": "org|named|mustang",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "MUSTANG",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009087_20081027",
+   "group_key": "org|named|mustang manufacturing",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Mustang Manufacturing",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009087_20081027",
+   "group_key": "org|named|tenedor",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "TENEDOR",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009087_20081027",
+   "group_key": "tech|generic|chariot a mat tout terrain",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "chariots à mâts tout terrain",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009087_20081027",
+   "group_key": "tech|generic|chariot embarque",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "chariots embarqués",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009087_20081027",
+   "group_key": "tech|generic|chariot industriel",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "chariots industriels",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009087_20081027",
+   "group_key": "tech|generic|chariot telescopique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "chariots télescopiques",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009087_20081027",
+   "group_key": "tech|generic|materiel de magasinage",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "matériels de magasinage",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009087_20081027",
+   "group_key": "tech|generic|nacelle elevatrice de personne",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "nacelles élévatrices de personnes",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "org|@issuer",
+   "decision": "SAME",
+   "rule": "issuer_anchor",
+   "low_confidence": false,
+   "entity_name": "EIFFAGE",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "org|named|aprr",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "APRR",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "org|named|clemessy",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "CLEMESSY",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "org|named|crystal",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "CRYSTAL",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "org|named|e iffage travaux public",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "E IFFAGE TRAVAUX PUBLIC",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "org|named|eiffel",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "EIFFEL",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "org|named|forclum",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "FORCLUM",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "org|named|philippe delmotte",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Philippe DELMOTTE",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "org|named|roupement auquel participe e iffage travaux publics",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "roupement auquel participe E IFFAGE TRAVAUX PUBLICS",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|activite",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "activité",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|carnet de commande",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "carnet de commandes",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|chiffr ed affaire consolide d apr",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "chiffr e d'affaires consolidé d'APR",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|chiffre d affaire de forclum",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "chiffre d'affaires de FORCLUM",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|construction",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "construction",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|convention de credit",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "convention de crédit",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|emprunt obligataire prive",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "emprunt obligataire privé",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|immobilier",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "Immobilier",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|pole routier",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "pôle routier",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|rafic sur le reseau d aprr",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "rafic sur le réseau d' APRR",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|recette de peage",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "recettes de péage",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|trafic sur le viaduc de millau",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "trafic sur le viaduc de Millau",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|travau",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "travaux",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|travau public",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "Travaux Publics",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|generic|vente de logement",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "ventes de logements",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|named|conception la construction l exploitation et pour le financement du grand stade de lille",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "conception, la construction, l'exploitation et pour le financement du Grand Stade de Lille",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|named|construction du siege de la direction generale de la gendarmerie nationale a issy les moulineau",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "construction du siège de la Direction Générale de la Gendarmerie Nationale à Issy-les-Moulineaux",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|named|financement de la concession du tunnel de prado sud a marseille",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "financement de la concession du tunnel de Prado Sud à Marseille",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO009263_20081106",
+   "group_key": "tech|named|ses propre action",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "ses propres actions",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "org|@issuer",
+   "decision": "SAME",
+   "rule": "issuer_anchor",
+   "low_confidence": false,
+   "entity_name": "VALEO",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "org|named|eqt",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "EQT",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "org|named|ichikoh",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Ichikoh",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "org|named|ichikoh industries",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Ichikoh industries Ltd",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "org|named|itelma",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Itelma",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "org|named|johnson controls",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Johnson Controls Inc.",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "org|named|joint venture specialisee dans systemes de securite pour l automobile",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "joint-venture spécialisée dans les systèmes de sécurité pour l'automobile",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "org|named|minda",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Groupe Minda",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "org|named|valeo climate control tomilino",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Valeo Climate Control Tomilino LLC",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "org|named|valeo radar systems",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Valeo Radar Systems, Inc.",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|actif",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "actifs",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|actif representatif des relation client acquise",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "actifs représentatifs des relations clients acquises",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|activite de developpement",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "activité de développement",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|activite de recherche",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "activité de recherche",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|alternateur",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "alternateurs",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|batiment",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "bâtiments",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|brevet et licence",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "brevets et licences",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|creance",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "créances",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|delais de reglement",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "délais de règlement",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|demarreur",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "démarreurs",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|developpement",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "développement",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|domaine d innovation",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "domaines d'innovation",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|equipement automobile",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "Equipement automobile",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|famille de produit",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "Familles de Produits",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|logiciel",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "logiciels",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|outillage specifique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "outillages spécifiques",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|projet d application specifique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "projets d'application spécifique",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|recherche",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "recherche",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|risque de contrepartie",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "risque de contrepartie",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|risque de credit",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "risque de crédit",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|risque de credit commercial",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "Risque de crédit commercial",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|standard generique",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "standards génériques",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|synergie",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "synergies",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|systeme d eclairage",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "systèmes d'éclairage",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|systeme de chauffage de ventilation et de climatisation",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "systèmes de chauffage, de ventilation et de climatisation",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|systeme de securite pour l automobile",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "systèmes de sécurité pour l'automobile",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|generic|technologie deja appliquee en production",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "technologies déjà appliquées en production",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|named|accord sur la gouvernance d entreprise et la direction operationnelle",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "accord sur la gouvernance d'entreprise et la direction opérationnelle",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|named|activite cablage",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "activité Câblage",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|named|activite thermique moteur poid lourd",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "activité Thermique Moteur poids lourds",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|named|goodwill de l ugt iranienne",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "goodwill de l'UGT iranienne",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO010426_20090213",
+   "group_key": "tech|named|titre detenus par le groupe valeo",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "titres détenus par le groupe Valeo",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "org|@issuer",
+   "decision": "SAME",
+   "rule": "issuer_anchor",
+   "low_confidence": false,
+   "entity_name": "VALEO",
+   "is_issuer": true
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "org|named|prestataire de services d investissements",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Prestataire de Services d'Investissements",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "org|named|ssemblee generale mixte des actionnaires",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "ssemblée Générale Mixte des actionnaires",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "org|named|thierry lacorre",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "Thierry Lacorre",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "tech|generic|centre de recherche et developpement",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "centres de Recherche et Développement",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "tech|generic|composant",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "composants",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "tech|generic|module",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "modules",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "tech|generic|platesforme de distribution",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "platesformes de distribution",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "tech|generic|site de production",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "sites de production",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "tech|generic|systeme integre",
+   "decision": "DIFFERENT",
+   "rule": "generic_new",
+   "low_confidence": false,
+   "entity_name": "systèmes intégrés",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "tech|named|act ion vale",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "act ions Vale",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "tech|named|attribution d action aux salarie",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "attribution d'actions aux salariés",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "tech|named|plan d epargne entreprise",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "plan d'épargne entreprise",
+   "is_issuer": false
+  },
+  {
+   "doc_id": "FCECO017664_20100913",
+   "group_key": "tech|named|plan d option d achat d action",
+   "decision": "DIFFERENT",
+   "rule": "no_candidate",
+   "low_confidence": false,
+   "entity_name": "plan d'options d'achat d'actions",
+   "is_issuer": false
+  }
+ ]
+}

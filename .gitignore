@@ -1,0 +1,32 @@
+# ---- secrets: never commit. The real file is Agentic_Code_EE/.authentications/.env, outside the repository.
+.authentications/
+.env
+.env.*
+!.authentications_mock/.env
+
+# ---- Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- OS, editors, personal tool settings
+.DS_Store
+.idea/
+.vscode/
+.claude/
+.mcp.json
+*.log
+*.pid
+
+# ---- run artefacts
+logs/
+.cache/
+
+# ---- large or third-party data: database dumps and the wave-1 snapshot (kept on disk; tests/wave_invariant.py reads it)
+*.dump
+results/waves/w0/pg/
+results/waves/w0/wave1_snapshot.json.gz

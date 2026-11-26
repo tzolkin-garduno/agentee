@@ -1,0 +1,105 @@
+{
+ "profile": "qwen_test",
+ "dry_run": false,
+ "max_hops_setting": "half_diameter",
+ "diameter": 7,
+ "largest_piece": 99,
+ "max_hops": 4,
+ "nodes": 272,
+ "edges": 278,
+ "anchors": 239,
+ "kept": 248,
+ "pruned": 24,
+ "edges_skipped": 23,
+ "pruned_by_reason": {
+  "no_anchor": 24
+ },
+ "kept_by_distance": {
+  "0": 239,
+  "1": 2,
+  "2": 7
+ },
+ "pruned_too_far_by_distance": {},
+ "examples": {
+  "anchors": [
+   "ATOS ORIGIN (org)",
+   "VALEO (org)",
+   "ERAMET (org)",
+   "ARKEMA (org)",
+   "COMPAGNIE PLASTIC OMNIUM SE (org)",
+   "MANITOU BF (org)",
+   "SCHNEIDER ELECTRIC SE (org)",
+   "FORVIA (org)",
+   "RENAULT (org)",
+   "BOLLORE (org)",
+   "EIFFAGE (org)",
+   "PEUGEOT S.A. (org)",
+   "SAFT GROUPE S.A. (org)",
+   "groupe indonésien Antam (org)",
+   "Patrick BUFFET (org)"
+  ],
+  "kept_through_hops": [
+   [
+    "produits GAUSSIN MTO (tech)",
+    2
+   ],
+   [
+    "automoteur FULL ELEC de 25 tonnes (tech)",
+    2
+   ],
+   [
+    "POWERPACK FULL ELEC (tech)",
+    2
+   ],
+   [
+    "tests statiques et dynamiques (tech)",
+    2
+   ],
+   [
+    "activité MTO (Make to order) (tech)",
+    2
+   ],
+   [
+    "véhicules portuaires ATT (tech)",
+    2
+   ],
+   [
+    "modules de la gamme ATT (tech)",
+    2
+   ],
+   [
+    "GAUSSIN S.A. (org)",
+    1
+   ],
+   [
+    "batteries TOYOTA (tech)",
+    1
+   ]
+  ],
+  "pruned_no_anchor": [
+   "DELTA PLUS GROUP (org)",
+   "SAFTI GROUPE (org)",
+   "SES (org)",
+   "Softwire Digital Solutions (org)",
+   "Universal Service Provision Fund (org)",
+   "Elvex (org)",
+   "Nigerian Government (org)",
+   "satellite communications services (tech)",
+   "Equipements de Protection Individuelle (EPI) (tech)",
+   "solutions (tech)",
+   "Information Technology and Capacity Building Services (tech)",
+   "produits de protection de la tête (tech)",
+   "framework (tech)",
+   "Information framework (tech)",
+   "skill transfer and capacity building programmes (tech)"
+  ],
+  "pruned_too_far": []
+ },
+ "prune_run_id": 3,
+ "engine": {
+  "engine": "neo4j",
+  "nodes": 248,
+  "edges": 255,
+  "memberships": 248
+ }
+}

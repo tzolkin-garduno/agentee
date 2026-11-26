@@ -1,0 +1,1843 @@
+{
+ "note": "qwen_test verdicts of the v0.1 per-relation verifier on the v0.2 extraction (build step 4 run), reference for build step 5",
+ "calls": {
+  "n": 232,
+  "sec": "513",
+  "o": "185",
+  "i": "864"
+ },
+ "verdicts": [
+  {
+   "relation_id": "FCCNS014633_20081023:0001:r10",
+   "verdict": "ACCEPT",
+   "rationale": "The text describes a productive alignment where Renault provides manufacturing and commercialization rights to AvtoVAZ, constituting a documented supply/coordination relationship between the two firms.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS014633_20081023:0001",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0001:r2",
+   "verdict": "ACCEPT",
+   "rationale": "The text identifies Renault as the issuer and discusses its product offensive and sales, explicitly mentioning the success of the Logan MCV as part of its portfolio, which implies Renault controls this product as its own offering.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0001:r3",
+   "verdict": "ACCEPT",
+   "rationale": "The text states Renault invoices AvtoVAZ for the commercialization of 'certain organes' (parts/components), which constitutes a selling relation. Since Renault is the firm commercializing these components, it controls them according to the ontology definition of 'controls' covering selling and res.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0001:r4",
+   "verdict": "ACCEPT",
+   "rationale": "The text states Renault invoices AvtoVAZ for manufacturing and commercialization rights of a model, which constitutes selling and deploying these rights. Under the ontology, a firm controls its own offering, including rights it sells.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0001:r9",
+   "verdict": "REJECT",
+   "rationale": "The quote mentions RCI Banque's contribution to the financial environment but does not explicitly state that RCI Banque performs, directs, or controls the specific task 'Financement des ventes'. The text only reports financial results, not the productive control relation.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0003:r1",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states Renault is launching the Laguna Coupé, which constitutes a productive relation where the firm controls its own offering (Product). This satisfies the controls relation between the OrganizationalPrimitive (Renault) and the TechnicalPrimitive (Laguna Coupé).",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0003",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0003:r10",
+   "verdict": "ACCEPT",
+   "rationale": "The text states Renault is pursuing mass commercialization of the zero-emission vehicle, which constitutes a productive relation (selling/distributing) where the firm controls the product.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0003",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0003:r11",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states the project is 'with Bajaj', indicating a productive alignment for joint development, which satisfies the coordinatesWith relation between the two firms.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS014633_20081023:0003",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0003:r2",
+   "verdict": "ACCEPT",
+   "rationale": "The text states Renault is launching the Kangoo Be Bop, which constitutes a productive relation where the firm controls its own product offering.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0003",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0003:r3",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that Renault is launching the 'Nouvelle Mégane' as part of its product offensive, confirming that the firm controls this product under its brand.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0003",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0003:r4",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that the Renault group is launching the 'nouvelle Renault Symbol', establishing a direct productive relation where the firm controls its own product offering.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0003",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0003:r5",
+   "verdict": "ACCEPT",
+   "rationale": "The text identifies Clio III as a model launched by Renault ('lancés depuis Clio III'), and since Renault is a Firm, it controls its own product offering.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0003",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0003:r6",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly lists 'Nouvelle Twingo' as a model launched by the group Renault, establishing that Renault controls this product.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0003",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0003:r7",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly lists 'Nouvelle Laguna' as a model launched by the group Renault, establishing that Renault controls this product.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0003",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0003:r8",
+   "verdict": "ACCEPT",
+   "rationale": "The text states that 'Nouvelle Kangoo' is among the latest models launched by the group, establishing that Renault controls this product as its own offering.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0003",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014633_20081023:0003:r9",
+   "verdict": "REJECT",
+   "rationale": "The text describes a joint project with Bajaj, which implies coordination rather than Renault solely controlling the product. The ontology requires explicit evidence of control (making, developing, selling) by the subject, and joint development with a named partner suggests a shared effort, not sole",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014633_20081023:0003",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0001:r4",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly links Eramet Manganèse to the 'recycling activity' by reporting its turnover, indicating the firm operates and controls this productive task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014712_20081029:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0001:r5",
+   "verdict": "REJECT",
+   "rationale": "The object 'chimie du manganèse' is a generic description of an activity field rather than a specific, identifiable technical primitive (Task, Asset, Component, or Product) as required by the ontology. The text only mentions its turnover, not a specific productive operation or item controlled.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014712_20081029:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0002:r10",
+   "verdict": "REJECT",
+   "rationale": "The quote only states that specific markets drove Aubert & Duval's activity; it does not describe any productive alignment, supply, or joint development between Eramet Nickel and Aubert & Duval, which is required for the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS014712_20081029:0002",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0002:r3",
+   "verdict": "ACCEPT",
+   "rationale": "The text states that the reconstruction of an electric furnace at Doniambo was completed, and Eramet Nickel is the firm operating the Doniambo facility, establishing that Eramet Nickel controls this reconstruction task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014712_20081029:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0002:r4",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that Eramet Nickel reconstructed an electric furnace at its Doniambo site, indicating ownership and operational control of this asset.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014712_20081029:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0002:r5",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that Eramet Nickel's metallurgical nickel production reached 11,409 tonnes, confirming the firm controls this productive task as its own offering.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014712_20081029:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0002:r6",
+   "verdict": "REJECT",
+   "rationale": "The quote states that gas turbine markets drove the activity of Aubert & Duval (a subsidiary of Eramet Alliages), implying they supply materials to this sector, but it does not state that Eramet Alliages controls the manufacturing or production of the gas turbines themselves. The relation 'controls'",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014712_20081029:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0002:r7",
+   "verdict": "REJECT",
+   "rationale": "The quote mentions the nuclear market as a driver of activity for Aubert & Duval (a subsidiary of Eramet Alliages), but it does not state that Eramet Alliages controls the 'nucléaire' product. The text describes a market influence, not a direct productive relation of control over the generic term 'n",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014712_20081029:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0002:r8",
+   "verdict": "REJECT",
+   "rationale": "The quote mentions demand for 'aciers d'outillage' but does not state that Eramet Alliages controls, makes, or sells this product; mere co-mention in a market context is insufficient for the controls relation.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014712_20081029:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0002:r9",
+   "verdict": "REJECT",
+   "rationale": "The quote mentions demand for 'aciers rapides' but does not explicitly state that Eramet Alliages controls, manufactures, or sells this product; it only describes market conditions affecting demand.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014712_20081029:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0003:r10",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states ERAMET will conduct a feasibility study with Otjozondu Holdings, indicating a productive alignment for developing a manganese deposit, which satisfies the coordinatesWith relation between two firms.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS014712_20081029:0003",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0003:r11",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that ERAMET will conduct a feasibility study with Oreport to develop a manganese deposit, which constitutes a documented productive alignment and joint activity between the two firms.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS014712_20081029:0003",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0003:r9",
+   "verdict": "ACCEPT",
+   "rationale": "The text describes the operational integration of Tinfos into the ERAMET group following an acquisition, establishing a productive alignment between the two firms.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS014712_20081029:0003",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0004:r1",
+   "verdict": "REJECT",
+   "rationale": "The quote only discusses market prices for high-grade manganese ore without stating that Eramet controls, produces, or sells this specific generic product. The text mentions Eramet Manganèse adapting its production, but does not explicitly link the firm to controlling the generic product 'minerai de",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014712_20081029:0004",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0004:r10",
+   "verdict": "REJECT",
+   "rationale": "The quote only mentions that a Boeing strike affects Aubert & Duval's activity as a supplier, but it does not explicitly state that Aubert & Duval supplies Boeing or that there is a productive alignment between them. Mere co-mention of a supplier relationship without explicit evidence of a supply or",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS014712_20081029:0004",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0004:r11",
+   "verdict": "REJECT",
+   "rationale": "The text only co-mentions Aubert & Duval and Erasteel as being affected by market conditions; it does not describe any productive alignment, supply relationship, or joint activity between them.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS014712_20081029:0004",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS014712_20081029:0004:r2",
+   "verdict": "REJECT",
+   "rationale": "The quote only mentions manganese alloys in the context of spot prices and market conditions; it does not state or describe that Eramet controls, manufactures, or sells these alloys. Mere co-mention of a product and a firm in a market context does not establish a 'controls' relation.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS014712_20081029:0004",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS017325_20090219:0005:r1",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that ERAMET engaged a partnership with Groupe Bolloré for the extraction and transformation of lithium, which is a documented productive alignment between two firms.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS017325_20090219:0005",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS017325_20090219:0005:r10",
+   "verdict": "REJECT",
+   "rationale": "The quote describes Weda Bay as a deposit and its resources but does not explicitly state that ERAMET controls it; the control relation is inferred from the subsidiary ownership mentioned in the passage, not the quote itself.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS017325_20090219:0005",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS017325_20090219:0005:r11",
+   "verdict": "REJECT",
+   "rationale": "The quote states that studies will continue with Mitsubishi's support but does not explicitly state that ERAMET controls these studies; it only mentions a partnership and continuation, lacking the specific productive relation of control by ERAMET.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS017325_20090219:0005",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS017325_20090219:0005:r13",
+   "verdict": "ACCEPT",
+   "rationale": "The quote explicitly states that the studies for the Weda Bay project will continue with the support of Mitsubishi Corporation in full agreement with Antam, establishing Antam's productive relation (control) over the task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS017325_20090219:0005",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS017325_20090219:0005:r4",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that ERAMET and Mitsubishi Corporation announced a partnership for the development of the Weda Bay nickel deposit, which constitutes a productive alignment between two firms.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS017325_20090219:0005",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS017325_20090219:0005:r7",
+   "verdict": "ACCEPT",
+   "rationale": "The text describes a partnership for the Weda Bay nickel project where ERAMET and Antam are joint holders of the operating company, indicating a productive alignment and joint development activity.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS017325_20090219:0005",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS017325_20090219:0005:r8",
+   "verdict": "ACCEPT",
+   "rationale": "The text describes a joint partnership where Mitsubishi Corporation and Antam are aligned in the development of the Weda Bay Nickel project, with Mitsubishi acquiring a stake alongside Antam, satisfying the criteria for a productive alignment relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS017325_20090219:0005",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS017325_20090219:0005:r9",
+   "verdict": "REJECT",
+   "rationale": "The quote only records Patrick Buffet's statement about the partnership's importance for the project; it does not state or describe that Buffet personally controls the project, which is a relation requiring an identifiable productive relation to the task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS017325_20090219:0005",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r1",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that Renault and Nissan have formed an alliance and are strengthening their cooperation, which constitutes a productive alignment between two firms as defined by the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r10",
+   "verdict": "REJECT",
+   "rationale": "The quote describes cooperation between Renault and Nissan regarding advanced technologies, which supports a coordinatesWith relation between the two firms, but it does not state that Nissan controls the technologies as a technical primitive. The proposed relation incorrectly assigns control of a 'f",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r11",
+   "verdict": "REJECT",
+   "rationale": "The quote describes 'standardization of production methods' as a joint achievement of the Renault-Nissan Alliance, not a unilateral control by Nissan. The relation 'controls' requires a single actor to have a productive relation to the object, which is not supported by the text.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r12",
+   "verdict": "REJECT",
+   "rationale": "The quote describes a joint achievement ('extension of product ranges') of the Renault-Nissan alliance, not a specific productive control relation where Nissan alone controls the generic term 'gammes de produits'. The text does not state that Nissan makes, develops, or sells these product ranges as ",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r14",
+   "verdict": "REJECT",
+   "rationale": "The text mentions shared platforms and mechanical organs as joint achievements but does not describe a functional dependence or complementary productive roles between them, which is required for hasComplementarityWith.",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r15",
+   "verdict": "REJECT",
+   "rationale": "The text lists 'plates-formes' and 'technologies avancées' as separate achievements of cooperation but does not describe a functional dependence or joint productive role between them, which is required for hasComplementarityWith.",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r16",
+   "verdict": "REJECT",
+   "rationale": "The quote lists 'plates-formes' and 'méthodes de production' as distinct achievements of the alliance rather than describing a functional dependence where one enables the other. The text does not state that platforms and production methods have jointly necessary or mutually enabling productive roles",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r17",
+   "verdict": "REJECT",
+   "rationale": "The text lists 'plates-formes' and 'gammes de produits' as separate achievements of the alliance, not as technically complementary primitives with a functional dependence. The relation requires evidence of joint productive function, which is absent.",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r18",
+   "verdict": "REJECT",
+   "rationale": "The text lists 'shared mechanical parts' and 'cooperation on advanced technologies' as distinct achievements of the alliance, not as technically complementary primitives with a functional dependence. The relation requires evidence of joint productive function, which is absent.",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r19",
+   "verdict": "REJECT",
+   "rationale": "The text lists 'shared mechanical components' and 'standardization of production methods' as separate achievements of the alliance, but does not describe a functional dependence or joint productive function where one enables the other, which is required for complementarity.",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r2",
+   "verdict": "REJECT",
+   "rationale": "The quote describes a shared outcome of cooperation ('plates-formes... partagés') between Renault and Nissan, but it does not explicitly state that Renault alone controls, makes, or develops these platforms. The text attributes the platforms to the joint alliance achievements, not to Renault's sole,",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r20",
+   "verdict": "REJECT",
+   "rationale": "The text lists 'shared mechanical components' and 'extension of product ranges' as distinct achievements of the alliance, not as technical primitives with a functional dependence or jointly necessary productive relationship. There is no evidence that the components enable the product ranges in a way",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r21",
+   "verdict": "REJECT",
+   "rationale": "The text lists 'cooperation on advanced technologies' and 'standardization of production methods' as separate achievements of the alliance, but does not describe a functional dependence or joint productive function where one enables the other, which is required for the hasComplementarityWith",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r22",
+   "verdict": "REJECT",
+   "rationale": "The quote lists 'cooperation on advanced technologies' and 'extension of product ranges' as separate achievements of the alliance, not as technically complementary primitives with a functional dependence. The text does not describe how one enables the other in a productive process.",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r23",
+   "verdict": "REJECT",
+   "rationale": "The text lists 'standardization of production methods' and 'extension of product ranges' as separate achievements of the alliance, but does not describe a functional dependence or joint productive function where one enables the other, which is required for hasComplementarityWith.",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r3",
+   "verdict": "REJECT",
+   "rationale": "The text describes 'shared' mechanical components between Renault and Nissan, indicating a joint effort or coordination (coordinatesWith) rather than Renault unilaterally controlling the components. The 'controls' relation requires a direct productive relation by a single actor, which is not stated.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r4",
+   "verdict": "REJECT",
+   "rationale": "The quote describes 'cooperation on advanced technologies' between Renault and Nissan, which indicates a collaborative relationship (coordinatesWith) rather than Renault unilaterally controlling the technologies. The 'controls' relation requires evidence of making, developing, or owning the specific",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r5",
+   "verdict": "REJECT",
+   "rationale": "The quote describes 'standardization of production methods' as a joint achievement of the Alliance, not as an asset controlled by Renault alone. The text does not state that Renault controls 'production methods' as a technical primitive; it only mentions standardization as a cooperative outcome.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r6",
+   "verdict": "REJECT",
+   "rationale": "The quote describes 'extension of product ranges' as a collaborative achievement of the alliance, not as a specific productive relation where Renault controls the generic term 'gammes de produits'. The text does not establish that Renault makes, develops, or directs these product ranges as a direct,",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r8",
+   "verdict": "REJECT",
+   "rationale": "The quote describes 'shared' platforms as a result of cooperation between Renault and Nissan, indicating a joint effort or coordination (coordinatesWith) rather than Nissan unilaterally controlling the platforms. The 'controls' relation requires a single actor to have a productive relation to the 's",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0000:r9",
+   "verdict": "REJECT",
+   "rationale": "The text describes 'shared' mechanical components between Renault and Nissan, indicating a joint effort or coordination (coordinatesWith), not that Nissan alone controls them. The 'controls' relation requires a single actor to have a productive relation to the item, which is not supported by the 'sh",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r10",
+   "verdict": "REJECT",
+   "rationale": "The quote describes a joint development ('créer en commun') of engine families between Renault and Nissan. While this implies both firms control the item, the proposed relation 'controls' from Renault to 'familles de moteurs' is technically valid under the 'joint development' rule where each actor's",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r11",
+   "verdict": "ACCEPT",
+   "rationale": "The text states that Nissan and Renault will jointly create families of engines ('créer en commun des familles de moteurs'). Under the ontology's rule for joint development, when the jointly developed item is named, each developer controls it; thus, Nissan controls these engine families.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r15",
+   "verdict": "ACCEPT",
+   "rationale": "The text states that Renault realizes synergies through the 'use' of common platforms, which satisfies the 'controls' relation definition (using, operating). The platforms are technical primitives (Components) and Renault is the controlling OrganizationalPrimitive.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r16",
+   "verdict": "REJECT",
+   "rationale": "The quote attributes the use of common platforms to 'the partners of the Alliance' collectively, not specifically to Nissan as an individual actor. The text does not explicitly state that Nissan controls or uses these platforms, only that the Alliance partners do so.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r2",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly identifies Renault and Nissan as partners within the Alliance and describes their shared production sites and joint development activities, establishing a productive alignment that satisfies the coordinatesWith relation between two organizations.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r21",
+   "verdict": "REJECT",
+   "rationale": "The quote mentions that a central air conditioning component is used on 24 body styles, but it does not explicitly state that Renault controls this specific component. The text only describes the use of interchangeable components for synergy, not Renault's specific control over this particular part.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r22",
+   "verdict": "REJECT",
+   "rationale": "The quote mentions the use of interchangeable components on Renault and Nissan vehicles but does not explicitly state that Nissan controls the specific central air conditioning component; it only describes a shared usage scenario without attributing control to Nissan.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r23",
+   "verdict": "REJECT",
+   "rationale": "The quote describes 'common purchases' of braking systems by the Alliance, which is a commercial procurement activity, not a direct productive control relation where Renault makes, develops, or owns the systems. The text does not establish that Renault controls the braking systems as a technical.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r24",
+   "verdict": "REJECT",
+   "rationale": "The quote describes a joint purchasing optimization between the Alliance partners, not a productive relation where Nissan controls the braking systems. The text does not state that Nissan manufactures, develops, or owns the braking systems, which is required for the 'controls' relation.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r25",
+   "verdict": "ACCEPT",
+   "rationale": "The text states that RNPO (Renault's purchasing organization) manages the purchase of 'pièces' (parts), which constitutes a productive relation of buying and thus control over these components by the firm.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r26",
+   "verdict": "REJECT",
+   "rationale": "The quote attributes the management of purchasing 'pièces' to RNPO (Renault-Nissan Purchasing Organization), not directly to Nissan as an actor. The text does not explicitly state that Nissan controls the parts; it describes the function of the joint purchasing organization. Additionally, 'pièces' (",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r27",
+   "verdict": "ACCEPT",
+   "rationale": "The quote explicitly states that RNPO (a Renault entity) manages the purchase of 'matières premières' (raw materials), which constitutes a productive relation of buying/using, satisfying the 'controls' relation between the firm and the technical primitive.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r28",
+   "verdict": "REJECT",
+   "rationale": "The quote states that RNPO manages the purchase of raw materials, not that Nissan controls them. The text does not establish a direct 'controls' relation between the firm Nissan and the generic technical term 'matières premières'.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r29",
+   "verdict": "REJECT",
+   "rationale": "The quote describes a commercial purchasing activity ('achat des services') rather than a specific technical primitive. The ontology excludes sales activities and bare verbs as entities, and 'services' here is a generic commercial category, not a defined Product, Component, Asset, or Task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r3",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly identifies Renault and Nissan as partners within the Alliance and describes their shared production sites and joint development activities, establishing a productive alignment that satisfies the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r30",
+   "verdict": "REJECT",
+   "rationale": "The quote attributes the management of service purchases to RNPO, not explicitly to Nissan as the controlling actor. Additionally, the text does not establish that Nissan controls the services as a technical primitive, only that the purchasing organization manages the acquisition.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r33",
+   "verdict": "REJECT",
+   "rationale": "The text describes a shared arrangement ('partage') of CKD centers between Alliance partners to generate synergies, not Renault's unilateral control. The relation 'controls' requires an identifiable productive relation (making, owning, operating) by the actor, which is not stated here.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r34",
+   "verdict": "REJECT",
+   "rationale": "The quote describes a shared arrangement ('partage') of CKD centers between Alliance partners, not that Nissan controls them. The text does not state that Nissan makes, operates, owns, or directs these centers, which is required for the 'controls' relation.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r35",
+   "verdict": "REJECT",
+   "rationale": "The term 'flux logistiques' (logistics flows) describes a process or activity rather than a specific, identifiable Asset, Component, Task, or Product. The ontology excludes generic activities and processes from being Technical Primitives, and the quote does not link Renault to a concrete technical '",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r36",
+   "verdict": "REJECT",
+   "rationale": "The quote attributes the standardization of 'flux logistiques' to the Alliance partners collectively, not specifically to Nissan as a controlling actor. Furthermore, 'flux logistiques' (logistics flows) is a generic process or activity, not a specific technical primitive (Asset, Task, Component, or)",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r39",
+   "verdict": "REJECT",
+   "rationale": "The text describes 'logistique' as a domain where synergies and cost savings will be achieved through shared centers and standardized flows, but it does not explicitly state that Renault controls the specific task of logistics as a productive operation. The mention is a co-mention of a domain and a ",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r4",
+   "verdict": "REJECT",
+   "rationale": "The quote states RNPO manages purchases for the 'Alliance' (a collective), but does not explicitly describe a productive alignment or coordination relation between the specific actor Renault and the specific actor RNPO as required by the ontology.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r40",
+   "verdict": "REJECT",
+   "rationale": "The text describes a shared synergy and coordination between Renault and Nissan regarding logistics, not a specific control relation where Nissan alone controls the task of logistics. The quote mentions 'fabrication et la logistique' as a joint area for synergies, which does not support the specific",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r41",
+   "verdict": "REJECT",
+   "rationale": "The quote attributes the action of sharing production sites to 'Les partenaires de l'Alliance' (the partners), not solely to Renault. The relation incorrectly assigns this joint action to a single actor, and the text does not state that Renault alone controls this specific task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r42",
+   "verdict": "REJECT",
+   "rationale": "The quote states that 'Les partenaires de l'Alliance' (the partners of the Alliance, i.e., Renault and Nissan) will 'partager des sites de production' (share production sites). The proposed relation attributes this action solely to 'Nissan' controlling the task 'artager des sites de productio' (a ty",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r43",
+   "verdict": "REJECT",
+   "rationale": "The quote describes a shared arrangement ('share production sites') and optimization of capacities between Alliance partners, not a specific productive control relation where Renault alone controls the generic task 'production'. The text lacks evidence that Renault performs, directs, or owns the ''.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r44",
+   "verdict": "REJECT",
+   "rationale": "The quote describes a shared arrangement between Alliance partners to use production sites and optimize capacities, but it does not explicitly state that Nissan controls the generic task of 'production'. The text describes a joint sharing of resources rather than a specific control relation by one '",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r45",
+   "verdict": "REJECT",
+   "rationale": "The text describes a shared goal and joint effort between Alliance partners to optimize production capacities, not a specific productive control relation by Renault alone over this task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r46",
+   "verdict": "REJECT",
+   "rationale": "The object 'optimiser les capacités de production' is a generic strategic goal or plan, which is explicitly excluded from the ontology as a non-technical term. The relation requires a specific technical primitive.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r47",
+   "verdict": "REJECT",
+   "rationale": "The quote describes standardization as a means to generate savings within a cooperative context, not as a task explicitly controlled by Renault. The text does not state that Renault performs, directs, or manages the standardization task itself.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r48",
+   "verdict": "REJECT",
+   "rationale": "The quote states that savings will be generated 'through' the standardization of logistics flows, but it does not explicitly state that Nissan controls, performs, or directs this specific task. The text attributes the action to the 'partners of the Alliance' collectively, not specifically to Nissan.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r49",
+   "verdict": "REJECT",
+   "rationale": "The object 'collaboration' is a generic activity or goal, not a technical primitive (Task, Asset, Component, or Product) as required by the ontology. The relation cannot link an actor to a non-technical term.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r5",
+   "verdict": "REJECT",
+   "rationale": "The quote describes the Renault-Nissan Purchasing Organization (RNPO) managing purchases for the Alliance, but it does not explicitly state a direct coordination relation between the firm 'Nissan' and the organization 'Renault-Nissan Purchasing Organization' as distinct entities in the context of a ",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r50",
+   "verdict": "REJECT",
+   "rationale": "The object 'collaboration' is a generic term describing a relationship or activity, not a specific technical primitive (Task, Asset, Component, or Product) as defined by the ontology. The relation 'controls' requires a technical primitive as the object.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r51",
+   "verdict": "ACCEPT",
+   "rationale": "The quote states Renault and Nissan will 'create in common' families of engines, indicating joint development. Under the ontology, when actors jointly develop a named technical primitive, each controls it; thus Renault controls the task of creating these engine families.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r52",
+   "verdict": "ACCEPT",
+   "rationale": "The quote explicitly states that Nissan and Renault will 'create in common' families of engines, which constitutes a joint development task. Under the ontology rules for joint development, each actor controls the jointly developed item, so Nissan controls the task of creating these engine families.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r53",
+   "verdict": "REJECT",
+   "rationale": "The quote mentions 'développement' only as a category of cost savings resulting from collaboration, not as a specific task controlled by Renault. The text does not describe Renault performing or directing the development task itself, but rather a joint effort to create engine families.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r54",
+   "verdict": "ACCEPT",
+   "rationale": "The text states that Nissan and Renault will 'create in common' families of engines, which constitutes joint development. Under the ontology, when actors jointly develop a named technical primitive (engine families), each actor controls it. Therefore, Nissan controls the development task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r55",
+   "verdict": "REJECT",
+   "rationale": "The term 'achats' (purchases) in the text refers to a category of cost savings or a commercial activity domain, not a specific, identifiable productive operation (Task) that Renault controls. The ontology excludes generic commercial activities and goals from being TechnicalPrimitives.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r56",
+   "verdict": "REJECT",
+   "rationale": "The text describes a joint goal to achieve savings in 'achats' (purchases) through collaboration, but it does not state that Nissan controls the task of 'achats' as a specific productive operation; the relation is a co-mention of a generic goal rather than a direct control relation.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r57",
+   "verdict": "REJECT",
+   "rationale": "The object 'coûts de fabrication' (manufacturing costs) is a financial metric, which is explicitly excluded from the ontology as a non-technical term. The relation 'controls' requires a TechnicalPrimitive as the object.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r58",
+   "verdict": "REJECT",
+   "rationale": "The object 'coûts de fabrication' (manufacturing costs) is a financial metric, which is explicitly excluded from the ontology as a non-technical term. The relation 'controls' requires a TechnicalPrimitive as the object.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r60",
+   "verdict": "ACCEPT",
+   "rationale": "The quote states that Renault's engineering contribution will realize synergies 'through the use of common platforms', establishing a productive relation where the firm controls the task of using these platforms.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r61",
+   "verdict": "ACCEPT",
+   "rationale": "The quote explicitly links Nissan to the 'utilisation de plates-formes communes' as the means to realize synergies, satisfying the 'controls' relation where an actor directs or performs a task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r65",
+   "verdict": "ACCEPT",
+   "rationale": "The quote explicitly states that the Renault-Nissan Purchasing Organization (an Organization) 'gère' (manages) the 'achat des services' (purchase of services), which is a Task. This satisfies the controls relation where an actor directs a productive operation.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r66",
+   "verdict": "ACCEPT",
+   "rationale": "The passage states that the Renault-Nissan Purchasing Organization (RNPO) manages the Alliance's purchases and explicitly cites 'optimisation des achats communs' as an example of synergies it manages, establishing a clear productive control relation.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r67",
+   "verdict": "REJECT",
+   "rationale": "The phrase 'accroissement des approvisionnements' describes a strategic goal or a result of purchasing management (synergy), not a specific, identifiable productive operation (Task) that the organization performs. The ontology excludes goals, strategies, and plans as technical primitives.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r68",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly links 'common platforms' and 'interchangeable components' as jointly enabling the realization of engineering synergies, satisfying the requirement for distinct technical primitives with mutually enabling functions.",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0001:r69",
+   "verdict": "REJECT",
+   "rationale": "The quote mentions that interchangeable components generate savings and gives an example of a central air conditioning component used on platforms, but it does not describe a functional dependence or jointly necessary productive relationship between the 'common platform' and the 'central component'.",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0001",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r10",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that the two companies (Renault and the other entity, identified as Nissan in the passage) will pool their efforts in specific technology domains, which constitutes a productive alignment and coordination between two organizational primitives.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r11",
+   "verdict": "ACCEPT",
+   "rationale": "The quote describes a joint commitment by the two partners to converge on a common platform, which constitutes a productive alignment and joint development effort between Renault and Nissan, satisfying the criteria for coordinatesWith.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r12",
+   "verdict": "REJECT",
+   "rationale": "The subject 'Les deux partenaires' is a generic reference to the alliance of Renault and Nissan, not an identifiable organizational primitive distinct from the named firms. The relation relies on a co-mention rather than a specific productive alignment between two distinct, identifiable actors as an",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r15",
+   "verdict": "REJECT",
+   "rationale": "The text describes a plan to use a common platform to build vehicles, which implies a part-of or production relationship rather than a functional complementarity between two distinct technical primitives. The ontology requires distinct primitives with mutually enabling functions, not a generic 'use'",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r19",
+   "verdict": "ACCEPT",
+   "rationale": "The quote explicitly states that 'les deux partenaires' (the two partners) will consolidate their data network infrastructure, establishing a direct productive relation where the actors control the asset.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r2",
+   "verdict": "REJECT",
+   "rationale": "The quote mentions a supplier network involving Renault and Samsung, but the passage does not describe a specific productive alignment, joint development, or documented purchase/supply relationship between Renault and Samsung that would constitute 'coordination' under the ontology. The text focuses,",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r22",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that the Alliance formed a dedicated team composed of collaborators from both Nissan and Renault to strengthen synergies, which constitutes a documented productive alignment between the two firms.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r23",
+   "verdict": "REJECT",
+   "rationale": "The subject 'une petite équipe dédiée' is a group of individuals (collaborators) from Nissan and Renault, not an identifiable OrganizationalPrimitive with independent agency; the text states the Alliance constituted the team, not that the team coordinates with Renault.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r24",
+   "verdict": "ACCEPT",
+   "rationale": "The quote states the dedicated team will 'concentrate on' (se concentrera sur) the domain of 'les achats' (purchasing), which constitutes directing or performing the Task. This satisfies the 'controls' relation where an OrganizationalPrimitive directs a Task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r25",
+   "verdict": "ACCEPT",
+   "rationale": "The quote states the dedicated team 'se concentrera sur' (will focus on) 'le sourcing mondial', which implies directing or performing this Task, satisfying the 'controls' relation definition.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r27",
+   "verdict": "REJECT",
+   "rationale": "The text only lists 'mechanical parts' as a priority domain for the team's focus, not as an item the team controls, makes, or develops. Mere mention or listing of a domain does not satisfy the 'controls' relation requiring a productive link.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r29",
+   "verdict": "ACCEPT",
+   "rationale": "The text states the dedicated team will 'concentrate on' (se concentrera sur) 'la logistique mondiale', which constitutes a directive relation to the Task of global logistics, satisfying the 'controls' definition of performing or directing a task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r31",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states the dedicated team will focus on 'la recherche et les études avancées', establishing a productive relation where the organization controls the task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r32",
+   "verdict": "REJECT",
+   "rationale": "The quote states the team will 'concentrate on' zero-emission vehicles, which describes a focus area or goal rather than a specific productive relation of making, developing, or controlling the vehicles as a technical primitive. The text does not explicitly link the team to the act of producing or a",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r5",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that electric vehicles will be equipped with batteries developed jointly, establishing a functional dependence where the batteries (Component) are necessary for the vehicles (Product), satisfying the complementarity definition.",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r8",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states the Renault fuel cell vehicle 'uses' Nissan's technology, establishing a functional dependence where the technology (Component) is integrated into the vehicle (Product), satisfying the complementarity requirement.",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCCNS019934_20090529:0002:r9",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that the two companies will pool their efforts in specific technology domains, indicating a productive alignment and joint development, which satisfies the coordinatesWith relation between two organizational primitives.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS019934_20090529:0002",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS023015_20091015:0000:r10",
+   "verdict": "ACCEPT",
+   "rationale": "The text describes a documented purchase/supply arrangement where Renault buys IT services from Atos Origin to support its vehicle design and manufacturing, establishing a productive alignment between the two firms.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS023015_20091015:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS023015_20091015:0000:r4",
+   "verdict": "ACCEPT",
+   "rationale": "The quote explicitly states 'our IT systems', indicating Renault (the OrganizationalPrimitive) owns and controls the IT systems (the TechnicalPrimitive), and the context of the partnership confirms Renault's productive direction over these systems.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS023015_20091015:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS028820_20100713:0000:r1",
+   "verdict": "ACCEPT",
+   "rationale": "The text describes a formal shareholder pact renewal between STCPI and ERAMET for the SLN, establishing a clear productive alignment and joint governance, which satisfies the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS028820_20100713:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS028820_20100713:0000:r2",
+   "verdict": "REJECT",
+   "rationale": "The quote only co-mentions STCPI, ERAMET, and NISSHIN STEEL as shareholders; it does not describe a productive alignment, joint development, or supply relationship between STCPI and NISSHIN STEEL required for the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS028820_20100713:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS028820_20100713:0000:r3",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that the shareholder pact 'associates' the Provinces of New Caledonia with the governance and strategic directions of SLN through the STCPI, establishing a productive alignment between the two organizational primitives.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS028820_20100713:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS028820_20100713:0000:r4",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states the shareholder pact 'associates' the Provinces of New Caledonia to the governance and strategic directions of SLN, a productive entity, through STCPI's representation. This describes a productive alignment and shared governance over a company involved in nickel production",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS028820_20100713:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS028820_20100713:0000:r5",
+   "verdict": "REJECT",
+   "rationale": "The text only co-mentions ERAMET and NISSHIN STEEL as shareholders in SLN; it does not describe a productive alignment, joint development, or supply relationship between them, which is required for the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS028820_20100713:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS028820_20100713:0000:r6",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that the shareholder agreement associates the Provinces de Nouvelle-Calédonie with the governance and strategic orientations of SLN, establishing a productive alignment between the two actors.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS028820_20100713:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS028820_20100713:0000:r7",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly describes a shareholder pact where STCPI holds a significant stake in SLN and participates in its governance, establishing a productive alignment between the two organizations.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS028820_20100713:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS028820_20100713:0000:r8",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly describes a shareholder pact ('pacte d'actionnaires') between ERAMET and SLN (via STCPI) that associates them in the governance and strategic orientations of SLN, satisfying the definition of coordinatesWith as a productive alignment.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS028820_20100713:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS028820_20100713:0001:r1",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly describes a 'véritable partenariat stratégique' (true strategic partnership) between the Nouvelle-Calédonie (an Institution) and the Groupe ERAMET (a Firm), which constitutes a productive alignment between two actors as defined by the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCCNS028820_20100713:0001",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCCNS028820_20100713:0001:r4",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states ERAMET is a producer of alloy metals including manganese, which constitutes a productive relation (making/producing) between the firm and the component.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS028820_20100713:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS028820_20100713:0001:r5",
+   "verdict": "ACCEPT",
+   "rationale": "The passage states ERAMET is a producer of nickel, which falls under the definition of a firm controlling its own offering (Product). The quote explicitly links the firm to the production of nickel.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS028820_20100713:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS028820_20100713:0001:r6",
+   "verdict": "ACCEPT",
+   "rationale": "The quote states ERAMET is developing in new metals including lithium, which implies the firm controls the lithium as a component of its development strategy. The text explicitly links the firm to the development of lithium, satisfying the 'controls' relation where the object is a technical (or",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS028820_20100713:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCCNS028820_20100713:0001:r7",
+   "verdict": "ACCEPT",
+   "rationale": "The text states ERAMET 'se développe' (develops) in 'recyclage', which constitutes a productive relation of developing a Task. The ontology explicitly includes 'developing' as a form of control, and 'recyclage' is a valid generic technical term for a Task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCCNS028820_20100713:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009000_20081021:0001:r10",
+   "verdict": "ACCEPT",
+   "rationale": "The text describes Valeo's contribution to Nissan's trajectory monitoring system, establishing a productive supplier-buyer alignment where Valeo's technology is integrated into Nissan's output, satisfying the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009000_20081021:0001",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009000_20081021:0001:r11",
+   "verdict": "ACCEPT",
+   "rationale": "The passage explicitly states that Valeo's system equips Citroën vehicles and details a contract with PSA Peugeot Citroën to supply over a million vehicles, establishing a documented productive supply alignment between the two firms.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009000_20081021:0001",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009000_20081021:0001:r12",
+   "verdict": "ACCEPT",
+   "rationale": "The text states Valeo's system 'equips' Mercedes-Benz vehicles, indicating a documented supplier-buyer alignment where Valeo supplies a component used in Mercedes-Benz's production, satisfying the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009000_20081021:0001",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009000_20081021:0001:r13",
+   "verdict": "ACCEPT",
+   "rationale": "The text states Valeo's StARS system equips Smart vehicles, indicating a supplier-buyer alignment where Valeo supplies a component to Smart for production, satisfying the coordination relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009000_20081021:0001",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009000_20081021:0001:r4",
+   "verdict": "ACCEPT",
+   "rationale": "The text states Valeo announced a consolidation project for its 'rear lighting product line', which constitutes a productive relation (control) over this generic Product by the Firm.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009000_20081021:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009000_20081021:0001:r6",
+   "verdict": "ACCEPT",
+   "rationale": "The quote explicitly states that Valeo announced a project for the 'consolidation of the rear lighting product line', which constitutes a productive task (industrial rationalization) that the firm is directing, satisfying the 'controls' relation.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009000_20081021:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009000_20081021:0001:r7",
+   "verdict": "ACCEPT",
+   "rationale": "The quote explicitly states that Valeo's reorganization involves a 'transfert des productions' (transfer of productions), which constitutes a productive operation (Task) directed by the firm. This fits the 'controls' relation where an OrganizationalPrimitive (Valeo) directs a Task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009000_20081021:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009000_20081021:0001:r8",
+   "verdict": "ACCEPT",
+   "rationale": "The text states Valeo and Groupe Anand created a joint venture for production, which is a documented productive alignment satisfying the coordinatesWith relation between two firms.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009000_20081021:0001",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009000_20081021:0001:r9",
+   "verdict": "ACCEPT",
+   "rationale": "The text describes a contract where PSA Peugeot Citroën purchases and integrates Valeo's StARS system into its vehicles, establishing a productive supplier-buyer alignment between the two firms.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009000_20081021:0001",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r10",
+   "verdict": "REJECT",
+   "rationale": "The quote describes a market trend ('marché résidentiel') rather than a productive relation where Schneider Electric controls a technical primitive. 'Marché résidentiel' is a market segment, not a Task, Asset, Component, or Product, and the text does not state that the firm controls this market as a",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r11",
+   "verdict": "REJECT",
+   "rationale": "The object 'marché du bâtiment' is a market condition or domain, not a technical primitive (Task, Asset, Component, or Product) as defined by the ontology. The quote describes the market's performance, not a productive relation where Schneider Electric controls a specific technical item.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r15",
+   "verdict": "REJECT",
+   "rationale": "The quote refers to 'division capteurs adaptés' as a business unit, not a specific task named 'i vision capteurs adaptés'. The proposed object is not a technical primitive described in the text, and the text does not link Schneider Electric to a task with that specific name.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r16",
+   "verdict": "REJECT",
+   "rationale": "The quote describes the automotive market as a market condition (a 'turn' or reversal) affecting sales, not as a productive task controlled by Schneider Electric. 'Marché de l'automobile' is a market domain, not a TechnicalPrimitive (Task, Asset, Component, or Product) within the ontology.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r17",
+   "verdict": "REJECT",
+   "rationale": "The quote mentions strikes at Boeing as a cause for Schneider Electric's poor performance, but it does not state that Schneider Electric controls the task of strikes. 'Strikes' is not a technical primitive controlled by the firm in a productive sense.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r18",
+   "verdict": "REJECT",
+   "rationale": "The object 'marché du résidentiel' is a market domain, not a TechnicalPrimitive (Task, Asset, Component, or Product) as required by the 'controls' relation definition. The ontology excludes generic commercial activities and domains from being technical primitives.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r19",
+   "verdict": "REJECT",
+   "rationale": "The quote describes the 'OEM market' as a commercial segment affected by reduced exports, not as a technical primitive (Task, Asset, Component, or Product) controlled by Schneider Electric. The relation 'controls' requires a technical primitive object, and a market is a non-technical term outside.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r2",
+   "verdict": "REJECT",
+   "rationale": "The object 'marge EBITA' is a financial metric, which is explicitly excluded from the ontology as a non-technical term. The 'controls' relation requires the object to be a technical primitive (Task, Asset, Component, or Product).",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r20",
+   "verdict": "REJECT",
+   "rationale": "The quote describes market growth in a sector, which is a generic association or performance metric, not a productive relation where the firm controls a specific Task, Asset, Component, or Product as defined by the ontology.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r21",
+   "verdict": "REJECT",
+   "rationale": "The quote describes 'demand' (a market condition/commercial activity) as a driver of growth, not a productive task controlled by Schneider Electric. 'Demand' is a non-technical term outside the ontology, and the text does not state that Schneider Electric performs or controls this demand.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r22",
+   "verdict": "REJECT",
+   "rationale": "The quote mentions demand for 'services professionnels en automatismes' but does not explicitly state that Schneider Electric controls, makes, or sells these specific services; mere mention of a market segment does not establish the controls relation.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r3",
+   "verdict": "REJECT",
+   "rationale": "The object 'mesures de réduction des coûts' is a strategic goal or plan, which the ontology explicitly excludes from the TechnicalPrimitive class. The 'controls' relation requires a technical primitive (Task, Asset, Component, or Product), not a non-technical term like a strategy.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r4",
+   "verdict": "REJECT",
+   "rationale": "The object 'programme d'entreprise' is a generic strategic plan or goal, which the ontology explicitly excludes from the TechnicalPrimitive class. The relation 'controls' requires a technical primitive as the object, not a non-technical term like a plan.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r7",
+   "verdict": "REJECT",
+   "rationale": "The phrase 'activité produits' refers to a business segment's performance trend (slowing down) rather than a specific technical Task, Asset, Component, or Product. The ontology excludes generic business activities and performance descriptions from being TechnicalPrimitives, and the text does not equ",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r8",
+   "verdict": "REJECT",
+   "rationale": "The quote describes 'demande de services' as a market dynamic (demand for services) rather than a specific productive task controlled by Schneider Electric. The text does not state that the firm performs, develops, or operates a task named 'demande de services'; it merely notes the existence of this",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0001:r9",
+   "verdict": "REJECT",
+   "rationale": "The quote describes the growth of 'Eastern European markets' as a generic economic domain, not a technical primitive controlled by Schneider Electric. The text does not state that the firm makes, operates, or directs these markets as a productive relation.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0002:r10",
+   "verdict": "REJECT",
+   "rationale": "The quote describes 'systèmes de forte puissance' as a market driver benefiting the Schneider Electric activity, but does not explicitly state that Schneider Electric controls, manufactures, or develops these specific systems. Mere mention of a product category in a market context is insufficient to",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0002:r11",
+   "verdict": "REJECT",
+   "rationale": "The quote mentions 'associated services' as part of the market dynamic driving the activity, but does not state that Schneider Electric controls, makes, or sells these specific services. The text lacks evidence of a productive relation between the firm and the services as its own offering.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0002:r12",
+   "verdict": "REJECT",
+   "rationale": "The quote mentions 'high-power systems' and 'their associated services' as drivers of the market, but it does not describe a specific functional dependence or joint productive role where one enables the other's operation. Mere co-mention or market drivers do not satisfy the strict definition of has",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCECO009027_20081022:0002",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0002:r2",
+   "verdict": "REJECT",
+   "rationale": "The object 'activité projets et solut ions' is a generic description of business activity, not a specific technical primitive (Task, Asset, Component, or Product) as required by the ontology. The text describes fluctuations in this activity but does not define it as a distinct technical entity that ",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0002:r3",
+   "verdict": "REJECT",
+   "rationale": "The quote refers to the growth of the 'Distribution Electrique' business segment (a commercial activity), not a specific technical task. The term 'Distribution Electrique' in this context is a generic business unit name, not a technical primitive (Task, Asset, Component, or Product) as defined by an",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0002:r6",
+   "verdict": "ACCEPT",
+   "rationale": "The text identifies 'Automatismes & Contrôle' as an 'activité' (activity) with organic growth, which fits the definition of a Task. Schneider Electric reports the growth of this activity, establishing that the firm controls this task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0002:r7",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly mentions 'Capteurs Adaptés' in the context of Schneider Electric's own product offering ('notre offre'), indicating the firm controls this component as part of its portfolio.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0002:r8",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that Schneider Electric's growth is driven by 'notre offre de solutions d'automation', indicating the firm controls this product offering as its own.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0002:r9",
+   "verdict": "REJECT",
+   "rationale": "The quote describes 'Energie Sécurisée' as a business activity or product line generating revenue, not as a specific operation or transformation (Task). Therefore, the object is not a TechnicalPrimitive of type Task, violating the relation signature.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0002",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0003:r1",
+   "verdict": "ACCEPT",
+   "rationale": "The text confirms a joint-venture agreement between Schneider Electric and Fuji Electric Holdings, establishing a productive alignment that satisfies the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009027_20081022:0003",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0003:r2",
+   "verdict": "ACCEPT",
+   "rationale": "The text confirms a joint-venture agreement between Schneider Electric and Fuji Electric Holdings, establishing a productive alignment that fits the coordinatesWith relation definition.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009027_20081022:0003",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0003:r23",
+   "verdict": "REJECT",
+   "rationale": "The quote states that Schneider Electric strengthens its role in renewable energy solutions via the acquisition of Xantrex, but it does not explicitly state that Xantrex controls these solutions. The text describes the acquisition's impact on Schneider Electric, not Xantrex's control over the 'sols'",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0003",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0003:r24",
+   "verdict": "REJECT",
+   "rationale": "The quote describes 'efficacité énergétique' as a market need or goal to be met, not as a specific technical task, asset, component, or product. The ontology excludes goals and strategies from the TechnicalPrimitive class, so the 'controls' relation cannot be established.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0003",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0003:r3",
+   "verdict": "ACCEPT",
+   "rationale": "The text confirms a joint-venture agreement between Schneider Electric and Fuji Electric Holdings, establishing a productive alignment between the two firms as required by the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009027_20081022:0003",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0004:r10",
+   "verdict": "REJECT",
+   "rationale": "The quote only identifies Michel Calzaroni as a press contact, which is a co-mention and does not describe a productive alignment or joint activity between the individual and the firm required for the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009027_20081022:0004",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0004:r11",
+   "verdict": "REJECT",
+   "rationale": "The quote only lists Olivier Labesse as a press contact, which is a co-mention and does not describe a productive alignment, joint development, or supply relationship required for the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009027_20081022:0004",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0004:r3",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that Schneider Electric will deploy a specific program ('programme de rationalisation des fonctions support') to generate savings, establishing a direct productive control relation between the firm and this task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009027_20081022:0004",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0004:r8",
+   "verdict": "REJECT",
+   "rationale": "The quote merely identifies Carina Ho as a contact for financial communications, which is a co-mention or role assignment, not a productive alignment or coordination relation between two economic actors as defined by the ontology.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009027_20081022:0004",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009027_20081022:0004:r9",
+   "verdict": "REJECT",
+   "rationale": "The quote merely identifies Véronique Roquet Montegon as a press contact for Schneider Electric, which constitutes a co-mention or employment role rather than a documented productive alignment or joint development activity required for the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009027_20081022:0004",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009087_20081027:0000:r1",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that TENEDOR Corporation is a 100% subsidiary of MANITOU BF S.A., establishing a parent-group and brand relationship. The ontology rules specify that a parent group and its brand (or subsidiary) are distinct Firms linked by coordinatesWith when the document states the link",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009087_20081027:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009087_20081027:0000:r2",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly describes a successful public offer by TENEDOR to acquire GEHL, establishing a productive alignment (purchase/supply) between the two firms as defined by the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009087_20081027:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009087_20081027:0000:r3",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that GEHL will become a 100% subsidiary of MANITOU, establishing a direct organizational link between the two firms as required for the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009087_20081027:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009087_20081027:0000:r4",
+   "verdict": "ACCEPT",
+   "rationale": "The text identifies MANITOU as the leader of 'chariots à mâts tout terrain' and lists them as products of the Groupe MANITOU, establishing that the firm controls this product offering.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009087_20081027:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009087_20081027:0000:r5",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly identifies MANITOU as the leader in 'chariots télescopiques' and states that the Group's products include these items, confirming the firm controls this product.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009087_20081027:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009087_20081027:0000:r6",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that the Groupe MANITOU's products include 'nacelles élévatrices de personnes', confirming that the firm MANITOU BF controls this product as its own offering.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009087_20081027:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009087_20081027:0000:r7",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that the Groupe MANITOU's products include 'chariots embarqués', confirming that the firm controls this product as part of its offering.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009087_20081027:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009087_20081027:0000:r8",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that 'chariots industriels' are products of the Groupe MANITOU, and the passage confirms the firm designs, assembles, and distributes these materials, satisfying the 'controls' relation between the firm and the product.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009087_20081027:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009087_20081027:0000:r9",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that MANITOU's products include 'matériels de magasinage', confirming the firm controls this product as part of its own offering.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009087_20081027:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009263_20081106:0000:r4",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly links EIFFAGE to the 'Travaux Publics' activity by reporting its revenue, establishing that the firm controls this productive task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009263_20081106:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009263_20081106:0000:r5",
+   "verdict": "REJECT",
+   "rationale": "The quote describes the 'pôle routier' as a business unit or segment experiencing a slowdown, not as a specific technical asset (Asset) that EIFFAGE controls. The text does not provide evidence that 'pôle routier' is a durable or reusable productive means (Asset) in the technical sense, but rather a",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009263_20081106:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009263_20081106:0001:r4",
+   "verdict": "REJECT",
+   "rationale": "The object 'recettes de péage' (toll revenues) is a financial metric, not a technical primitive (Task, Asset, Component, or Product) as defined by the ontology. Financial figures and metrics are explicitly excluded from the ontology.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009263_20081106:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009263_20081106:0001:r5",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that EIFFAGE finalized contracts for the conception, construction, operation, and financing of the Grand Stade de Lille, and that the works will be carried out by group companies, establishing a clear control relation over these Tasks.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009263_20081106:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009263_20081106:0001:r6",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that EIFFAGE's companies will carry out the 'travaux' (works), establishing that the firm controls this task.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO009263_20081106:0001",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO009263_20081106:0001:r8",
+   "verdict": "ACCEPT",
+   "rationale": "The quote explicitly states that EIFFAGE TRAVAUX PUBLICS participates in a consortium ('groupement') that will assure the construction of the tunnel, establishing a productive alignment between the firm and the consortium for a specific output.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009263_20081106:0001",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009263_20081106:0002:r4",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states EIFFAGE signed a contract to acquire CLEMESSY, establishing a documented productive alignment (purchase/supply) between the two firms, which satisfies the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009263_20081106:0002",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO009263_20081106:0002:r5",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states EIFFAGE concluded a contract to acquire CRYSTAL, establishing a productive supplier-buyer alignment between the two firms as defined by the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO009263_20081106:0002",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0006:r1",
+   "verdict": "REJECT",
+   "rationale": "The quote describes the innovation process as being analyzable into research and development activities, which is a definitional statement rather than evidence that VALEO controls or performs the specific task of 'research activity'. The text does not explicitly link the firm to the execution or co-",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0006",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0006:r10",
+   "verdict": "ACCEPT",
+   "rationale": "The passage explicitly lists 'actifs représentatifs des relations clients acquises' as an intangible asset capitalized and amortized by the Groupe (VALEO), establishing that the firm owns and uses this asset.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0006",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0006:r11",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that development projects 'rest on' generic standards or already applied technologies, establishing a functional dependence where these technical primitives jointly enable the productive activity, satisfying the complementarity definition.",
+   "flag_reason": "complementarity",
+   "chunk_id": "FCECO010426_20090213:0006",
+   "predicate": "hasComplementarityWith"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0006:r2",
+   "verdict": "REJECT",
+   "rationale": "The quote defines the innovation process as comprising research and development activities but does not explicitly state that VALEO controls or performs the specific 'development activity' as a task; it is a generic definition of accounting categories rather than a statement of productive control.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0006",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0006:r3",
+   "verdict": "REJECT",
+   "rationale": "The quote provides a generic definition of research as an activity but does not state that VALEO performs, directs, or controls this specific task. The text lacks the required evidence of a productive relation between the actor and the technical primitive.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0006",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0006:r4",
+   "verdict": "REJECT",
+   "rationale": "The quote defines 'développement' as a generic activity or concept within the innovation process, not as a specific, identifiable productive task controlled by Valeo in this context. The passage describes accounting rules for research and development costs generally, without stating or",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0006",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0006:r5",
+   "verdict": "REJECT",
+   "rationale": "The text describes 'specific application projects' as capitalized development costs (intangible assets) rather than delivered products. The ontology defines 'Product' as a delivered output, whereas the text classifies these items as assets on the balance sheet, not as products controlled in the ont",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0006",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0006:r6",
+   "verdict": "REJECT",
+   "rationale": "The quote states that development projects 'rely on' generic standards, which describes a dependency or foundation, not the 'controls' relation defined as making, developing, designing, operating, owning, using, buying, selling, etc. The text does not state that VALEO controls the 'generic standards",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0006",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0006:r7",
+   "verdict": "REJECT",
+   "rationale": "The text states projects 'rely on' existing technologies, which indicates a dependency or basis, not that Valeo controls the technologies as a technical primitive. The 'controls' relation requires evidence of making, developing, owning, or using the technical object, which is not present here.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0006",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0006:r8",
+   "verdict": "REJECT",
+   "rationale": "The quote only lists 'logiciels' as an asset category for amortization purposes without stating that Valeo controls, develops, or uses specific software assets. Mere mention in an accounting table does not establish the required productive relation of control.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0006",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0006:r9",
+   "verdict": "REJECT",
+   "rationale": "The quote is a generic list item in a financial note describing amortization periods for intangible assets, not a statement that VALEO controls these specific patents and licenses as a productive relation. The text lacks the required evidence linking the actor to the specific technical primitive via",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0006",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0017:r1",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly describes a joint venture agreement between Valeo and Itelma to create a new entity, which represents a productive alignment between two firms as defined by the coordinatesWith relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO010426_20090213:0017",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0019:r1",
+   "verdict": "ACCEPT",
+   "rationale": "The text explicitly states that Valeo created a joint-venture with Groupe Minda, which is a documented productive alignment and joint development between two firms, satisfying the coordinatesWith relation criteria.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO010426_20090213:0019",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0019:r5",
+   "verdict": "REJECT",
+   "rationale": "The quote only describes a financial shareholding increase by Valeo in Ichikoh, which is a commercial exchange or investment, not a productive alignment, joint development, or supply relationship required for the 'coordinatesWith' relation.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO010426_20090213:0019",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0024:r1",
+   "verdict": "ACCEPT",
+   "rationale": "The text states Valeo disposed of the 'activité Thermique Moteur poids lourds', which confirms Valeo controlled this activity prior to the sale, satisfying the controls relation.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0024",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0024:r2",
+   "verdict": "REJECT",
+   "rationale": "The text describes the divestment (cession) of the 'Câblage' activity, not an ongoing productive control relation such as making, developing, or operating it. The relation 'controls' requires evidence of a current productive link, which is absent here.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0024",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0024:r3",
+   "verdict": "REJECT",
+   "rationale": "The quote describes a financial accounting event (impairment/loss of value) rather than a productive control relation such as making, using, or operating the asset. The text does not state that Valeo controls the goodwill as a productive means, only that it holds it on the balance sheet and recorded",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0024",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0024:r7",
+   "verdict": "ACCEPT",
+   "rationale": "The quote explicitly states Valeo signed an agreement to strengthen its role in the direction and operational management of Ichikoh, enabling synergies between the two groups, which constitutes a productive alignment between two firms.",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO010426_20090213:0024",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0038:r3",
+   "verdict": "REJECT",
+   "rationale": "The object 'Risque de crédit commercial' is a financial risk category, not a technical primitive (Task, Asset, Component, or Product) as defined by the ontology. The passage describes the risk exposure and management strategies, but does not describe 'Risque de crédit commercial' as a productive act",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0038",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0038:r4",
+   "verdict": "REJECT",
+   "rationale": "The term 'créances' refers to financial receivables (a financial metric/asset), not a technical component integrated into a product. The ontology excludes financial figures and metrics from the TechnicalPrimitive class, so the relation cannot be established.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0038",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO010426_20090213:0038:r5",
+   "verdict": "REJECT",
+   "rationale": "The object 'délais de règlement' (payment terms) is a commercial condition or financial metric, not a TechnicalPrimitive (Task, Asset, Component, or Product) as required by the controls relation. The ontology excludes financial figures and commercial activities from the set of technical primitives.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO010426_20090213:0038",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO017664_20100913:0000:r11",
+   "verdict": "REJECT",
+   "rationale": "The relation describes a financial transaction (share buyback) which falls under excluded commercial activities, not a productive alignment in manufacturing or development. The 'coordinatesWith' rule requires a documented purchase of an input used to manufacture or deliver a specified productive out",
+   "flag_reason": "coordination",
+   "chunk_id": "FCECO017664_20100913:0000",
+   "predicate": "coordinatesWith"
+  },
+  {
+   "relation_id": "FCECO017664_20100913:0000:r2",
+   "verdict": "REJECT",
+   "rationale": "The object 'plan d'options d'achat d'actions' is a strategic plan or goal, which the ontology explicitly excludes as a non-technical primitive. The relation 'controls' requires the object to be a Task, Asset, Component, or Product, not a plan.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO017664_20100913:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO017664_20100913:0000:r3",
+   "verdict": "REJECT",
+   "rationale": "The object 'attribution d'actions aux salariés' is a financial or administrative activity, not a technical primitive (Task, Asset, Component, or Product) as required by the ontology. The ontology explicitly excludes financial figures, strategies, and non-technical activities from being entities in a",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO017664_20100913:0000",
+   "predicate": "controls"
+  },
+  {
+   "relation_id": "FCECO017664_20100913:0000:r4",
+   "verdict": "REJECT",
+   "rationale": "The object 'plan d'épargne entreprise' is a financial plan or strategy, which the ontology explicitly excludes as a non-technical primitive. The relation 'controls' requires a TechnicalPrimitive (Task, Asset, Component, or Product) as the object.",
+   "flag_reason": "controls_surface",
+   "chunk_id": "FCECO017664_20100913:0000",
+   "predicate": "controls"
+  }
+ ]
+}
